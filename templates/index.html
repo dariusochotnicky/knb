@@ -32,6 +32,7 @@
             <button type="button" id="tab-freeplay" class="nav-tab-btn" onclick="switchLobbyTab('freeplay')">Free Play (Mapa)</button>
             <button type="button" id="tab-chapters" class="nav-tab-btn" onclick="switchLobbyTab('chapters')">Prečítať skrátené kapitoly</button>
             <button type="button" id="tab-exam" class="nav-tab-btn" onclick="switchLobbyTab('exam')">Skúšobná písomka</button>
+            <button type="button" id="tab-minigame" class="nav-tab-btn" onclick="switchLobbyTab('minigame')">Minihra sýpky</button>
         </div>
 
         <!-- TAB 1: LOBBY -->
@@ -102,8 +103,8 @@
             </div>
 
             <div class="server-board-box">
-                <div class="server-board-header">
-                    <div id="ui-server-board-title" class="server-board-title">Posledné výsledky na serveri</div>
+                <div class="audio-header">
+                    <div id="ui-server-board-title" class="audio-title">Posledné výsledky na serveri</div>
                     <div class="board-filters">
                         <button type="button" id="filter-all" class="filter-chip active" onclick="setServerFilter('all')">Všetko</button>
                         <button type="button" id="filter-story" class="filter-chip" onclick="setServerFilter('story')">Príbeh</button>
@@ -124,7 +125,7 @@
                 <div class="freeplay-hud">
                     <span id="fp-active-char-badge" class="chapter-tag">Postava: Jozef</span>
                     <span id="fp-explored-badge" class="chapter-tag">Preskúmané udalosti: 0 / 10</span>
-                    <span id="fp-move-hint" class="shortcut-hint">Pohyb: Šípky / WASD alebo klik na miesto na mape</span>
+                    <span id="fp-move-hint" class="audio-status">Pohyb: Šípky / WASD alebo klik na miesto na mape</span>
                 </div>
 
                 <div class="pixel-canvas-wrap">
@@ -155,12 +156,12 @@
             <div id="location-event-box" class="location-event-box hidden">
                 <div class="event-top-row">
                     <div id="fp-event-badge" class="chapter-tag">Minievent</div>
-                    <span id="fp-event-counter" class="shortcut-hint">Udalosť 1 / 2</span>
+                    <span id="fp-event-counter" class="audio-status">Udalosť 1 / 2</span>
                 </div>
                 <h4 id="fp-event-title" class="location-title"></h4>
                 <p id="fp-event-story" class="location-desc"></p>
                 <div id="fp-event-choices" class="choices-list"></div>
-                <p id="fp-event-result" class="location-char-note hidden" style="font-style: normal; margin-top: 12px;"></p>
+                <p id="fp-event-result" class="location-char-note hidden"></p>
             </div>
         </div>
 
@@ -171,9 +172,9 @@
                     <button type="button" id="ui-btn-play-all" class="btn-audio" onclick="playAllChapters()">Prehrať celý príbeh</button>
                     <button type="button" id="ui-btn-stop-all" class="btn-audio" onclick="stopSpeech()">Zastaviť čítanie</button>
                 </div>
-                <span id="chapters-read-status" class="audio-status" style="margin-top: 0;"></span>
+                <span id="chapters-read-status" class="audio-status"></span>
             </div>
-            <div id="chapters-list" class="chapters-list"></div>
+            <div id="chapters-list" class="history-list"></div>
             <button type="button" id="ui-btn-start-from-chapters" class="btn-primary" onclick="startGame('story')">Prejsť na hru</button>
         </div>
 
@@ -187,6 +188,28 @@
             </div>
             <button type="button" id="ui-btn-start-exam" class="btn-primary" onclick="startGame('exam')">Spustiť skúšobnú písomku</button>
         </div>
+
+        <!-- TAB 5: NOVÁ MINIHRA NA KONCI -->
+        <div id="lobby-minigame-view" class="hidden">
+            <div class="minigame-panel">
+                <h3 class="minigame-title">Minihra: Triedenie egyptských sýpok</h3>
+                <p class="exam-info-text">
+                    Klikni na <strong>Spustiť minihru</strong> a potom čo najrýchlejšie roztrieď roky hojnosti (<strong>1–7</strong>) do Sýpky hojnosti a roky núdze (<strong>8–14</strong>) do Rezervy na hladomor.
+                </p>
+                <div class="minigame-hud" style="margin-top: 14px;">
+                    <span>Skóre: <strong id="grain-score">0</strong></span>
+                    <span>Čas: <strong id="grain-time">25</strong>s</span>
+                    <span>Životy: <strong id="grain-lives">3</strong></span>
+                </div>
+                <div id="grain-card" class="grain-card">Stlač „Spustiť minihru“</div>
+                <div class="minigame-actions">
+                    <button type="button" id="btn-sort-abundance" class="btn-audio" onclick="handleGrainChoice(true)">Sýpka hojnosti (roky 1–7)</button>
+                    <button type="button" id="btn-sort-famine" class="btn-audio" onclick="handleGrainChoice(false)">Rezerva núdze (roky 8–14)</button>
+                    <button type="button" id="btn-restart-grain" class="btn-audio" onclick="startGrainMinigame()">Spustiť / reštartovať minihru</button>
+                </div>
+                <p id="grain-status" class="audio-status"></p>
+            </div>
+        </div>
     </div>
 
     <!-- HRA / PÍSOMKA -->
@@ -195,7 +218,7 @@
             <span id="chapter-badge" class="chapter-tag">Kapitola</span>
             <div class="hud-right">
                 <span id="timer-badge" class="timer-badge hidden">60s</span>
-                <span id="step-text" class="step-counter">Otázka 1 / 10</span>
+                <span id="step-text" class="audio-status">Otázka 1 / 10</span>
             </div>
         </div>
 
@@ -218,15 +241,15 @@
             </div>
         </div>
 
-        <div id="question-stage" class="question-stage">
+        <div id="question-stage">
             <div id="question-heading" class="question-title">Otázka</div>
             <div id="story-text" class="story-box"></div>
             <div id="choices-box" class="choices-list"></div>
 
             <div id="feedback-panel" class="feedback-box hidden">
-                <div id="feedback-ref" class="feedback-ref"></div>
-                <div id="feedback-deltas" class="feedback-deltas"></div>
-                <p id="feedback-note" class="feedback-note"></p>
+                <div id="feedback-ref" class="question-title"></div>
+                <div id="feedback-deltas" class="audio-status"></div>
+                <p id="feedback-note" class="chapter-card-body"></p>
                 <div style="margin-top: 14px;">
                     <button type="button" id="ui-btn-next" class="btn-primary" onclick="advanceFromFeedback()">Pokračovať</button>
                 </div>
@@ -235,7 +258,7 @@
 
         <div class="secondary-row">
             <button type="button" id="ui-btn-lobby" class="link-btn" onclick="backToLobby()">Späť do lobby</button>
-            <span id="ui-shortcut-hint" class="shortcut-hint">Klávesy: 1–3 odpoveď • Enter pokračovať</span>
+            <span id="ui-shortcut-hint" class="audio-status">Klávesy: 1–3 odpoveď • Enter pokračovať</span>
         </div>
     </div>
 
@@ -243,9 +266,9 @@
     <div id="end-screen" class="hidden">
         <div id="ui-end-top" class="subtitle-top">Záver príbehu</div>
         <div class="ending-card">
-            <div id="ending-badge" class="ending-tag">Koniec 1 / 5</div>
+            <div id="ending-badge" class="chapter-tag">Koniec 1 / 5</div>
             <h2 id="ending-title" class="ending-title"></h2>
-            <p id="ending-desc" class="ending-text"></p>
+            <p id="ending-desc" class="chapter-card-body"></p>
         </div>
 
         <div class="run-meta-banner">
@@ -269,7 +292,7 @@
             </div>
         </div>
 
-        <div id="weak-spots-box" class="summary-box weak-box hidden">
+        <div id="weak-spots-box" class="summary-box hidden">
             <div id="ui-weak-heading" class="summary-heading">Otázky na zopakovanie</div>
             <ul id="weak-spots-list" class="history-list"></ul>
         </div>
@@ -279,7 +302,7 @@
             <ul id="history-list" class="history-list"></ul>
         </div>
 
-        <div id="copy-status" class="copy-status"></div>
+        <div id="copy-status" class="audio-status"></div>
         <button type="button" id="ui-btn-retry-wrong" class="btn-secondary hidden" onclick="retryWrongExamQuestions()">Precvičiť len nesprávne otázky</button>
         <button type="button" id="ui-btn-copy" class="btn-secondary" onclick="copyResultSummary()">Skopírovať výsledok</button>
         <button type="button" id="ui-btn-restart" class="btn-primary" onclick="restartCurrentSession()">Hrať znova</button>
@@ -290,21 +313,116 @@
 </div>
 
 <script src="/static/app.js"></script>
-    <section id="minigame-grain" class="panel">
-  <h3>Minihra: triedenie egyptských sýpok</h3>
-  <p>Rozdeľ roky hojnosti (1–7) do <strong>Sýpky hojnosti</strong> a roky núdze (8–14) do <strong>Rezervy na hladomor</strong>.</p>
-  <div class="minigame-hud">
-    <span>Skóre: <strong id="grain-score">0</strong></span>
-    <span>Čas: <strong id="grain-time">25</strong>s</span>
-    <span>Životy: <strong id="grain-lives">3</strong></span>
-  </div>
-  <div id="grain-card" class="grain-card">Rok 1 — Úroda obilia</div>
-  <div class="minigame-actions">
-    <button type="button" id="btn-sort-abundance">Sýpka hojnosti (roky 1–7)</button>
-    <button type="button" id="btn-sort-famine">Rezerva núdze (roky 8–14)</button>
-    <button type="button" id="btn-restart-grain">Reštartovať minihru</button>
-  </div>
-  <p id="grain-status"></p>
-</section>
+<script>
+const grainGame = {
+    score: 0,
+    timeLeft: 25,
+    lives: 3,
+    currentYear: 1,
+    timerId: null,
+    active: false
+};
+
+function pickNextYear() {
+    grainGame.currentYear = Math.floor(Math.random() * 14) + 1;
+    const cardEl = document.getElementById("grain-card");
+    if (cardEl) {
+        cardEl.textContent = `Rok ${grainGame.currentYear} — Prichádza zásielka obilia`;
+    }
+}
+
+function updateGrainHud() {
+    const scoreEl = document.getElementById("grain-score");
+    const timeEl = document.getElementById("grain-time");
+    const livesEl = document.getElementById("grain-lives");
+    if (scoreEl) scoreEl.textContent = String(grainGame.score);
+    if (timeEl) timeEl.textContent = String(grainGame.timeLeft);
+    if (livesEl) livesEl.textContent = String(grainGame.lives);
+}
+
+function endGrainGame(message) {
+    grainGame.active = false;
+    clearInterval(grainGame.timerId);
+    grainGame.timerId = null;
+    const statusEl = document.getElementById("grain-status");
+    if (statusEl) {
+        statusEl.textContent = `${message} Finálne skóre: ${grainGame.score}.`;
+    }
+}
+
+function startGrainMinigame() {
+    clearInterval(grainGame.timerId);
+    grainGame.score = 0;
+    grainGame.timeLeft = 25;
+    grainGame.lives = 3;
+    grainGame.active = true;
+    pickNextYear();
+    updateGrainHud();
+
+    const statusEl = document.getElementById("grain-status");
+    if (statusEl) statusEl.textContent = "Minihra beží! Klikni na správnu sýpku.";
+
+    grainGame.timerId = setInterval(() => {
+        if (!grainGame.active) return;
+        grainGame.timeLeft -= 1;
+        updateGrainHud();
+        if (grainGame.timeLeft <= 0) {
+            endGrainGame("Čas vypršal!");
+        }
+    }, 1000);
+}
+
+function handleGrainChoice(chosenAbundance) {
+    if (!grainGame.active) {
+        startGrainMinigame();
+    }
+    const isAbundanceYear = grainGame.currentYear <= 7;
+    const correct = chosenAbundance === isAbundanceYear;
+
+    if (correct) {
+        grainGame.score += 10;
+        const statusEl = document.getElementById("grain-status");
+        if (statusEl) statusEl.textContent = `Správne! Rok ${grainGame.currentYear} uložený (+10 bodov).`;
+    } else {
+        grainGame.lives -= 1;
+        const statusEl = document.getElementById("grain-status");
+        if (statusEl) statusEl.textContent = `Chybná sýpka pre rok ${grainGame.currentYear}! (-1 život)`;
+    }
+
+    updateGrainHud();
+
+    if (grainGame.lives <= 0) {
+        endGrainGame("Prišiel si o všetky životy!");
+        return;
+    }
+    pickNextYear();
+}
+
+const origSwitchLobbyTab = window.switchLobbyTab;
+window.switchLobbyTab = function(tabName) {
+    if (typeof origSwitchLobbyTab === "function") {
+        origSwitchLobbyTab(tabName);
+    }
+    document.querySelectorAll(".nav-tab-btn").forEach(btn => btn.classList.remove("active"));
+    document.getElementById("tab-" + tabName)?.classList.add("active");
+
+    const views = {
+        lobby: document.getElementById("lobby-main-view"),
+        freeplay: document.getElementById("lobby-freeplay-view"),
+        chapters: document.getElementById("lobby-chapters-view"),
+        exam: document.getElementById("lobby-exam-view"),
+        minigame: document.getElementById("lobby-minigame-view")
+    };
+    Object.entries(views).forEach(([key, el]) => {
+        if (el) el.classList.toggle("hidden", key !== tabName);
+    });
+    if (tabName === "minigame" && !grainGame.active) {
+        const statusEl = document.getElementById("grain-status");
+        if (statusEl && !statusEl.textContent) {
+            statusEl.textContent = "Stlač „Spustiť / reštartovať minihru“ alebo rovno klikni na sýpku.";
+        }
+    }
+};
+</script>
 </body>
 </html>
