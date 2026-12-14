@@ -37,7 +37,7 @@
         <!-- TAB 1: LOBBY -->
         <div id="lobby-main-view">
             <div class="save-banner">
-                <span id="save-summary-text">Najlepšie skóre: 0 • Odomknuté konce: 0 / 5</span>
+                <span id="save-summary-text">Najlepšie skóre príbehu: 0 • Najlepšia písomka: 0% • Konce: 0 / 5</span>
                 <button type="button" id="btn-reset-save" class="link-btn" onclick="resetSavedProgress()">Vymazať uložený postup</button>
             </div>
 
@@ -102,7 +102,14 @@
             </div>
 
             <div class="server-board-box">
-                <div id="ui-server-board-title" class="server-board-title">Posledné výsledky na serveri</div>
+                <div class="server-board-header">
+                    <div id="ui-server-board-title" class="server-board-title">Posledné výsledky na serveri</div>
+                    <div class="board-filters">
+                        <button type="button" id="filter-all" class="filter-chip active" onclick="setServerFilter('all')">Všetko</button>
+                        <button type="button" id="filter-story" class="filter-chip" onclick="setServerFilter('story')">Príbeh</button>
+                        <button type="button" id="filter-exam" class="filter-chip" onclick="setServerFilter('exam')">Písomka</button>
+                    </div>
+                </div>
                 <ul id="server-runs-list" class="server-runs-list"></ul>
             </div>
 
@@ -116,6 +123,7 @@
             <div class="freeplay-stage">
                 <div class="freeplay-hud">
                     <span id="fp-active-char-badge" class="chapter-tag">Postava: Jozef</span>
+                    <span id="fp-explored-badge" class="chapter-tag">Preskúmané udalosti: 0 / 10</span>
                     <span id="fp-move-hint" class="shortcut-hint">Pohyb: Šípky / WASD alebo klik na miesto na mape</span>
                 </div>
 
@@ -131,7 +139,8 @@
                         <button type="button" class="dpad-btn" onclick="stepPlayer(1, 0)">▶</button>
                     </div>
                     <div class="audio-controls">
-                        <button type="button" id="ui-btn-explore-loc" class="btn-audio" onclick="openLocationMiniEvent()">Preskúmať miesto</button>
+                        <button type="button" id="ui-btn-explore-loc" class="btn-audio" onclick="openLocationMiniEvent(false)">Preskúmať miesto</button>
+                        <button type="button" id="ui-btn-next-event" class="btn-audio" onclick="openLocationMiniEvent(true)">Ďalší minievent</button>
                         <button type="button" id="ui-btn-read-loc" class="btn-audio" onclick="readCurrentLocation()">Vypočuť miesto</button>
                     </div>
                 </div>
@@ -144,7 +153,10 @@
             </div>
 
             <div id="location-event-box" class="location-event-box hidden">
-                <div id="fp-event-badge" class="chapter-tag" style="margin-bottom: 10px;">Minievent</div>
+                <div class="event-top-row">
+                    <div id="fp-event-badge" class="chapter-tag">Minievent</div>
+                    <span id="fp-event-counter" class="shortcut-hint">Udalosť 1 / 2</span>
+                </div>
                 <h4 id="fp-event-title" class="location-title"></h4>
                 <p id="fp-event-story" class="location-desc"></p>
                 <div id="fp-event-choices" class="choices-list"></div>
@@ -168,9 +180,9 @@
         <!-- TAB 4: SKÚŠOBNÁ PÍSOMKA -->
         <div id="lobby-exam-view" class="hidden">
             <div class="exam-info-box">
-                <h3 id="exam-info-title" class="exam-info-title">Skúšobná písomka z kapitol o Jozefovi (60 s na otázku)</h3>
+                <h3 id="exam-info-title" class="exam-info-title">Skúšobná písomka z kapitol o Jozefovi (12 otázok • 60 s na otázku)</h3>
                 <p id="exam-info-desc" class="exam-info-text">
-                    Klasická testová písomka z kapitol Genezis 37 a 39–50. Na každú otázku máš 60 sekúnd, poradie odpovedí sa vždy náhodne premieša a na konci uvidíš úspešnosť, známku a prehľad otázok na zopakovanie.
+                    Rozšírená testová písomka z kapitol Genezis 37 a 39–50. Na každú otázku máš 60 sekúnd, poradie otázok aj odpovedí sa vždy premieša a na konci si môžeš jedným klikom zopakovať len nesprávne otázky.
                 </p>
             </div>
             <button type="button" id="ui-btn-start-exam" class="btn-primary" onclick="startGame('exam')">Spustiť skúšobnú písomku</button>
@@ -206,16 +218,18 @@
             </div>
         </div>
 
-        <div id="question-heading" class="question-title">Otázka</div>
-        <div id="story-text" class="story-box"></div>
-        <div id="choices-box" class="choices-list"></div>
+        <div id="question-stage" class="question-stage">
+            <div id="question-heading" class="question-title">Otázka</div>
+            <div id="story-text" class="story-box"></div>
+            <div id="choices-box" class="choices-list"></div>
 
-        <div id="feedback-panel" class="feedback-box hidden">
-            <div id="feedback-ref" class="feedback-ref"></div>
-            <div id="feedback-deltas" class="feedback-deltas"></div>
-            <p id="feedback-note" class="feedback-note"></p>
-            <div style="margin-top: 14px;">
-                <button type="button" id="ui-btn-next" class="btn-primary" onclick="advanceFromFeedback()">Pokračovať</button>
+            <div id="feedback-panel" class="feedback-box hidden">
+                <div id="feedback-ref" class="feedback-ref"></div>
+                <div id="feedback-deltas" class="feedback-deltas"></div>
+                <p id="feedback-note" class="feedback-note"></p>
+                <div style="margin-top: 14px;">
+                    <button type="button" id="ui-btn-next" class="btn-primary" onclick="advanceFromFeedback()">Pokračovať</button>
+                </div>
             </div>
         </div>
 
@@ -256,7 +270,7 @@
         </div>
 
         <div id="weak-spots-box" class="summary-box weak-box hidden">
-            <div id="ui-weak-heading" class="summary-heading">Slabšie miesta na zopakovanie</div>
+            <div id="ui-weak-heading" class="summary-heading">Otázky na zopakovanie</div>
             <ul id="weak-spots-list" class="history-list"></ul>
         </div>
 
@@ -266,6 +280,7 @@
         </div>
 
         <div id="copy-status" class="copy-status"></div>
+        <button type="button" id="ui-btn-retry-wrong" class="btn-secondary hidden" onclick="retryWrongExamQuestions()">Precvičiť len nesprávne otázky</button>
         <button type="button" id="ui-btn-copy" class="btn-secondary" onclick="copyResultSummary()">Skopírovať výsledok</button>
         <button type="button" id="ui-btn-restart" class="btn-primary" onclick="restartCurrentSession()">Hrať znova</button>
         <div class="secondary-row">
