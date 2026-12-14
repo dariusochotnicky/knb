@@ -45,7 +45,7 @@ HTML_CONTENT = """
 
         .container {
             width: 100%;
-            max-width: 780px;
+            max-width: 800px;
             background: linear-gradient(180deg, rgba(28, 25, 19, 0.96), rgba(16, 14, 10, 0.98));
             border: 1px solid var(--border);
             border-radius: 18px;
@@ -59,17 +59,46 @@ HTML_CONTENT = """
             to { opacity: 1; transform: translateY(0); }
         }
 
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
         .subtitle-top {
-            text-align: center;
             text-transform: uppercase;
             letter-spacing: 3px;
             font-size: 0.78rem;
             color: var(--gold);
-            margin-bottom: 8px;
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 6px 11px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .lang-btn.active {
+            background: var(--gold);
+            color: #120e08;
         }
 
         h1 {
-            margin: 0 0 12px;
+            margin: 4px 0 12px;
             text-align: center;
             font-size: 2rem;
             color: var(--gold-bright);
@@ -81,7 +110,7 @@ HTML_CONTENT = """
             color: var(--text-muted);
             line-height: 1.6;
             margin: 0 auto 22px;
-            max-width: 620px;
+            max-width: 640px;
         }
 
         .audio-panel {
@@ -246,7 +275,7 @@ HTML_CONTENT = """
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 12px;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
         }
 
         .stat-box {
@@ -272,21 +301,21 @@ HTML_CONTENT = """
         }
 
         .question-title {
-            font-size: 1.05rem;
+            font-size: 1.08rem;
             color: var(--gold);
             font-weight: 700;
             margin-bottom: 10px;
         }
 
         .story-box {
-            font-size: 1.08rem;
+            font-size: 1.05rem;
             line-height: 1.7;
             color: var(--text);
             background: rgba(255, 255, 255, 0.02);
             border-left: 3px solid var(--gold);
             padding: 14px 18px;
             border-radius: 0 10px 10px 0;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
         }
 
         .choices-list {
@@ -312,6 +341,34 @@ HTML_CONTENT = """
             border-color: var(--gold-bright);
             background: rgba(230, 184, 92, 0.12);
             transform: translateX(4px);
+        }
+
+        .feedback-box {
+            background: rgba(230, 184, 92, 0.09);
+            border: 1px solid var(--gold);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 18px;
+        }
+
+        .feedback-ref {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+            margin-bottom: 6px;
+        }
+
+        .feedback-deltas {
+            font-size: 0.9rem;
+            color: var(--sand);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .feedback-note {
+            margin: 0;
+            line-height: 1.6;
+            color: var(--text);
         }
 
         .secondary-row {
@@ -340,7 +397,7 @@ HTML_CONTENT = """
             border: 1px solid var(--border);
             border-radius: 14px;
             padding: 22px;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
         }
 
         .ending-title {
@@ -355,6 +412,44 @@ HTML_CONTENT = """
             margin: 0;
         }
 
+        .summary-box {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 22px;
+        }
+
+        .summary-heading {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin: 0 0 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        .history-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .history-item {
+            font-size: 0.9rem;
+            line-height: 1.45;
+            color: var(--text-muted);
+            border-bottom: 1px solid rgba(230, 184, 92, 0.12);
+            padding-bottom: 8px;
+        }
+
+        .history-item strong {
+            color: var(--text);
+        }
+
         .hidden {
             display: none;
         }
@@ -363,44 +458,49 @@ HTML_CONTENT = """
 <body>
 
 <div class="container">
+    <div class="top-bar">
+        <div class="subtitle-top" id="ui-top-ref">Genezis 37 &bull; 39–50</div>
+        <div class="lang-switch">
+            <button type="button" id="lang-sk" class="lang-btn active" onclick="setLanguage('sk')">SK</button>
+            <button type="button" id="lang-en" class="lang-btn" onclick="setLanguage('en')">EN</button>
+        </div>
+    </div>
+
     <!-- LOBBY -->
     <div id="lobby-screen">
-        <div class="subtitle-top">Genezis 37 &bull; 39–50</div>
-        <h1>Jozef: Cesta z jamy na trón</h1>
-        <p class="lead">
+        <h1 id="ui-title">Jozef: Cesta z jamy na trón</h1>
+        <p id="ui-lead" class="lead">
             Vitaj v lobby. Prejdi 10 kľúčových situácií zo života Jozefa – od žiarlivosti bratov v Kanaáne, cez väzenie v Egypte a výklad snov až po odpustenie rodine.
         </p>
 
         <div class="audio-panel">
             <div class="audio-header">
-                <div class="audio-title">Pred hraním si vypočuj text</div>
+                <div id="ui-audio-title" class="audio-title">Pred hraním si vypočuj text</div>
                 <div class="audio-controls">
-                    <button type="button" class="btn-audio" onclick="playSummarySpeech()">Vypočuť text</button>
-                    <button type="button" class="btn-audio" onclick="stopSpeech()">Zastaviť</button>
+                    <button type="button" id="ui-btn-listen" class="btn-audio" onclick="playSummarySpeech()">Vypočuť text</button>
+                    <button type="button" id="ui-btn-stop" class="btn-audio" onclick="stopSpeech()">Zastaviť</button>
                 </div>
             </div>
-            <p id="summary-text" class="brief-text">
-                Bratia žiarlia na Jozefa pre otcovu priazeň a sny, hodia ho do jamy a predajú do Egypta. Tam ho neprávom uväznia, no on vyloží sny spoluväzňom aj faraónovi. Faraón ho urobí správcom Egypta, kde počas hladomoru preverí prichádzajúcich bratov a napokon im odpustí, aby zachránil celú rodinu.
-            </p>
-            <div id="audio-status" class="audio-status">Klikni na „Vypočuť text“ pre hlasové načítanie zhrnutia.</div>
+            <p id="summary-text" class="brief-text"></p>
+            <div id="audio-status" class="audio-status"></div>
         </div>
 
         <div class="mode-grid">
             <div class="mode-card active" data-mode="balanced" onclick="selectMode('balanced', this)">
-                <div class="mode-title">Zlatý stred</div>
-                <div class="mode-desc">Štandardný štart (Múdrosť 10, Viera 10, Správa 10). Ideálne na prvé prejdenie.</div>
+                <div id="mode-balanced-title" class="mode-title">Zlatý stred</div>
+                <div id="mode-balanced-desc" class="mode-desc">Štandardný štart (Múdrosť 10, Viera 10, Správa 10). Ideálne na prvé prejdenie.</div>
             </div>
             <div class="mode-card" data-mode="wise" onclick="selectMode('wise', this)">
-                <div class="mode-title">Radca faraóna</div>
-                <div class="mode-desc">Vyššia múdrosť na štarte (Múdrosť 20, Viera 10, Správa 12).</div>
+                <div id="mode-wise-title" class="mode-title">Radca faraóna</div>
+                <div id="mode-wise-desc" class="mode-desc">Vyššia múdrosť na štarte (Múdrosť 20, Viera 10, Správa 12).</div>
             </div>
             <div class="mode-card" data-mode="hard" onclick="selectMode('hard', this)">
-                <div class="mode-title">Tvrdá skúška</div>
-                <div class="mode-desc">Náročnejší začiatok (Múdrosť 5, Viera 5, Správa 5) pre lovcov ťažších koncov.</div>
+                <div id="mode-hard-title" class="mode-title">Tvrdá skúška</div>
+                <div id="mode-hard-desc" class="mode-desc">Náročnejší začiatok (Múdrosť 5, Viera 5, Správa 5) pre lovcov ťažších koncov.</div>
             </div>
         </div>
 
-        <button class="btn-primary" onclick="startGame()">Vstúpiť do príbehu</button>
+        <button type="button" id="ui-btn-start" class="btn-primary" onclick="startGame()">Vstúpiť do príbehu</button>
     </div>
 
     <!-- HRA -->
@@ -416,15 +516,15 @@ HTML_CONTENT = """
 
         <div class="stats-bar">
             <div class="stat-box">
-                <div class="stat-label">Múdrosť</div>
+                <div id="lbl-wisdom" class="stat-label">Múdrosť</div>
                 <div id="stat-wisdom" class="stat-number">10</div>
             </div>
             <div class="stat-box">
-                <div class="stat-label">Viera</div>
+                <div id="lbl-faith" class="stat-label">Viera</div>
                 <div id="stat-faith" class="stat-number">10</div>
             </div>
             <div class="stat-box">
-                <div class="stat-label">Správa Egypta</div>
+                <div id="lbl-rule" class="stat-label">Správa Egypta</div>
                 <div id="stat-rule" class="stat-number">10</div>
             </div>
         </div>
@@ -433,14 +533,23 @@ HTML_CONTENT = """
         <div id="story-text" class="story-box"></div>
         <div id="choices-box" class="choices-list"></div>
 
+        <div id="feedback-panel" class="feedback-box hidden">
+            <div id="feedback-ref" class="feedback-ref"></div>
+            <div id="feedback-deltas" class="feedback-deltas"></div>
+            <p id="feedback-note" class="feedback-note"></p>
+            <div style="margin-top: 14px;">
+                <button type="button" id="ui-btn-next" class="btn-primary" onclick="advanceFromFeedback()">Pokračovať</button>
+            </div>
+        </div>
+
         <div class="secondary-row">
-            <button class="link-btn" onclick="backToLobby()">Späť do lobby</button>
+            <button type="button" id="ui-btn-lobby" class="link-btn" onclick="backToLobby()">Späť do lobby</button>
         </div>
     </div>
 
     <!-- KONIEC -->
     <div id="end-screen" class="hidden">
-        <div class="subtitle-top">Záver príbehu</div>
+        <div id="ui-end-top" class="subtitle-top">Záver príbehu</div>
         <div class="ending-card">
             <h2 id="ending-title" class="ending-title"></h2>
             <p id="ending-desc" class="ending-text"></p>
@@ -448,22 +557,27 @@ HTML_CONTENT = """
 
         <div class="stats-bar">
             <div class="stat-box">
-                <div class="stat-label">Múdrosť</div>
+                <div id="end-lbl-wisdom" class="stat-label">Múdrosť</div>
                 <div id="end-wisdom" class="stat-number">0</div>
             </div>
             <div class="stat-box">
-                <div class="stat-label">Viera</div>
+                <div id="end-lbl-faith" class="stat-label">Viera</div>
                 <div id="end-faith" class="stat-number">0</div>
             </div>
             <div class="stat-box">
-                <div class="stat-label">Správa Egypta</div>
+                <div id="end-lbl-rule" class="stat-label">Správa Egypta</div>
                 <div id="end-rule" class="stat-number">0</div>
             </div>
         </div>
 
-        <button class="btn-primary" onclick="startGame()">Hrať znova</button>
+        <div class="summary-box">
+            <div id="ui-summary-heading" class="summary-heading">Prehľad tvojich rozhodnutí</div>
+            <ul id="history-list" class="history-list"></ul>
+        </div>
+
+        <button type="button" id="ui-btn-restart" class="btn-primary" onclick="startGame()">Hrať znova</button>
         <div class="secondary-row">
-            <button class="link-btn" onclick="backToLobby()">Zmeniť režim v lobby</button>
+            <button type="button" id="ui-btn-lobby-end" class="link-btn" onclick="backToLobby()">Zmeniť režim v lobby</button>
         </div>
     </div>
 </div>
@@ -475,135 +589,704 @@ HTML_CONTENT = """
         hard:     { wisdom: 5,  faith: 5,  rule: 5 }
     };
 
+    const i18n = {
+        sk: {
+            topRef: "Genezis 37 • 39–50",
+            title: "Jozef: Cesta z jamy na trón",
+            lead: "Vitaj v lobby. Prejdi 10 kľúčových situácií zo života Jozefa – od žiarlivosti bratov v Kanaáne, cez väzenie v Egypte a výklad snov až po odpustenie rodine.",
+            audioTitle: "Pred hraním si vypočuj text",
+            btnListen: "Vypočuť text",
+            btnStop: "Zastaviť",
+            summaryText: "Bratia žiarlia na Jozefa pre otcovu priazeň a sny, hodia ho do jamy a predajú do Egypta. Tam ho neprávom uväznia, no on vyloží sny spoluväzňom aj faraónovi. Faraón ho urobí správcom Egypta, kde počas hladomoru preverí prichádzajúcich bratov a napokon im odpustí, aby zachránil celú rodinu.",
+            audioIdle: "Klikni na „Vypočuť text“ pre hlasové načítanie zhrnutia.",
+            audioSpeaking: "Čítam text...",
+            audioDone: "Čítanie dokončené.",
+            audioStopped: "Čítanie zastavené.",
+            audioUnsupported: "Tvoj prehliadač nepodporuje hlasové čítanie – prečítaj si text vyššie.",
+            audioError: "Nepodarilo sa spustiť hlasové čítanie.",
+            modeBalancedTitle: "Zlatý stred",
+            modeBalancedDesc: "Štandardný štart (Múdrosť 10, Viera 10, Správa 10). Ideálne na prvé prejdenie.",
+            modeWiseTitle: "Radca faraóna",
+            modeWiseDesc: "Vyššia múdrosť na štarte (Múdrosť 20, Viera 10, Správa 12).",
+            modeHardTitle: "Tvrdá skúška",
+            modeHardDesc: "Náročnejší začiatok (Múdrosť 5, Viera 5, Správa 5) pre lovcov ťažších koncov.",
+            btnStart: "Vstúpiť do príbehu",
+            stepFormat: (cur, total) => `Otázka ${cur} / ${total}`,
+            lblWisdom: "Múdrosť",
+            lblFaith: "Viera",
+            lblRule: "Správa Egypta",
+            btnNext: "Pokračovať",
+            btnFinish: "Zobraziť koniec príbehu",
+            btnLobby: "Späť do lobby",
+            endTop: "Záver príbehu",
+            summaryHeading: "Prehľad tvojich rozhodnutí",
+            btnRestart: "Hrať znova",
+            btnLobbyEnd: "Zmeniť režim v lobby",
+            speechLang: "sk-SK",
+            questions: [
+                {
+                    chapter: "Genezis 37 • Otázka 1",
+                    question: "Otec Jakub ti dáva pestrý plášť a bratia ťa znenávidia. Ako zareaguješ na ich pohľady?",
+                    story: "Jakub ťa uprednostňuje pred staršími bratmi a ty si im práve vyrozprával sny o snopoch a hviezdach, ktoré sa ti klaňajú. Bratia na teba žiarlia.",
+                    choices: [
+                        {
+                            text: "Zoberieš plášť s vďakou, no nabudúce budeš rozprávať opatrnejšie.",
+                            wisdom: 8, faith: 5, rule: 0,
+                            ref: "Genezis 37, 3–11",
+                            note: "Pokora a obozretnosť znižujú zbytočné napätie, no žiarlivosť bratov už narastá."
+                        },
+                        {
+                            text: "Oblečieš si ho hrdo pred nimi, nech vidia, že ťa má otec najradšej.",
+                            wisdom: -4, faith: 2, rule: 0,
+                            ref: "Genezis 37, 3–4",
+                            note: "Otvorená pýcha ešte viac podnecuje hnev bratov, ktorí už nemôžu hovoriť s tebou v pokoji."
+                        },
+                        {
+                            text: "Odmietneš plášť, aby si nerozdúchaval napätie v rodine.",
+                            wisdom: 6, faith: 6, rule: 0,
+                            ref: "Genezis 37, 3–11",
+                            note: "Snažíš sa upokojiť situáciu v dome, hoci dar od otca mal svoju symboliku."
+                        }
+                    ]
+                },
+                {
+                    chapter: "Genezis 37 • Otázka 2",
+                    question: "Bratia ťa chytia pri Dótane a hodia do prázdnej jamy. Čo urobíš?",
+                    story: "Namiesto toho, aby ťa vypočuli, strhnú z teba plášť a hodia ťa do jamy. Z diaľky sa blížia obchodníci na ceste do Egypta.",
+                    choices: [
+                        {
+                            text: "Modlíš sa a prosíš Boha o ochranu, hoci nevieš, čo bude ďalej.",
+                            wisdom: 4, faith: 12, rule: 0,
+                            ref: "Genezis 37, 23–28",
+                            note: "Aj v hlbokej jame držíš nádej a vieru, že ťa Boh neopustí ani v cudzine."
+                        },
+                        {
+                            text: "Zúfalo kričíš na bratov a preklínaš ich za zradu.",
+                            wisdom: -5, faith: -4, rule: 0,
+                            ref: "Genezis 37, 23–28",
+                            note: "Bolesť a zúfalstvo sú pochopiteľné, no hnev ti berie vnútorný pokoj."
+                        },
+                        {
+                            text: "Snažíš sa zachovať pokoj a všímaš si, kto prichádza.",
+                            wisdom: 8, faith: 6, rule: 0,
+                            ref: "Genezis 37, 25–28",
+                            note: "Zachovávaš si čistú hlavu a vnímaš okolnosti okolo seba."
+                        }
+                    ]
+                },
+                {
+                    chapter: "Genezis 39 • Otázka 3",
+                    question: "Predali ťa do Egypta do domu hodnostára Putifara. Ako pristúpiš k novej práci?",
+                    story: "Si v cudzej krajine bez rodiny, no darí sa ti v každej úlohe. Putifar ti postupne zveruje správu celého svojho domu.",
+                    choices: [
+                        {
+                            text: "Pracuješ poctivo a svedomito, akoby si slúžil pre vyšší cieľ.",
+                            wisdom: 10, faith: 10, rule: 8,
+                            ref: "Genezis 39, 2–6",
+                            note: "Tvoja spoľahlivosť prinesie požehnanie celému domu a Putifar ti zverí všetko, čo má."
+                        },
+                        {
+                            text: "Robíš len to najnutnejšie – veď si predsa len otrok.",
+                            wisdom: -5, faith: -3, rule: -4,
+                            ref: "Genezis 39, 2–6",
+                            note: "Nedôvera a pasivita by ťa pripravili o príležitosť ukázať svoje schopnosti."
+                        },
+                        {
+                            text: "Využiješ dôveru pána na to, aby si si potichu zabezpečil lepší život.",
+                            wisdom: 4, faith: -5, rule: 5,
+                            ref: "Genezis 39, 4–6",
+                            note: "Získavaš vplyv, ale vlastný prospech oslabuje tvoju vnútornú integritu."
+                        }
+                    ]
+                },
+                {
+                    chapter: "Genezis 39 • Otázka 4",
+                    question: "Putifarova žena na teba nalieha a pokúša ťa. Ako sa rozhodneš?",
+                    story: "Je to nebezpečná situácia – ak odmietneš, môže ťa ohovoriť; ak ustúpiš, zradíš dôveru aj svoje svedomie.",
+                    choices: [
+                        {
+                            text: "Rázne odmietneš a utečieš preč, nech to stojí čokoľvek.",
+                            wisdom: 8, faith: 14, rule: 2,
+                            ref: "Genezis 39, 7–20",
+                            note: "Uchránil si svoje svedomie, hoci ťa krivé obvinenie dostane do väzenia."
+                        },
+                        {
+                            text: "Snažíš sa s ňou vyjednávať, aby si ju neurazil a zároveň neodovzdal.",
+                            wisdom: 4, faith: -4, rule: 0,
+                            ref: "Genezis 39, 8–12",
+                            note: "Zotrvávanie v nebezpečnej situácii zvyšuje riziko, že sa veci zvrtne."
+                        },
+                        {
+                            text: "Podľahneš nátlaku zo strachu z jej vplyvu.",
+                            wisdom: -10, faith: -12, rule: -5,
+                            ref: "Genezis 39, 7–10",
+                            note: "Zradil si dôveru svojho pána a stratil vnútornú oporu."
+                        }
+                    ]
+                },
+                {
+                    chapter: "Genezis 40 • Otázka 5",
+                    question: "Si neprávom vo väzení. Faraónov čašník a pekár majú zvláštne sny. Ako reaguješ?",
+                    story: "Obaja sú znepokojení zo svojich snov a nemajú nikoho, kto by im ich vyložil. Ty si vo väzení získal rešpekt dozorcu.",
+                    choices: [
+                        {
+                            text: "Pomôžeš im a povieš, že výklad patrí Bohu – požiadaš čašníka, aby si na teba spomenul.",
+                            wisdom: 10, faith: 12, rule: 4,
+                            ref: "Genezis 40, 8–15",
+                            note: "Sny sa naplnia presne podľa tvojho výkladu, hoci čašník na teba načas zabudne."
+                        },
+                        {
+                            text: "Odmietneš im pomôcť, pretože tebe nikto nepomohol dostať sa von.",
+                            wisdom: -6, faith: -6, rule: -3,
+                            ref: "Genezis 40, 6–8",
+                            note: "Zatrpknutosť by uzavrela cestu, ktorá ťa má neskôr priviesť na faraónov dvor."
+                        },
+                        {
+                            text: "Vyložíš im sny, ale čašníkovi nič nehovoríš a čakáš, čo bude.",
+                            wisdom: 6, faith: 5, rule: 0,
+                            ref: "Genezis 40, 12–19",
+                            note: "Výklad je presný, no nevyužil si príležitosť požiadať o pomoc pri prepustení."
+                        }
+                    ]
+                },
+                {
+                    chapter: "Genezis 41 • Otázka 6",
+                    question: "Čašník na teba dva roky zabudol, no teraz ťa naraz volajú pred faraóna. Čo povieš?",
+                    story: "Faraón mal dva sny o siedmich tučných a siedmich chudých kravách a o siedmich klasoch. Očakáva od teba odpoveď.",
+                    choices: [
+                        {
+                            text: "Povieš, že múdrosť nie je tvoja, ale Boh dá faraónovi pokojnú odpoveď.",
+                            wisdom: 12, faith: 14, rule: 10,
+                            ref: "Genezis 41, 14–32",
+                            note: "Pokora pred faraónom ti dáva autoritu a jasný pohľad na význam oboch snov."
+                        },
+                        {
+                            text: "Predstavíš sa ako najlepší vykladač snov v celom Egypte.",
+                            wisdom: 2, faith: -6, rule: 6,
+                            ref: "Genezis 41, 16",
+                            note: "Pôsobíš sebavedomo, ale pripisuješ si zásluhu, ktorá ti nepatrí."
+                        },
+                        {
+                            text: "Najprv pripomenieš faraónovi, že si vo väzení sedel neprávom.",
+                            wisdom: -4, faith: -2, rule: -4,
+                            ref: "Genezis 41, 14–16",
+                            note: "Namiesto riešenia faraónovho problému sa vraciaš k vlastnej krivde."
+                        }
+                    ]
+                },
+                {
+                    chapter: "Genezis 41 • Otázka 7",
+                    question: "Faraón ťa ustanoví za správcu Egypta. Ako nastavíš sedem rokov hojnosti?",
+                    story: "Predpovedal si sedem úrodných rokov a po nich sedem rokov hladomoru. Celá krajina teraz čaká na tvoje rozhodnutie.",
+                    choices: [
+                        {
+                            text: "Zavedieš prísny, ale spravodlivý systém: piatina úrody do sýpok na celých 7 rokov hladu.",
+                            wisdom: 14, faith: 8, rule: 16,
+                            ref: "Genezis 41, 33–49",
+                            note: "Riziko sa vyplatilo – zásoby udržia Egypt pri živote počas celého sedemročného hladomoru."
+                        },
+                        {
+                            text: "Uložíš len malú rezervu, aby ľudia v dobrých rokoch netrpeli obmedzeniami.",
+                            wisdom: -12, faith: -4, rule: -14,
+                            ref: "Genezis 41, 47–57",
+                            note: "Riziko sa nevyplatilo – keď príde dlhý hladomor, malé zásoby sa rýchlo minú."
+                        },
+                        {
+                            text: "Vytvoríš tvrdý štátny monopol a obilie budeš predávať za vysokú cenu.",
+                            wisdom: 5, faith: -6, rule: 10,
+                            ref: "Genezis 41, 53–57",
+                            note: "Štát získa obrovskú moc a majetok, no ľudia znášajú tvrdé podmienky."
+                        }
+                    ]
+                },
+                {
+                    chapter: "Genezis 42 • Otázka 8",
+                    question: "Hladomor dolieha na celý svet a prichádzajú tvoji bratia. Nespoznajú ťa. Ako sa zachováš?",
+                    story: "Stoja pred tebou muži, ktorí ťa kedysi hodili do jamy. Poklonia sa ti – presne ako v tvojich snoch z mladosti.",
+                    choices: [
+                        {
+                            text: "Ovládneš emócie, hovoríš prísne a preveríš, či sú úprimní a hovoria pravdu.",
+                            wisdom: 12, faith: 6, rule: 10,
+                            ref: "Genezis 42, 6–24",
+                            note: "Chceš zistiť, či sa bratia zmenili a či im záleží na otcovi a Benjamínovi."
+                        },
+                        {
+                            text: "Hneď im prezradíš, kto si, a objímeš ich bez akéhokoľvek overovania.",
+                            wisdom: -2, faith: 10, rule: 2,
+                            ref: "Genezis 42, 7–9",
+                            note: "Rýchle odhalenie prinesie okamžité emócie, ale neoverí, či sa bratia naozaj zmenili."
+                        },
+                        {
+                            text: "Obviníš ich zo špionáže a hneď uväzníš všetkých okrem jedného, aby priniesli Benjamína.",
+                            wisdom: 5, faith: -4, rule: 6,
+                            ref: "Genezis 42, 9–20",
+                            note: "Tvrdý tlak ich donúti vrátiť sa, no rodina doma prežíva veľký strach."
+                        }
+                    ]
+                },
+                {
+                    chapter: "Genezis 44 • Otázka 9",
+                    question: "Strieborný pohár sa nájde u najmladšieho Benjamína. Júda sa ponúkne do otroctva namiesto neho.",
+                    story: "Júda prosí, aby mohol zostať v otroctve namiesto Benjamína, pretože smrť chlapca by zlomila srdce vášmu otcovi Jakubovi.",
+                    choices: [
+                        {
+                            text: "Vidíš úprimnú zmenu srdca a obetu – rozhodneš sa odhaliť pravdu.",
+                            wisdom: 12, faith: 14, rule: 8,
+                            ref: "Genezis 44, 18–34; 45, 1–5",
+                            note: "Júdova obeta dokáže, že bratia už nie sú ľahostajní – nastáva zlom stretnutia."
+                        },
+                        {
+                            text: "Prijmeš Júdu ako otroka a Benjamína pošleš preč, aby si otestoval ich odvahu ešte viac.",
+                            wisdom: -4, faith: -6, rule: 4,
+                            ref: "Genezis 44, 16–17",
+                            note: "Skúšku ešte predlžuješ, hoci dôkaz o zmene bratov už leží pred tebou."
+                        },
+                        {
+                            text: "Povieš, že potrestáš len vinníka, u ktorého sa pohár našiel.",
+                            wisdom: 2, faith: -4, rule: 6,
+                            ref: "Genezis 44, 17",
+                            note: "Držíš sa formálneho trestu, ale prehliadaš obetu, ktorú Júda ponúka pre otca."
+                        }
+                    ]
+                },
+                {
+                    chapter: "Genezis 45–50 • Otázka 10",
+                    question: "Otec Jakub zomrel a bratia sa boja pomsty. Ako uzavrieš príbeh svojej rodiny?",
+                    story: "Bratia ti posielajú odkaz s prosbou o odpustenie a sami prichádzajú s obavou, že im teraz vrátiš všetko zlé.",
+                    choices: [
+                        {
+                            text: "Odpustíš im z celého srdca: čo vy ste zamýšľali na zlé, Boh obrátil na dobré.",
+                            wisdom: 14, faith: 16, rule: 12,
+                            ref: "Genezis 50, 15–21",
+                            note: "Odpustenie uzdravuje rodinu a dáva zmysel aj všetkým ťažkým rokom, ktorými si prešiel."
+                        },
+                        {
+                            text: "Odpustíš im, no ponecháš si nad nimi prísny dohľad do konca života.",
+                            wisdom: 6, faith: 4, rule: 8,
+                            ref: "Genezis 50, 19–21",
+                            note: "Rodina ostáva v bezpečí, no úplná dôvera sa buduje len pomaly."
+                        },
+                        {
+                            text: "Pripomenieš im každú krivdu z minulosti, nech nikdy nezabudnú.",
+                            wisdom: -10, faith: -10, rule: -6,
+                            ref: "Genezis 50, 17–20",
+                            note: "Odmietnutie odpustenia udržiava strach a tieň minulosti nad celým rodom."
+                        }
+                    ]
+                }
+            ],
+            endings: {
+                high: {
+                    title: "Múdry záchranca Egypta a zjednotiteľ rodiny",
+                    desc: "Prešiel si jamou, otroctvom aj väzením bez toho, aby ťa zlomila zatrpknutosť. Zachránil si Egypt pred hladomorom a odpustil bratom tak, že z ťažkých čias vznikla nová nádej pre celý rod."
+                },
+                mid: {
+                    title: "Prísny, ale schopný miestodržiteľ",
+                    desc: "Egypt pod tvojím vedením prežil hladomor a tvoje rozhodnutia mali váhu. Niektoré rany z minulosti však ostali citlivé a vzťahy v rodine si musel vybojovať krok za krokom."
+                },
+                low: {
+                    title: "Ťažká cesta cez púšť",
+                    desc: "Skúšky a krivdy zanechali na tvojej ceste výrazné stopy. Príbeh ukazuje, aké ťažké je udržať si dôveru, múdrosť a pokoj, keď okolnosti idú proti tebe."
+                }
+            }
+        },
+        en: {
+            topRef: "Genesis 37 • 39–50",
+            title: "Joseph: From the Pit to the Throne",
+            lead: "Welcome to the lobby. Walk through 10 key moments in Joseph's life – from his brothers' jealousy in Canaan and imprisonment in Egypt to interpreting dreams and forgiving his family.",
+            audioTitle: "Listen to the summary before playing",
+            btnListen: "Listen to text",
+            btnStop: "Stop",
+            summaryText: "Jealous of his father's favor and Joseph's dreams, his brothers throw him into a pit and sell him into Egypt. Falsely accused and imprisoned there, he interprets dreams for fellow prisoners and Pharaoh, becomes ruler over Egypt, tests his brothers during the famine, and forgives them to save the family.",
+            audioIdle: "Click “Listen to text” to hear the spoken summary.",
+            audioSpeaking: "Reading text...",
+            audioDone: "Reading finished.",
+            audioStopped: "Reading stopped.",
+            audioUnsupported: "Your browser does not support speech synthesis – read the summary above.",
+            audioError: "Could not start speech synthesis.",
+            modeBalancedTitle: "Golden Balance",
+            modeBalancedDesc: "Standard start (Wisdom 10, Faith 10, Rule 10). Great for a first playthrough.",
+            modeWiseTitle: "Pharaoh's Advisor",
+            modeWiseDesc: "Higher starting wisdom (Wisdom 20, Faith 10, Rule 12).",
+            modeHardTitle: "Harsh Trial",
+            modeHardDesc: "Tougher start (Wisdom 5, Faith 5, Rule 5) for hunting harder endings.",
+            btnStart: "Enter the Story",
+            stepFormat: (cur, total) => `Question ${cur} / ${total}`,
+            lblWisdom: "Wisdom",
+            lblFaith: "Faith",
+            lblRule: "Rule of Egypt",
+            btnNext: "Continue",
+            btnFinish: "Show Ending",
+            btnLobby: "Back to lobby",
+            endTop: "End of the Story",
+            summaryHeading: "Summary of Your Decisions",
+            btnRestart: "Play Again",
+            btnLobbyEnd: "Change mode in lobby",
+            speechLang: "en-US",
+            questions: [
+                {
+                    chapter: "Genesis 37 • Question 1",
+                    question: "Father Jacob gives you a coat of many colors and your brothers hate you. How do you react?",
+                    story: "Jacob favors you over your older brothers, and you have just shared dreams of sheaves and stars bowing down to you. Your brothers are jealous.",
+                    choices: [
+                        {
+                            text: "Accept the coat gratefully, but speak more carefully next time.",
+                            wisdom: 8, faith: 5, rule: 0,
+                            ref: "Genesis 37:3–11",
+                            note: "Humility and caution reduce needless friction, though your brothers' jealousy is already growing."
+                        },
+                        {
+                            text: "Wear it proudly in front of them so they see Father loves you most.",
+                            wisdom: -4, faith: 2, rule: 0,
+                            ref: "Genesis 37:3–4",
+                            note: "Open pride fuels anger even further, making peaceful conversation harder."
+                        },
+                        {
+                            text: "Decline the coat to avoid stirring up tension in the household.",
+                            wisdom: 6, faith: 6, rule: 0,
+                            ref: "Genesis 37:3–11",
+                            note: "You try to keep peace at home, even though the gift carried special meaning from your father."
+                        }
+                    ]
+                },
+                {
+                    chapter: "Genesis 37 • Question 2",
+                    question: "Your brothers seize you at Dothan and throw you into an empty pit. What do you do?",
+                    story: "Instead of listening to you, they strip off your coat and drop you into the pit. Traders heading toward Egypt appear in the distance.",
+                    choices: [
+                        {
+                            text: "Pray and ask God for protection even without knowing what comes next.",
+                            wisdom: 4, faith: 12, rule: 0,
+                            ref: "Genesis 37:23–28",
+                            note: "Even inside a deep pit, you hold onto hope and trust that God will not abandon you."
+                        },
+                        {
+                            text: "Cry out in despair at your brothers and curse their betrayal.",
+                            wisdom: -5, faith: -4, rule: 0,
+                            ref: "Genesis 37:23–28",
+                            note: "Your pain is real, yet anger drains your inner steadiness."
+                        },
+                        {
+                            text: "Stay calm and pay close attention to who is arriving.",
+                            wisdom: 8, faith: 6, rule: 0,
+                            ref: "Genesis 37:25–28",
+                            note: "You keep a clear head and observe what unfolds around you."
+                        }
+                    ]
+                },
+                {
+                    chapter: "Genesis 39 • Question 3",
+                    question: "You are sold into Egypt into the house of Potiphar. How do you approach your new duties?",
+                    story: "You are in a foreign land far from family, yet success follows your work. Potiphar gradually places his entire household in your care.",
+                    choices: [
+                        {
+                            text: "Work honestly and diligently as if serving a higher purpose.",
+                            wisdom: 10, faith: 10, rule: 8,
+                            ref: "Genesis 39:2–6",
+                            note: "Your dependability brings blessing to the house, and Potiphar trusts you with everything."
+                        },
+                        {
+                            text: "Do only the bare minimum – after all, you are treated as a slave.",
+                            wisdom: -5, faith: -3, rule: -4,
+                            ref: "Genesis 39:2–6",
+                            note: "Resentment and passivity would waste a chance to prove your capability."
+                        },
+                        {
+                            text: "Use your master's trust to quietly secure personal comfort.",
+                            wisdom: 4, faith: -5, rule: 5,
+                            ref: "Genesis 39:4–6",
+                            note: "You gain influence, though self-interest weakens your integrity."
+                        }
+                    ]
+                },
+                {
+                    chapter: "Genesis 39 • Question 4",
+                    question: "Potiphar's wife pressures and tempts you. How do you respond?",
+                    story: "It is a dangerous trap – refusing may bring false accusations, while giving in betrays trust and conscience.",
+                    choices: [
+                        {
+                            text: "Refuse firmly and run away, whatever the cost may be.",
+                            wisdom: 8, faith: 14, rule: 2,
+                            ref: "Genesis 39:7–20",
+                            note: "You keep your conscience clear, even though a false accusation sends you to prison."
+                        },
+                        {
+                            text: "Try to negotiate with her so you neither offend her nor give in.",
+                            wisdom: 4, faith: -4, rule: 0,
+                            ref: "Genesis 39:8–12",
+                            note: "Lingering in a risky spot raises the danger of things spiraling."
+                        },
+                        {
+                            text: "Give in under pressure out of fear of her influence.",
+                            wisdom: -10, faith: -12, rule: -5,
+                            ref: "Genesis 39:7–10",
+                            note: "You betray trust and lose your inner anchor."
+                        }
+                    ]
+                },
+                {
+                    chapter: "Genesis 40 • Question 5",
+                    question: "You are imprisoned unjustly. Pharaoh's cupbearer and baker have troubling dreams. How do you react?",
+                    story: "Both men are anxious about their dreams and have no interpreter. In prison, you have already earned the warden's trust.",
+                    choices: [
+                        {
+                            text: "Help them, say that interpretations belong to God, and ask the cupbearer to remember you.",
+                            wisdom: 10, faith: 12, rule: 4,
+                            ref: "Genesis 40:8–15",
+                            note: "Both dreams come true just as you interpreted them, though the cupbearer forgets you for a time."
+                        },
+                        {
+                            text: "Refuse to help since no one helped get you out of prison.",
+                            wisdom: -6, faith: -6, rule: -3,
+                            ref: "Genesis 40:6–8",
+                            note: "Bitterness would close the path that later leads you to Pharaoh's court."
+                        },
+                        {
+                            text: "Interpret their dreams but say nothing to the cupbearer and wait.",
+                            wisdom: 6, faith: 5, rule: 0,
+                            ref: "Genesis 40:12–19",
+                            note: "Your interpretation is accurate, though you miss asking for help with your release."
+                        }
+                    ]
+                },
+                {
+                    chapter: "Genesis 41 • Question 6",
+                    question: "After two years, you are suddenly summoned before Pharaoh. What do you say?",
+                    story: "Pharaoh has dreamed of seven fat cows and seven thin cows, and seven grain heads. He looks to you for an answer.",
+                    choices: [
+                        {
+                            text: "Say that wisdom is not yours alone, and God will give Pharaoh a peaceful answer.",
+                            wisdom: 12, faith: 14, rule: 10,
+                            ref: "Genesis 41:14–32",
+                            note: "Humility before Pharaoh gives you clarity and authority as you explain both dreams."
+                        },
+                        {
+                            text: "Present yourself as the finest dream interpreter in all of Egypt.",
+                            wisdom: 2, faith: -6, rule: 6,
+                            ref: "Genesis 41:16",
+                            note: "You sound confident, yet claim credit that does not belong to you."
+                        },
+                        {
+                            text: "Remind Pharaoh first that you spent years in prison unjustly.",
+                            wisdom: -4, faith: -2, rule: -4,
+                            ref: "Genesis 41:14–16",
+                            note: "Instead of addressing Pharaoh's crisis, you focus on your own grievance."
+                        }
+                    ]
+                },
+                {
+                    chapter: "Genesis 41 • Question 7",
+                    question: "Pharaoh appoints you ruler over Egypt. How do you manage the seven years of plenty?",
+                    story: "You foretold seven abundant years followed by seven years of severe famine. The land awaits your plan.",
+                    choices: [
+                        {
+                            text: "Set up a strict yet fair reserve: store a fifth of the harvest for all seven famine years.",
+                            wisdom: 14, faith: 8, rule: 16,
+                            ref: "Genesis 41:33–49",
+                            note: "The risk pays off – stored grain sustains Egypt through the entire seven-year famine."
+                        },
+                        {
+                            text: "Store only a small reserve so people enjoy full abundance in the good years.",
+                            wisdom: -12, faith: -4, rule: -14,
+                            ref: "Genesis 41:47–57",
+                            note: "The risk backfires – when the long famine hits, small reserves run out quickly."
+                        },
+                        {
+                            text: "Create a tight state monopoly and sell grain at a steep price.",
+                            wisdom: 5, faith: -6, rule: 10,
+                            ref: "Genesis 41:53–57",
+                            note: "The crown gains vast wealth and control, while people face harsh terms."
+                        }
+                    ]
+                },
+                {
+                    chapter: "Genesis 42 • Question 8",
+                    question: "Famine spreads across the land and your brothers arrive to buy grain without recognizing you. How do you act?",
+                    story: "The men who once threw you into a pit bow down before you, just as in your childhood dreams.",
+                    choices: [
+                        {
+                            text: "Hold back emotion, speak firmly, and test whether they are honest and changed.",
+                            wisdom: 12, faith: 6, rule: 10,
+                            ref: "Genesis 42:6–24",
+                            note: "You want to see if your brothers have changed and care for your father and Benjamin."
+                        },
+                        {
+                            text: "Reveal who you are right away and embrace them without testing them.",
+                            wisdom: -2, faith: 10, rule: 2,
+                            ref: "Genesis 42:7–9",
+                            note: "An immediate reveal brings strong emotion, without testing whether their hearts shifted."
+                        },
+                        {
+                            text: "Accuse them of spying and imprison most of them until they bring Benjamin.",
+                            wisdom: 5, faith: -4, rule: 6,
+                            ref: "Genesis 42:9–20",
+                            note: "Firm pressure forces their return, though heavy worry falls on your father at home."
+                        }
+                    ]
+                },
+                {
+                    chapter: "Genesis 44 • Question 9",
+                    question: "The silver cup is found in Benjamin's sack, and Judah offers himself as a slave in Benjamin's place.",
+                    story: "Judah pleads to stay in slavery instead of Benjamin because losing the boy would break your aging father's heart.",
+                    choices: [
+                        {
+                            text: "Recognize genuine repentance and self-sacrifice – choose to reveal the truth.",
+                            wisdom: 12, faith: 14, rule: 8,
+                            ref: "Genesis 44:18–34; 45:1–5",
+                            note: "Judah's willingness to stand in for Benjamin proves real change and brings the turning point."
+                        },
+                        {
+                            text: "Accept Judah as a slave and send Benjamin away to test their resolve further.",
+                            wisdom: -4, faith: -6, rule: 4,
+                            ref: "Genesis 44:16–17",
+                            note: "You prolong the test even after real care for your father is already shown."
+                        },
+                        {
+                            text: "Declare that only the one found with the cup will be held.",
+                            wisdom: 2, faith: -4, rule: 6,
+                            ref: "Genesis 44:17",
+                            note: "You stick to a strict rule while overlooking Judah's plea for your father."
+                        }
+                    ]
+                },
+                {
+                    chapter: "Genesis 45–50 • Question 10",
+                    question: "Jacob has died and your brothers fear revenge. How do you close your family's story?",
+                    story: "Your brothers send word asking for forgiveness and come fearing you will now repay every wrong.",
+                    choices: [
+                        {
+                            text: "Forgive them wholeheartedly: what you meant for evil, God turned for good.",
+                            wisdom: 14, faith: 16, rule: 12,
+                            ref: "Genesis 50:15–21",
+                            note: "Forgiveness heals the family and gives purpose even to the hardest years you endured."
+                        },
+                        {
+                            text: "Forgive them, yet keep them under close watch for the rest of your days.",
+                            wisdom: 6, faith: 4, rule: 8,
+                            ref: "Genesis 50:19–21",
+                            note: "The family stays safe, though full trust takes longer to rebuild."
+                        },
+                        {
+                            text: "Remind them of every past wrong so they never forget.",
+                            wisdom: -10, faith: -10, rule: -6,
+                            ref: "Genesis 50:17–20",
+                            note: "Withholding forgiveness keeps fear and old wounds alive across the family."
+                        }
+                    ]
+                }
+            ],
+            endings: {
+                high: {
+                    title: "Wise Savior of Egypt and Uniter of the Family",
+                    desc: "You moved through pit, slavery, and prison without letting bitterness break you. You saved Egypt from famine and forgave your brothers so new hope could grow for the entire family."
+                },
+                mid: {
+                    title: "Firm Yet Capable Governor",
+                    desc: "Egypt survived the famine under your leadership and your choices carried weight. Still, some old wounds remained tender and family trust had to be rebuilt step by step."
+                },
+                low: {
+                    title: "A Hard Road Across the Desert",
+                    desc: "Trials and grievances left deep marks along the way. The story shows how hard it is to keep trust, wisdom, and peace when circumstances turn against you."
+                }
+            }
+        }
+    };
+
+    let lang = "sk";
     let selectedMode = "balanced";
     let stats = { wisdom: 10, faith: 10, rule: 10 };
     let currentIndex = 0;
+    let history = [];
+    let pendingNextIndex = null;
 
-    const questions = [
-        {
-            chapter: "Genezis 37 • Otázka 1",
-            question: "Otec Jakub ti dáva pestrý plášť a bratia ťa znenávidia. Ako zareaguješ na ich pohľady?",
-            story: "Jakub ťa uprednostňuje pred staršími bratmi a ty si im práve vyrozprával sny o snopoch a hviezdach, ktoré sa ti klaňajú. Bratia na teba žiarlia.",
-            choices: [
-                { text: "Zoberieš plášť s vďakou, no nabudúce budeš rozprávať opatrnejšie.", wisdom: 8, faith: 5, rule: 0 },
-                { text: "Oblečieš si ho hrdo pred nimi, nech vidia, že ťa má otec najradšej.", wisdom: -4, faith: 2, rule: 0 },
-                { text: "Odmietneš plášť, aby si nerozdúchaval napätie v rodine.", wisdom: 6, faith: 6, rule: 0 }
-            ]
-        },
-        {
-            chapter: "Genezis 37 • Otázka 2",
-            question: "Bratia ťa chytia pri Dótane a hodia do prázdnej jamy. Čo urobíš?",
-            story: "Namiesto toho, aby ťa vypočuli, strhnú z teba plášť a hodia ťa do jamy. Z diaľky sa blížia obchodníci na ceste do Egypta.",
-            choices: [
-                { text: "Modlíš sa a prosíš Boha o ochranu, hoci nevieš, čo bude ďalej.", wisdom: 4, faith: 12, rule: 0 },
-                { text: "Zúfalo kričíš na bratov a preklínaš ich za zradu.", wisdom: -5, faith: -4, rule: 0 },
-                { text: "Snažíš sa zachovať pokoj a všímaš si, kto prichádza.", wisdom: 8, faith: 6, rule: 0 }
-            ]
-        },
-        {
-            chapter: "Genezis 39 • Otázka 3",
-            question: "Predali ťa do Egypta do domu hodnostára Putifara. Ako pristúpiš k novej práci?",
-            story: "Si v cudzej krajine bez rodiny, no darí sa ti v každej úlohe. Putifar ti postupne zveruje správu celého svojho domu.",
-            choices: [
-                { text: "Pracuješ poctivo a svedomito, akoby si slúžil pre vyšší cieľ.", wisdom: 10, faith: 10, rule: 8 },
-                { text: "Robíš len to najnutnejšie – veď si predsa len otrok.", wisdom: -5, faith: -3, rule: -4 },
-                { text: "Využiješ dôveru pána na to, aby si si potichu zabezpečil lepší život.", wisdom: 4, faith: -5, rule: 5 }
-            ]
-        },
-        {
-            chapter: "Genezis 39 • Otázka 4",
-            question: "Putifarova žena na teba nalieha a pokúša ťa. Ako sa rozhodneš?",
-            story: "Je to nebezpečná situácia – ak odmietneš, môže ťa ohovoriť; ak ustúpiš, zradíš dôveru aj svoje svedomie.",
-            choices: [
-                { text: "Rázne odmietneš a utečieš preč, nech to stojí čokoľvek.", wisdom: 8, faith: 14, rule: 2 },
-                { text: "Snažíš sa s ňou vyjednávať, aby si ju neurazil a zároveň neodovzdal.", wisdom: 4, faith: -4, rule: 0 },
-                { text: "Podľahneš nátlaku zo strachu z jej vplyvu.", wisdom: -10, faith: -12, rule: -5 }
-            ]
-        },
-        {
-            chapter: "Genezis 40 • Otázka 5",
-            question: "Si neprávom vo väzení. Faraónov čašník a pekár majú zvláštne sny. Ako reaguješ?",
-            story: "Obaja sú znepokojení zo svojich snov a nemajú nikoho, kto by im ich vyložil. Ty si vo väzení získal rešpekt dozorcu.",
-            choices: [
-                { text: "Pomôžeš im a povieš, že výklad patrí Bohu – požiadaš čašníka, aby si na teba spomenul.", wisdom: 10, faith: 12, rule: 4 },
-                { text: "Odmietneš im pomôcť, pretože tebe nikto nepomohol dostať sa von.", wisdom: -6, faith: -6, rule: -3 },
-                { text: "Vyložíš im sny, ale čašníkovi nič nehovoríš a čakáš, čo bude.", wisdom: 6, faith: 5, rule: 0 }
-            ]
-        },
-        {
-            chapter: "Genezis 41 • Otázka 6",
-            question: "Čašník na teba dva roky zabudol, no teraz ťa naraz volajú pred faraóna. Čo povieš?",
-            story: "Faraón mal dva sny o siedmich tučných a siedmich chudých kravách a o siedmich klasoch. Očakáva od teba odpoveď.",
-            choices: [
-                { text: "Povieš, že múdrosť nie je tvoja, ale Boh dá faraónovi pokojnú odpoveď.", wisdom: 12, faith: 14, rule: 10 },
-                { text: "Predstavíš sa ako najlepší vykladač snov v celom Egypte.", wisdom: 2, faith: -6, rule: 6 },
-                { text: "Najprv pripomenieš faraónovi, že si vo väzení sedel neprávom.", wisdom: -4, faith: -2, rule: -4 }
-            ]
-        },
-        {
-            chapter: "Genezis 41 • Otázka 7",
-            question: "Faraón ťa ustanoví za správcu Egypta. Ako nastavíš sedem rokov hojnosti?",
-            story: "Predpovedal si sedem úrodných rokov a po nich sedem rokov hladomoru. Celá krajina teraz čaká na tvoje rozhodnutie.",
-            choices: [
-                { text: "Zavedieš prísne, ale spravodlivé skladovanie piatiny úrody do štátnych sýpok.", wisdom: 14, faith: 8, rule: 16 },
-                { text: "Rozdáš všetku úrodu hneď, aby boli ľudia v prvých rokoch spokojní.", wisdom: -10, faith: 0, rule: -12 },
-                { text: "Spravíš zo zásob prísny štátny monopol s vysokými cenami.", wisdom: 6, faith: -6, rule: 10 }
-            ]
-        },
-        {
-            chapter: "Genezis 42 • Otázka 8",
-            question: "Hladomor dolieha na celý svet a prichádzajú tvoji bratia. Nespoznajú ťa. Ako sa zachováš?",
-            story: "Stoja pred tebou muži, ktorí ťa kedysi hodili do jamy. Poklonia sa ti – presne ako v tvojich snoch z mladosti.",
-            choices: [
-                { text: "Ovládneš emócie, hovoríš prísne a preveríš, či sú úprimní a hovoria pravdu.", wisdom: 12, faith: 6, rule: 10 },
-                { text: "Hneď im prezradíš, kto si, a objímeš ich bez akéhokoľvek overovania.", wisdom: -2, faith: 10, rule: 2 },
-                { text: "Obviníš ich zo špionáže a hneď uväzníš všetkých okrem jedného, aby priniesli Benjamína.", wisdom: 5, faith: -4, rule: 6 }
-            ]
-        },
-        {
-            chapter: "Genezis 44 • Otázka 9",
-            question: "Strieborný pohár sa nájde u najmladšieho Benjamína. Júda sa ponúkne do otroctva namiesto neho.",
-            story: "Júda prosí, aby mohol zostať v otroctve namiesto Benjamína, pretože smrť chlapca by zlomila srdce vášmu otcovi Jakubovi.",
-            choices: [
-                { text: "Vidíš úprimnú zmenu srdca a obetu – rozhodneš sa odhaliť pravdu.", wisdom: 12, faith: 14, rule: 8 },
-                { text: "Prijmeš Júdu ako otroka a Benjamína pošleš preč, aby si otestoval ich odvahu ešte viac.", wisdom: -4, faith: -6, rule: 4 },
-                { text: "Povieš, že potrestáš len vinníka, u ktorého sa pohár našiel.", wisdom: 2, faith: -4, rule: 6 }
-            ]
-        },
-        {
-            chapter: "Genezis 45–50 • Otázka 10",
-            question: "Otec Jakub zomrel a bratia sa boja pomsty. Ako uzavrieš príbeh svojej rodiny?",
-            story: "Bratia ti posielajú odkaz s prosbou o odpustenie a sami prichádzajú s obavou, že im teraz vrátiš všetko zlé.",
-            choices: [
-                { text: "Odpustíš im z celého srdca: čo vy ste zamýšľali na zlé, Boh obrátil na dobré.", wisdom: 14, faith: 16, rule: 12 },
-                { text: "Odpustíš im, no ponecháš si nad nimi prísny dohľad do konca života.", wisdom: 6, faith: 4, rule: 8 },
-                { text: "Pripomenieš im každú krivdu z minulosti, nech nikdy nezabudnú.", wisdom: -10, faith: -10, rule: -6 }
-            ]
+    function t() {
+        return i18n[lang];
+    }
+
+    function formatDelta(label, delta) {
+        if (delta === 0) return null;
+        const sign = delta > 0 ? `+${delta}` : `${delta}`;
+        return `${sign} ${label}`;
+    }
+
+    function setLanguage(newLang) {
+        if (lang === newLang) return;
+        stopSpeech();
+        lang = newLang;
+        document.documentElement.lang = newLang;
+
+        document.getElementById("lang-sk").classList.toggle("active", newLang === "sk");
+        document.getElementById("lang-en").classList.toggle("active", newLang === "en");
+
+        applyStaticTranslations();
+
+        if (!document.getElementById("game-screen").classList.contains("hidden")) {
+            if (!document.getElementById("feedback-panel").classList.contains("hidden")) {
+                renderQuestion();
+            } else {
+                renderQuestion();
+            }
+        } else if (!document.getElementById("end-screen").classList.contains("hidden")) {
+            showEnding();
         }
-    ];
+    }
+
+    function applyStaticTranslations() {
+        const tr = t();
+        document.getElementById("ui-top-ref").innerHTML = tr.topRef;
+        document.getElementById("ui-title").innerText = tr.title;
+        document.getElementById("ui-lead").innerText = tr.lead;
+        document.getElementById("ui-audio-title").innerText = tr.audioTitle;
+        document.getElementById("ui-btn-listen").innerText = tr.btnListen;
+        document.getElementById("ui-btn-stop").innerText = tr.btnStop;
+        document.getElementById("summary-text").innerText = tr.summaryText;
+        document.getElementById("audio-status").innerText = tr.audioIdle;
+
+        document.getElementById("mode-balanced-title").innerText = tr.modeBalancedTitle;
+        document.getElementById("mode-balanced-desc").innerText = tr.modeBalancedDesc;
+        document.getElementById("mode-wise-title").innerText = tr.modeWiseTitle;
+        document.getElementById("mode-wise-desc").innerText = tr.modeWiseDesc;
+        document.getElementById("mode-hard-title").innerText = tr.modeHardTitle;
+        document.getElementById("mode-hard-desc").innerText = tr.modeHardDesc;
+
+        document.getElementById("ui-btn-start").innerText = tr.btnStart;
+        document.getElementById("lbl-wisdom").innerText = tr.lblWisdom;
+        document.getElementById("lbl-faith").innerText = tr.lblFaith;
+        document.getElementById("lbl-rule").innerText = tr.lblRule;
+        document.getElementById("ui-btn-lobby").innerText = tr.btnLobby;
+
+        document.getElementById("ui-end-top").innerText = tr.endTop;
+        document.getElementById("end-lbl-wisdom").innerText = tr.lblWisdom;
+        document.getElementById("end-lbl-faith").innerText = tr.lblFaith;
+        document.getElementById("end-lbl-rule").innerText = tr.lblRule;
+        document.getElementById("ui-summary-heading").innerText = tr.summaryHeading;
+        document.getElementById("ui-btn-restart").innerText = tr.btnRestart;
+        document.getElementById("ui-btn-lobby-end").innerText = tr.btnLobbyEnd;
+    }
 
     function playSummarySpeech() {
         const statusEl = document.getElementById("audio-status");
         const text = document.getElementById("summary-text").innerText;
+        const tr = t();
 
         if (!("speechSynthesis" in window)) {
-            statusEl.innerText = "Tvoj prehliadač nepodporuje hlasové čítanie – prečítaj si text vyššie.";
+            statusEl.innerText = tr.audioUnsupported;
             return;
         }
 
         window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = "sk-SK";
+        utterance.lang = tr.speechLang;
         utterance.rate = 0.98;
 
         utterance.onstart = () => {
-            statusEl.innerText = "Čítam text...";
+            statusEl.innerText = tr.audioSpeaking;
         };
         utterance.onend = () => {
-            statusEl.innerText = "Čítanie dokončené.";
+            statusEl.innerText = tr.audioDone;
         };
         utterance.onerror = () => {
-            statusEl.innerText = "Nepodarilo sa spustiť hlasové čítanie.";
+            statusEl.innerText = tr.audioError;
         };
 
         window.speechSynthesis.speak(utterance);
@@ -615,7 +1298,7 @@ HTML_CONTENT = """
         }
         const statusEl = document.getElementById("audio-status");
         if (statusEl) {
-            statusEl.innerText = "Čítanie zastavené.";
+            statusEl.innerText = t().audioStopped;
         }
     }
 
@@ -629,10 +1312,14 @@ HTML_CONTENT = """
         stopSpeech();
         stats = { ...modes[selectedMode] };
         currentIndex = 0;
+        history = [];
+        pendingNextIndex = null;
 
         document.getElementById("lobby-screen").classList.add("hidden");
         document.getElementById("end-screen").classList.add("hidden");
         document.getElementById("game-screen").classList.remove("hidden");
+        document.getElementById("feedback-panel").classList.add("hidden");
+        document.getElementById("choices-box").classList.remove("hidden");
 
         updateStatsUI();
         renderQuestion();
@@ -652,38 +1339,79 @@ HTML_CONTENT = """
     }
 
     function renderQuestion() {
-        if (currentIndex >= questions.length) {
+        const qs = t().questions;
+        if (currentIndex >= qs.length) {
             showEnding();
             return;
         }
 
-        const q = questions[currentIndex];
+        const q = qs[currentIndex];
         document.getElementById("chapter-badge").innerText = q.chapter;
-        document.getElementById("step-text").innerText = `Otázka ${currentIndex + 1} / ${questions.length}`;
-        document.getElementById("progress-bar").style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+        document.getElementById("step-text").innerText = t().stepFormat(currentIndex + 1, qs.length);
+        document.getElementById("progress-bar").style.width = `${((currentIndex + 1) / qs.length) * 100}%`;
         document.getElementById("question-heading").innerText = q.question;
         document.getElementById("story-text").innerText = q.story;
 
+        document.getElementById("feedback-panel").classList.add("hidden");
         const choicesBox = document.getElementById("choices-box");
+        choicesBox.classList.remove("hidden");
         choicesBox.innerHTML = "";
 
-        q.choices.forEach(choice => {
+        q.choices.forEach((choice, cIdx) => {
             const btn = document.createElement("button");
+            btn.type = "button";
             btn.className = "choice-btn";
             btn.innerText = choice.text;
-            btn.onclick = () => {
-                stats.wisdom += choice.wisdom;
-                stats.faith += choice.faith;
-                stats.rule += choice.rule;
-                updateStatsUI();
-                currentIndex++;
-                renderQuestion();
-            };
+            btn.onclick = () => handleChoice(currentIndex, cIdx);
             choicesBox.appendChild(btn);
         });
     }
 
+    function handleChoice(qIdx, cIdx) {
+        const tr = t();
+        const q = tr.questions[qIdx];
+        const choice = q.choices[cIdx];
+
+        stats.wisdom += choice.wisdom;
+        stats.faith += choice.faith;
+        stats.rule += choice.rule;
+        updateStatsUI();
+
+        history.push({
+            qIdx,
+            cIdx,
+            wisdom: choice.wisdom,
+            faith: choice.faith,
+            rule: choice.rule
+        });
+
+        const parts = [
+            formatDelta(tr.lblWisdom, choice.wisdom),
+            formatDelta(tr.lblFaith, choice.faith),
+            formatDelta(tr.lblRule, choice.rule)
+        ].filter(Boolean);
+
+        document.getElementById("choices-box").classList.add("hidden");
+        const feedbackPanel = document.getElementById("feedback-panel");
+        feedbackPanel.classList.remove("hidden");
+
+        document.getElementById("feedback-ref").innerText = choice.ref;
+        document.getElementById("feedback-deltas").innerText = parts.length ? parts.join(" • ") : "0";
+        document.getElementById("feedback-note").innerText = choice.note;
+
+        const isLast = qIdx + 1 >= tr.questions.length;
+        document.getElementById("ui-btn-next").innerText = isLast ? tr.btnFinish : tr.btnNext;
+        pendingNextIndex = qIdx + 1;
+    }
+
+    function advanceFromFeedback() {
+        currentIndex = pendingNextIndex ?? (currentIndex + 1);
+        pendingNextIndex = null;
+        renderQuestion();
+    }
+
     function showEnding() {
+        const tr = t();
         document.getElementById("game-screen").classList.add("hidden");
         document.getElementById("end-screen").classList.remove("hidden");
 
@@ -692,23 +1420,37 @@ HTML_CONTENT = """
         document.getElementById("end-rule").innerText = stats.rule;
 
         const total = stats.wisdom + stats.faith + stats.rule;
-        let title = "";
-        let desc = "";
+        let ending = tr.endings.low;
 
         if (total >= 135 && stats.faith >= 55) {
-            title = "Múdry záchranca Egypta a zjednotiteľ rodiny";
-            desc = "Prešiel si jamou, otroctvom aj väzením bez toho, aby ťa zlomila zatrpknutosť. Zachránil si Egypt pred hladomorom a odpustil bratom tak, že z ťažkých čias vznikla nová nádej pre celý rod.";
+            ending = tr.endings.high;
         } else if (total >= 75) {
-            title = "Prísny, ale schopný miestodržiteľ";
-            desc = "Egypt pod tvojím vedením prežil hladomor a tvoje rozhodnutia mali váhu. Niektoré rany z minulosti však ostali citlivé a vzťahy v rodine si musel vybojovať krok za krokom.";
-        } else {
-            title = "Ťažká cesta cez púšť";
-            desc = "Skúšky a krivdy zanechali na tvojej ceste výrazné stopy. Príbeh ukazuje, aké ťažké je udržať si dôveru, múdrosť a pokoj, keď okolnosti idú proti tebe.";
+            ending = tr.endings.mid;
         }
 
-        document.getElementById("ending-title").innerText = title;
-        document.getElementById("ending-desc").innerText = desc;
+        document.getElementById("ending-title").innerText = ending.title;
+        document.getElementById("ending-desc").innerText = ending.desc;
+
+        const listEl = document.getElementById("history-list");
+        listEl.innerHTML = "";
+
+        history.forEach((entry, idx) => {
+            const q = tr.questions[entry.qIdx];
+            const choice = q.choices[entry.cIdx];
+            const deltas = [
+                formatDelta(tr.lblWisdom, entry.wisdom),
+                formatDelta(tr.lblFaith, entry.faith),
+                formatDelta(tr.lblRule, entry.rule)
+            ].filter(Boolean).join(", ");
+
+            const li = document.createElement("li");
+            li.className = "history-item";
+            li.innerHTML = `<strong>${idx + 1}. ${q.chapter}:</strong> ${choice.text} <span style="color: var(--gold);">(${deltas || "0"})</span>`;
+            listEl.appendChild(li);
+        });
     }
+
+    applyStaticTranslations();
 </script>
 
 </body>
