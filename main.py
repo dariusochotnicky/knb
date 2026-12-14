@@ -19,6 +19,7 @@ HTML_CONTENT = """
             --gold-bright: #ffd37a;
             --sand: #c9ad7c;
             --terracotta: #b85d3b;
+            --danger: #d9534f;
             --text: #f3ede2;
             --text-muted: #b3a792;
             --border: rgba(230, 184, 92, 0.22);
@@ -45,7 +46,7 @@ HTML_CONTENT = """
 
         .container {
             width: 100%;
-            max-width: 800px;
+            max-width: 820px;
             background: linear-gradient(180deg, rgba(28, 25, 19, 0.96), rgba(16, 14, 10, 0.98));
             border: 1px solid var(--border);
             border-radius: 18px;
@@ -61,6 +62,7 @@ HTML_CONTENT = """
 
         .top-bar {
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
             gap: 12px;
@@ -72,6 +74,29 @@ HTML_CONTENT = """
             letter-spacing: 3px;
             font-size: 0.78rem;
             color: var(--gold);
+        }
+
+        .top-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .icon-btn:hover, .icon-btn.active {
+            border-color: var(--gold);
+            color: var(--gold-bright);
         }
 
         .lang-switch {
@@ -109,8 +134,23 @@ HTML_CONTENT = """
             text-align: center;
             color: var(--text-muted);
             line-height: 1.6;
-            margin: 0 auto 22px;
-            max-width: 640px;
+            margin: 0 auto 20px;
+            max-width: 650px;
+        }
+
+        .save-banner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: rgba(230, 184, 92, 0.08);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 20px;
+            font-size: 0.86rem;
+            color: var(--sand);
         }
 
         .audio-panel {
@@ -118,7 +158,7 @@ HTML_CONTENT = """
             border: 1px solid var(--border);
             border-radius: 14px;
             padding: 18px;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
         }
 
         .audio-header {
@@ -173,16 +213,16 @@ HTML_CONTENT = """
 
         .mode-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 14px;
-            margin-bottom: 26px;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
         }
 
         .mode-card {
             background: var(--bg-elevated);
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 16px;
+            padding: 14px;
             cursor: pointer;
             transition: all 0.2s ease;
         }
@@ -202,13 +242,13 @@ HTML_CONTENT = """
             font-weight: 700;
             color: var(--gold-bright);
             margin-bottom: 6px;
-            font-size: 1rem;
+            font-size: 0.98rem;
         }
 
         .mode-desc {
-            font-size: 0.88rem;
+            font-size: 0.84rem;
             color: var(--text-muted);
-            line-height: 1.45;
+            line-height: 1.42;
         }
 
         .btn-primary {
@@ -236,7 +276,13 @@ HTML_CONTENT = """
             justify-content: space-between;
             align-items: center;
             gap: 12px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
+        }
+
+        .hud-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
 
         .chapter-tag {
@@ -253,6 +299,22 @@ HTML_CONTENT = """
             font-size: 0.88rem;
             color: var(--text-muted);
             font-weight: 600;
+        }
+
+        .timer-badge {
+            background: rgba(230, 184, 92, 0.14);
+            border: 1px solid var(--gold);
+            color: var(--gold-bright);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 800;
+        }
+
+        .timer-badge.urgent {
+            border-color: var(--danger);
+            color: #ff8b87;
+            background: rgba(217, 83, 79, 0.16);
         }
 
         .progress-track {
@@ -328,13 +390,28 @@ HTML_CONTENT = """
             background: var(--bg-elevated);
             border: 1px solid var(--border);
             border-radius: 11px;
-            padding: 15px 18px;
+            padding: 14px 18px;
             color: var(--text);
             font-size: 0.98rem;
             line-height: 1.45;
             text-align: left;
             cursor: pointer;
             transition: all 0.2s ease;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .choice-key {
+            background: rgba(230, 184, 92, 0.16);
+            color: var(--gold-bright);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 2px 7px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            flex-shrink: 0;
+            margin-top: 1px;
         }
 
         .choice-btn:hover {
@@ -371,6 +448,11 @@ HTML_CONTENT = """
             color: var(--text);
         }
 
+        .shortcut-hint {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
         .secondary-row {
             margin-top: 18px;
             display: flex;
@@ -398,6 +480,16 @@ HTML_CONTENT = """
             border-radius: 14px;
             padding: 22px;
             margin-bottom: 20px;
+        }
+
+        .ending-tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gold);
+            margin-bottom: 6px;
+            font-weight: 700;
         }
 
         .ending-title {
@@ -460,9 +552,12 @@ HTML_CONTENT = """
 <div class="container">
     <div class="top-bar">
         <div class="subtitle-top" id="ui-top-ref">Genezis 37 &bull; 39–50</div>
-        <div class="lang-switch">
-            <button type="button" id="lang-sk" class="lang-btn active" onclick="setLanguage('sk')">SK</button>
-            <button type="button" id="lang-en" class="lang-btn" onclick="setLanguage('en')">EN</button>
+        <div class="top-controls">
+            <button type="button" id="btn-sound" class="icon-btn active" onclick="toggleSound()">Zvuk: ON</button>
+            <div class="lang-switch">
+                <button type="button" id="lang-sk" class="lang-btn active" onclick="setLanguage('sk')">SK</button>
+                <button type="button" id="lang-en" class="lang-btn" onclick="setLanguage('en')">EN</button>
+            </div>
         </div>
     </div>
 
@@ -472,6 +567,11 @@ HTML_CONTENT = """
         <p id="ui-lead" class="lead">
             Vitaj v lobby. Prejdi 10 kľúčových situácií zo života Jozefa – od žiarlivosti bratov v Kanaáne, cez väzenie v Egypte a výklad snov až po odpustenie rodine.
         </p>
+
+        <div class="save-banner">
+            <span id="save-summary-text">Najlepšie skóre: 0 • Odomknuté konce: 0 / 5</span>
+            <button type="button" id="btn-reset-save" class="link-btn" onclick="resetSavedProgress()">Vymazať uložený postup</button>
+        </div>
 
         <div class="audio-panel">
             <div class="audio-header">
@@ -488,7 +588,7 @@ HTML_CONTENT = """
         <div class="mode-grid">
             <div class="mode-card active" data-mode="balanced" onclick="selectMode('balanced', this)">
                 <div id="mode-balanced-title" class="mode-title">Zlatý stred</div>
-                <div id="mode-balanced-desc" class="mode-desc">Štandardný štart (Múdrosť 10, Viera 10, Správa 10). Ideálne na prvé prejdenie.</div>
+                <div id="mode-balanced-desc" class="mode-desc">Štandardný štart (Múdrosť 10, Viera 10, Správa 10).</div>
             </div>
             <div class="mode-card" data-mode="wise" onclick="selectMode('wise', this)">
                 <div id="mode-wise-title" class="mode-title">Radca faraóna</div>
@@ -496,7 +596,11 @@ HTML_CONTENT = """
             </div>
             <div class="mode-card" data-mode="hard" onclick="selectMode('hard', this)">
                 <div id="mode-hard-title" class="mode-title">Tvrdá skúška</div>
-                <div id="mode-hard-desc" class="mode-desc">Náročnejší začiatok (Múdrosť 5, Viera 5, Správa 5) pre lovcov ťažších koncov.</div>
+                <div id="mode-hard-desc" class="mode-desc">Náročnejší začiatok (Múdrosť 5, Viera 5, Správa 5).</div>
+            </div>
+            <div class="mode-card" data-mode="timed" onclick="selectMode('timed', this)">
+                <div id="mode-timed-title" class="mode-title">Rýchly dvor faraóna</div>
+                <div id="mode-timed-desc" class="mode-desc">20 sekúnd na každú otázku – rozhoduj sa pod tlakom času.</div>
             </div>
         </div>
 
@@ -507,7 +611,10 @@ HTML_CONTENT = """
     <div id="game-screen" class="hidden">
         <div class="hud-top">
             <span id="chapter-badge" class="chapter-tag">Kapitola</span>
-            <span id="step-text" class="step-counter">Otázka 1 / 10</span>
+            <div class="hud-right">
+                <span id="timer-badge" class="timer-badge hidden">20s</span>
+                <span id="step-text" class="step-counter">Otázka 1 / 10</span>
+            </div>
         </div>
 
         <div class="progress-track">
@@ -544,6 +651,7 @@ HTML_CONTENT = """
 
         <div class="secondary-row">
             <button type="button" id="ui-btn-lobby" class="link-btn" onclick="backToLobby()">Späť do lobby</button>
+            <span id="ui-shortcut-hint" class="shortcut-hint">Klávesy: 1–3 odpoveď • Enter pokračovať</span>
         </div>
     </div>
 
@@ -551,6 +659,7 @@ HTML_CONTENT = """
     <div id="end-screen" class="hidden">
         <div id="ui-end-top" class="subtitle-top">Záver príbehu</div>
         <div class="ending-card">
+            <div id="ending-badge" class="ending-tag">Koniec 1 / 5</div>
             <h2 id="ending-title" class="ending-title"></h2>
             <p id="ending-desc" class="ending-text"></p>
         </div>
@@ -583,10 +692,14 @@ HTML_CONTENT = """
 </div>
 
 <script>
+    const STORAGE_KEY = "jozef_game_save_v1";
+    const QUESTION_TIME_LIMIT = 20;
+
     const modes = {
-        balanced: { wisdom: 10, faith: 10, rule: 10 },
-        wise:     { wisdom: 20, faith: 10, rule: 12 },
-        hard:     { wisdom: 5,  faith: 5,  rule: 5 }
+        balanced: { wisdom: 10, faith: 10, rule: 10, timed: false },
+        wise:     { wisdom: 20, faith: 10, rule: 12, timed: false },
+        hard:     { wisdom: 5,  faith: 5,  rule: 5,  timed: false },
+        timed:    { wisdom: 10, faith: 10, rule: 10, timed: true  }
     };
 
     const i18n = {
@@ -605,11 +718,13 @@ HTML_CONTENT = """
             audioUnsupported: "Tvoj prehliadač nepodporuje hlasové čítanie – prečítaj si text vyššie.",
             audioError: "Nepodarilo sa spustiť hlasové čítanie.",
             modeBalancedTitle: "Zlatý stred",
-            modeBalancedDesc: "Štandardný štart (Múdrosť 10, Viera 10, Správa 10). Ideálne na prvé prejdenie.",
+            modeBalancedDesc: "Štandardný štart (Múdrosť 10, Viera 10, Správa 10).",
             modeWiseTitle: "Radca faraóna",
             modeWiseDesc: "Vyššia múdrosť na štarte (Múdrosť 20, Viera 10, Správa 12).",
             modeHardTitle: "Tvrdá skúška",
-            modeHardDesc: "Náročnejší začiatok (Múdrosť 5, Viera 5, Správa 5) pre lovcov ťažších koncov.",
+            modeHardDesc: "Náročnejší začiatok (Múdrosť 5, Viera 5, Správa 5).",
+            modeTimedTitle: "Rýchly dvor faraóna",
+            modeTimedDesc: "20 sekúnd na každú otázku – rozhoduj sa pod tlakom času.",
             btnStart: "Vstúpiť do príbehu",
             stepFormat: (cur, total) => `Otázka ${cur} / ${total}`,
             lblWisdom: "Múdrosť",
@@ -618,10 +733,19 @@ HTML_CONTENT = """
             btnNext: "Pokračovať",
             btnFinish: "Zobraziť koniec príbehu",
             btnLobby: "Späť do lobby",
+            shortcutHint: "Klávesy: 1–3 odpoveď • Enter pokračovať",
             endTop: "Záver príbehu",
             summaryHeading: "Prehľad tvojich rozhodnutí",
             btnRestart: "Hrať znova",
             btnLobbyEnd: "Zmeniť režim v lobby",
+            soundOn: "Zvuk: ON",
+            soundOff: "Zvuk: OFF",
+            saveFormat: (bestScore, unlockedCount, totalEndings) =>
+                `Najlepšie skóre: ${bestScore} • Odomknuté konce: ${unlockedCount} / ${totalEndings}`,
+            btnResetSave: "Vymazať uložený postup",
+            timeoutChoiceText: "Vypršal čas – váhanie v rozhodujúcej chvíli.",
+            timeoutRef: "Časový limit",
+            timeoutNote: "Nestihol si odpovedať v stanovenom čase, takže príležitosť ti unikla pomedzi prsty.",
             speechLang: "sk-SK",
             questions: [
                 {
@@ -876,17 +1000,35 @@ HTML_CONTENT = """
                 }
             ],
             endings: {
-                high: {
+                savior: {
+                    code: "savior",
+                    badge: "Koniec 1 / 5 • Zjednotiteľ",
                     title: "Múdry záchranca Egypta a zjednotiteľ rodiny",
                     desc: "Prešiel si jamou, otroctvom aj väzením bez toho, aby ťa zlomila zatrpknutosť. Zachránil si Egypt pred hladomorom a odpustil bratom tak, že z ťažkých čias vznikla nová nádej pre celý rod."
                 },
-                mid: {
-                    title: "Prísny, ale schopný miestodržiteľ",
-                    desc: "Egypt pod tvojím vedením prežil hladomor a tvoje rozhodnutia mali váhu. Niektoré rany z minulosti však ostali citlivé a vzťahy v rodine si musel vybojovať krok za krokom."
+                faithful: {
+                    code: "faithful",
+                    badge: "Koniec 2 / 5 • Svedok viery",
+                    title: "Muž neochvejnej viery a vytrvalosti",
+                    desc: "V skúškach si sa opieral predovšetkým o dôveru a vnútornú vernosť. Aj keď cesta nebola jednoduchá, tvoja viera ti pomohla ustáť krivdy a udržať nádej."
                 },
-                low: {
+                governor: {
+                    code: "governor",
+                    badge: "Koniec 3 / 5 • Hospodár",
+                    title: "Mocný hospodár a organizátor Egypta",
+                    desc: "Vynikol si v správe sýpok, plánovaní a štátnom poriadku. Egypt pod tebou prežil hladomor, no vzťahy v rodine zostali vecnejšie a menej vrelé."
+                },
+                strict: {
+                    code: "strict",
+                    badge: "Koniec 4 / 5 • Prísny vládca",
+                    title: "Prísny miestodržiteľ bez ľahkého odpustenia",
+                    desc: "Ovládol si situáciu a udržal moc v rukách, no staré krivdy a prísne podmienky zanechali odstup medzi tebou a tvojimi blízkymi."
+                },
+                desert: {
+                    code: "desert",
+                    badge: "Koniec 5 / 5 • Púštna cesta",
                     title: "Ťažká cesta cez púšť",
-                    desc: "Skúšky a krivdy zanechali na tvojej ceste výrazné stopy. Príbeh ukazuje, aké ťažké je udržať si dôveru, múdrosť a pokoj, keď okolnosti idú proti tebe."
+                    desc: "Skúšky, zlé odhady alebo tvrdosť zanechali na tvojej ceste výrazné stopy. Príbeh ukazuje, aké náročné je prejsť od jamy až k zmiereniu."
                 }
             }
         },
@@ -905,11 +1047,13 @@ HTML_CONTENT = """
             audioUnsupported: "Your browser does not support speech synthesis – read the summary above.",
             audioError: "Could not start speech synthesis.",
             modeBalancedTitle: "Golden Balance",
-            modeBalancedDesc: "Standard start (Wisdom 10, Faith 10, Rule 10). Great for a first playthrough.",
+            modeBalancedDesc: "Standard start (Wisdom 10, Faith 10, Rule 10).",
             modeWiseTitle: "Pharaoh's Advisor",
             modeWiseDesc: "Higher starting wisdom (Wisdom 20, Faith 10, Rule 12).",
             modeHardTitle: "Harsh Trial",
-            modeHardDesc: "Tougher start (Wisdom 5, Faith 5, Rule 5) for hunting harder endings.",
+            modeHardDesc: "Tougher start (Wisdom 5, Faith 5, Rule 5).",
+            modeTimedTitle: "Pharaoh's Swift Court",
+            modeTimedDesc: "20 seconds per question – decide under time pressure.",
             btnStart: "Enter the Story",
             stepFormat: (cur, total) => `Question ${cur} / ${total}`,
             lblWisdom: "Wisdom",
@@ -918,10 +1062,19 @@ HTML_CONTENT = """
             btnNext: "Continue",
             btnFinish: "Show Ending",
             btnLobby: "Back to lobby",
+            shortcutHint: "Keys: 1–3 answer • Enter continue",
             endTop: "End of the Story",
             summaryHeading: "Summary of Your Decisions",
             btnRestart: "Play Again",
             btnLobbyEnd: "Change mode in lobby",
+            soundOn: "Sound: ON",
+            soundOff: "Sound: OFF",
+            saveFormat: (bestScore, unlockedCount, totalEndings) =>
+                `Best score: ${bestScore} • Endings unlocked: ${unlockedCount} / ${totalEndings}`,
+            btnResetSave: "Reset saved progress",
+            timeoutChoiceText: "Time ran out – hesitation at a decisive moment.",
+            timeoutRef: "Time Limit",
+            timeoutNote: "You did not answer before the timer expired, letting the moment slip by.",
             speechLang: "en-US",
             questions: [
                 {
@@ -1176,17 +1329,35 @@ HTML_CONTENT = """
                 }
             ],
             endings: {
-                high: {
+                savior: {
+                    code: "savior",
+                    badge: "Ending 1 / 5 • Uniter",
                     title: "Wise Savior of Egypt and Uniter of the Family",
                     desc: "You moved through pit, slavery, and prison without letting bitterness break you. You saved Egypt from famine and forgave your brothers so new hope could grow for the entire family."
                 },
-                mid: {
-                    title: "Firm Yet Capable Governor",
-                    desc: "Egypt survived the famine under your leadership and your choices carried weight. Still, some old wounds remained tender and family trust had to be rebuilt step by step."
+                faithful: {
+                    code: "faithful",
+                    badge: "Ending 2 / 5 • Witness of Faith",
+                    title: "Man of Unshakable Faith and Endurance",
+                    desc: "Through trials you leaned on trust and inner faithfulness. Even when the road was steep, your faith carried you through injustice and kept hope alive."
                 },
-                low: {
+                governor: {
+                    code: "governor",
+                    badge: "Ending 3 / 5 • Steward",
+                    title: "Mighty Steward and Organizer of Egypt",
+                    desc: "You excelled in granaries, planning, and state order. Egypt endured the famine under your hand, while family bonds stayed more formal and guarded."
+                },
+                strict: {
+                    code: "strict",
+                    badge: "Ending 4 / 5 • Stern Ruler",
+                    title: "Stern Governor Without Easy Forgiveness",
+                    desc: "You kept control and authority firmly in hand, yet old grievances and strict terms left distance between you and your kin."
+                },
+                desert: {
+                    code: "desert",
+                    badge: "Ending 5 / 5 • Desert Road",
                     title: "A Hard Road Across the Desert",
-                    desc: "Trials and grievances left deep marks along the way. The story shows how hard it is to keep trust, wisdom, and peace when circumstances turn against you."
+                    desc: "Trials, missteps, or harshness left deep marks along the way. The story shows how demanding it is to journey from the pit to reconciliation."
                 }
             }
         }
@@ -1198,6 +1369,149 @@ HTML_CONTENT = """
     let currentIndex = 0;
     let history = [];
     let pendingNextIndex = null;
+    let soundEnabled = true;
+    let audioCtx = null;
+    let timerInterval = null;
+    let timeLeft = QUESTION_TIME_LIMIT;
+
+    let saveData = loadSaveData();
+
+    function loadSaveData() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return { bestScore: 0, unlockedEndings: [] };
+            const parsed = JSON.parse(raw);
+            return {
+                bestScore: typeof parsed.bestScore === "number" ? parsed.bestScore : 0,
+                unlockedEndings: Array.isArray(parsed.unlockedEndings) ? parsed.unlockedEndings : []
+            };
+        } catch (e) {
+            return { bestScore: 0, unlockedEndings: [] };
+        }
+    }
+
+    function persistSaveData() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData));
+        } catch (e) {}
+    }
+
+    function resetSavedProgress() {
+        saveData = { bestScore: 0, unlockedEndings: [] };
+        persistSaveData();
+        updateSaveBanner();
+        playTone(300, 0.08);
+    }
+
+    function updateSaveBanner() {
+        const tr = t();
+        const totalEndings = Object.keys(tr.endings).length;
+        document.getElementById("save-summary-text").innerText =
+            tr.saveFormat(saveData.bestScore, saveData.unlockedEndings.length, totalEndings);
+    }
+
+    function playTone(freq = 520, duration = 0.07) {
+        if (!soundEnabled) return;
+        try {
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (Ctx) audioCtx = new Ctx();
+            }
+            if (!audioCtx) return;
+            if (audioCtx.state === "suspended") {
+                audioCtx.resume();
+            }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {}
+    }
+
+    function toggleSound() {
+        soundEnabled = !soundEnabled;
+        const btn = document.getElementById("btn-sound");
+        btn.classList.toggle("active", soundEnabled);
+        btn.innerText = soundEnabled ? t().soundOn : t().soundOff;
+        if (soundEnabled) playTone(620, 0.07);
+    }
+
+    function clearTimer() {
+        if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+    }
+
+    function startQuestionTimer() {
+        clearTimer();
+        const badge = document.getElementById("timer-badge");
+        if (!modes[selectedMode].timed) {
+            badge.classList.add("hidden");
+            return;
+        }
+        timeLeft = QUESTION_TIME_LIMIT;
+        badge.classList.remove("hidden", "urgent");
+        badge.innerText = `${timeLeft}s`;
+
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            badge.innerText = `${Math.max(timeLeft, 0)}s`;
+            if (timeLeft <= 5) {
+                badge.classList.add("urgent");
+                playTone(380, 0.05);
+            }
+            if (timeLeft <= 0) {
+                clearTimer();
+                handleTimeout();
+            }
+        }, 1000);
+    }
+
+    function handleTimeout() {
+        const tr = t();
+        const q = tr.questions[currentIndex];
+        const penalty = { wisdom: -4, faith: -4, rule: -4 };
+
+        stats.wisdom += penalty.wisdom;
+        stats.faith += penalty.faith;
+        stats.rule += penalty.rule;
+        updateStatsUI();
+        playTone(220, 0.16);
+
+        history.push({
+            qIdx: currentIndex,
+            cIdx: null,
+            customText: tr.timeoutChoiceText,
+            wisdom: penalty.wisdom,
+            faith: penalty.faith,
+            rule: penalty.rule
+        });
+
+        const parts = [
+            formatDelta(tr.lblWisdom, penalty.wisdom),
+            formatDelta(tr.lblFaith, penalty.faith),
+            formatDelta(tr.lblRule, penalty.rule)
+        ].filter(Boolean);
+
+        document.getElementById("choices-box").classList.add("hidden");
+        const feedbackPanel = document.getElementById("feedback-panel");
+        feedbackPanel.classList.remove("hidden");
+
+        document.getElementById("feedback-ref").innerText = `${q.chapter} • ${tr.timeoutRef}`;
+        document.getElementById("feedback-deltas").innerText = parts.join(" • ");
+        document.getElementById("feedback-note").innerText = tr.timeoutNote;
+
+        const isLast = currentIndex + 1 >= tr.questions.length;
+        document.getElementById("ui-btn-next").innerText = isLast ? tr.btnFinish : tr.btnNext;
+        pendingNextIndex = currentIndex + 1;
+    }
 
     function t() {
         return i18n[lang];
@@ -1212,6 +1526,7 @@ HTML_CONTENT = """
     function setLanguage(newLang) {
         if (lang === newLang) return;
         stopSpeech();
+        playTone(540, 0.06);
         lang = newLang;
         document.documentElement.lang = newLang;
 
@@ -1221,11 +1536,7 @@ HTML_CONTENT = """
         applyStaticTranslations();
 
         if (!document.getElementById("game-screen").classList.contains("hidden")) {
-            if (!document.getElementById("feedback-panel").classList.contains("hidden")) {
-                renderQuestion();
-            } else {
-                renderQuestion();
-            }
+            renderQuestion();
         } else if (!document.getElementById("end-screen").classList.contains("hidden")) {
             showEnding();
         }
@@ -1234,8 +1545,12 @@ HTML_CONTENT = """
     function applyStaticTranslations() {
         const tr = t();
         document.getElementById("ui-top-ref").innerHTML = tr.topRef;
+        document.getElementById("btn-sound").innerText = soundEnabled ? tr.soundOn : tr.soundOff;
         document.getElementById("ui-title").innerText = tr.title;
         document.getElementById("ui-lead").innerText = tr.lead;
+        document.getElementById("btn-reset-save").innerText = tr.btnResetSave;
+        updateSaveBanner();
+
         document.getElementById("ui-audio-title").innerText = tr.audioTitle;
         document.getElementById("ui-btn-listen").innerText = tr.btnListen;
         document.getElementById("ui-btn-stop").innerText = tr.btnStop;
@@ -1248,12 +1563,15 @@ HTML_CONTENT = """
         document.getElementById("mode-wise-desc").innerText = tr.modeWiseDesc;
         document.getElementById("mode-hard-title").innerText = tr.modeHardTitle;
         document.getElementById("mode-hard-desc").innerText = tr.modeHardDesc;
+        document.getElementById("mode-timed-title").innerText = tr.modeTimedTitle;
+        document.getElementById("mode-timed-desc").innerText = tr.modeTimedDesc;
 
         document.getElementById("ui-btn-start").innerText = tr.btnStart;
         document.getElementById("lbl-wisdom").innerText = tr.lblWisdom;
         document.getElementById("lbl-faith").innerText = tr.lblFaith;
         document.getElementById("lbl-rule").innerText = tr.lblRule;
         document.getElementById("ui-btn-lobby").innerText = tr.btnLobby;
+        document.getElementById("ui-shortcut-hint").innerText = tr.shortcutHint;
 
         document.getElementById("ui-end-top").innerText = tr.endTop;
         document.getElementById("end-lbl-wisdom").innerText = tr.lblWisdom;
@@ -1303,6 +1621,7 @@ HTML_CONTENT = """
     }
 
     function selectMode(modeKey, element) {
+        playTone(480, 0.06);
         selectedMode = modeKey;
         document.querySelectorAll(".mode-card").forEach(card => card.classList.remove("active"));
         element.classList.add("active");
@@ -1310,7 +1629,11 @@ HTML_CONTENT = """
 
     function startGame() {
         stopSpeech();
-        stats = { ...modes[selectedMode] };
+        clearTimer();
+        playTone(660, 0.09);
+
+        const m = modes[selectedMode];
+        stats = { wisdom: m.wisdom, faith: m.faith, rule: m.rule };
         currentIndex = 0;
         history = [];
         pendingNextIndex = null;
@@ -1327,6 +1650,9 @@ HTML_CONTENT = """
 
     function backToLobby() {
         stopSpeech();
+        clearTimer();
+        playTone(420, 0.06);
+        updateSaveBanner();
         document.getElementById("game-screen").classList.add("hidden");
         document.getElementById("end-screen").classList.add("hidden");
         document.getElementById("lobby-screen").classList.remove("hidden");
@@ -1361,13 +1687,18 @@ HTML_CONTENT = """
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = "choice-btn";
-            btn.innerText = choice.text;
+            btn.innerHTML = `<span class="choice-key">${cIdx + 1}</span><span>${choice.text}</span>`;
             btn.onclick = () => handleChoice(currentIndex, cIdx);
             choicesBox.appendChild(btn);
         });
+
+        startQuestionTimer();
     }
 
     function handleChoice(qIdx, cIdx) {
+        clearTimer();
+        playTone(580, 0.07);
+
         const tr = t();
         const q = tr.questions[qIdx];
         const choice = q.choices[cIdx];
@@ -1405,12 +1736,36 @@ HTML_CONTENT = """
     }
 
     function advanceFromFeedback() {
+        playTone(620, 0.06);
         currentIndex = pendingNextIndex ?? (currentIndex + 1);
         pendingNextIndex = null;
         renderQuestion();
     }
 
+    function resolveEnding(tr) {
+        const total = stats.wisdom + stats.faith + stats.rule;
+        const lastEntry = history[history.length - 1];
+        const forgaveAtEnd = lastEntry && lastEntry.cIdx === 0;
+
+        if (total >= 135 && stats.faith >= 55 && forgaveAtEnd) {
+            return tr.endings.savior;
+        }
+        if (stats.faith > stats.wisdom && stats.faith > stats.rule && stats.faith >= 45) {
+            return tr.endings.faithful;
+        }
+        if (stats.rule > stats.faith && stats.rule >= 45 && total >= 85) {
+            return tr.endings.governor;
+        }
+        if (total >= 70) {
+            return tr.endings.strict;
+        }
+        return tr.endings.desert;
+    }
+
     function showEnding() {
+        clearTimer();
+        playTone(740, 0.14);
+
         const tr = t();
         document.getElementById("game-screen").classList.add("hidden");
         document.getElementById("end-screen").classList.remove("hidden");
@@ -1419,24 +1774,30 @@ HTML_CONTENT = """
         document.getElementById("end-faith").innerText = stats.faith;
         document.getElementById("end-rule").innerText = stats.rule;
 
-        const total = stats.wisdom + stats.faith + stats.rule;
-        let ending = tr.endings.low;
-
-        if (total >= 135 && stats.faith >= 55) {
-            ending = tr.endings.high;
-        } else if (total >= 75) {
-            ending = tr.endings.mid;
-        }
-
+        const ending = resolveEnding(tr);
+        document.getElementById("ending-badge").innerText = ending.badge;
         document.getElementById("ending-title").innerText = ending.title;
         document.getElementById("ending-desc").innerText = ending.desc;
+
+        const totalScore = stats.wisdom + stats.faith + stats.rule;
+        if (totalScore > saveData.bestScore) {
+            saveData.bestScore = totalScore;
+        }
+        if (!saveData.unlockedEndings.includes(ending.code)) {
+            saveData.unlockedEndings.push(ending.code);
+        }
+        persistSaveData();
+        updateSaveBanner();
 
         const listEl = document.getElementById("history-list");
         listEl.innerHTML = "";
 
         history.forEach((entry, idx) => {
             const q = tr.questions[entry.qIdx];
-            const choice = q.choices[entry.cIdx];
+            const choiceText = entry.cIdx !== null && entry.cIdx !== undefined
+                ? q.choices[entry.cIdx].text
+                : entry.customText;
+
             const deltas = [
                 formatDelta(tr.lblWisdom, entry.wisdom),
                 formatDelta(tr.lblFaith, entry.faith),
@@ -1445,10 +1806,30 @@ HTML_CONTENT = """
 
             const li = document.createElement("li");
             li.className = "history-item";
-            li.innerHTML = `<strong>${idx + 1}. ${q.chapter}:</strong> ${choice.text} <span style="color: var(--gold);">(${deltas || "0"})</span>`;
+            li.innerHTML = `<strong>${idx + 1}. ${q.chapter}:</strong> ${choiceText} <span style="color: var(--gold);">(${deltas || "0"})</span>`;
             listEl.appendChild(li);
         });
     }
+
+    document.addEventListener("keydown", (e) => {
+        const gameVisible = !document.getElementById("game-screen").classList.contains("hidden");
+        if (!gameVisible) return;
+
+        const choicesVisible = !document.getElementById("choices-box").classList.contains("hidden");
+        const feedbackVisible = !document.getElementById("feedback-panel").classList.contains("hidden");
+
+        if (choicesVisible && ["1", "2", "3"].includes(e.key)) {
+            const idx = parseInt(e.key, 10) - 1;
+            const q = t().questions[currentIndex];
+            if (q && q.choices[idx]) {
+                e.preventDefault();
+                handleChoice(currentIndex, idx);
+            }
+        } else if (feedbackVisible && (e.key === "Enter" || e.key === " ")) {
+            e.preventDefault();
+            advanceFromFeedback();
+        }
+    });
 
     applyStaticTranslations();
 </script>
