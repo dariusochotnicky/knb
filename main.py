@@ -55,8 +55,11 @@ class ScoreSubmission(BaseModel):
 
 @app.get("/", response_class=HTMLResponse)
 async def serve_game(request: Request):
-    return templates.TemplateResponse("index.html", {"request": request})
-
+  return templates.TemplateResponse(
+    request=request,
+    name="index.html",
+    context={"request": request},
+)
 
 @app.get("/api/game-data")
 async def get_game_data():
