@@ -1093,7 +1093,7 @@ HTML_CONTENT = """
     <div id="lobby-shell">
         <h1 id="ui-title">Jozef: Cesta z jamy na trón</h1>
         <p id="ui-lead" class="lead">
-            Vitaj v lobby. Prejdi 10 kľúčových situácií v úlohe Jozefa, preskúmaj pixelovanú mapu vo Free Play, prečítaj si skrátené kapitoly alebo si otestuj prehľad v skúšobnej písomke.
+            Vitaj v lobby. Prejdi 10 obmenených situácií z kapitol o Jozefovi, preskúmaj pixelovanú mapu vo Free Play, prečítaj si skrátené kapitoly alebo si otestuj prehľad v skúšobnej písomke.
         </p>
 
         <div class="lobby-nav">
@@ -1214,9 +1214,9 @@ HTML_CONTENT = """
         <!-- TAB 4: SKÚŠOBNÁ PÍSOMKA -->
         <div id="lobby-exam-view" class="hidden">
             <div class="exam-info-box">
-                <h3 id="exam-info-title" class="exam-info-title">Biblická skúšobná písomka (60 s na otázku)</h3>
+                <h3 id="exam-info-title" class="exam-info-title">Skúšobná písomka z kapitol o Jozefovi (60 s na otázku)</h3>
                 <p id="exam-info-desc" class="exam-info-text">
-                    Klasická testová písomka z rôznych biblických príbehov (nie hranie v úlohe Jozefa). Na každú otázku máš 60 sekúnd, poradie odpovedí sa vždy náhodne premieša a na konci uvidíš úspešnosť, známku a prehľad otázok na zopakovanie.
+                    Klasická testová písomka z kapitol Genezis 37 a 39–50. Na každú otázku máš 60 sekúnd, poradie odpovedí sa vždy náhodne premieša a na konci uvidíš úspešnosť, známku a prehľad otázok na zopakovanie.
                 </p>
             </div>
             <button type="button" id="ui-btn-start-exam" class="btn-primary" onclick="startGame('exam')">Spustiť skúšobnú písomku</button>
@@ -1320,7 +1320,7 @@ HTML_CONTENT = """
 </div>
 
 <script>
-    const STORAGE_KEY = "jozef_game_save_v6";
+    const STORAGE_KEY = "jozef_game_save_v7";
     const STORY_TIMED_LIMIT = 15;
     const EXAM_TIME_LIMIT = 60;
 
@@ -1469,7 +1469,7 @@ HTML_CONTENT = """
         sk: {
             topRef: "Genezis 37 • 39–50",
             title: "Jozef: Cesta z jamy na trón",
-            lead: "Vitaj v lobby. Prejdi 10 kľúčových situácií v úlohe Jozefa, preskúmaj pixelovanú mapu vo Free Play, prečítaj si skrátené kapitoly alebo si otestuj prehľad v skúšobnej písomke.",
+            lead: "Vitaj v lobby. Prejdi 10 obmenených situácií z kapitol o Jozefovi, preskúmaj pixelovanú mapu vo Free Play, prečítaj si skrátené kapitoly alebo si otestuj prehľad v skúšobnej písomke.",
             tabLobby: "Lobby",
             tabFreeplay: "Free Play (Mapa)",
             tabChapters: "Prečítať skrátené kapitoly",
@@ -1485,10 +1485,10 @@ HTML_CONTENT = """
             serverBoardTitle: "Posledné výsledky na serveri",
             serverBoardEmpty: "Zatiaľ nie sú uložené žiadne výsledky na serveri.",
             serverBoardItem: (item) => `${item.ending_title} (${item.mode}) — ${item.total_score} b.`,
-            examInfoTitle: "Biblická skúšobná písomka (60 s na otázku)",
-            examInfoDesc: "Klasická testová písomka z rôznych biblických príbehov (nie hranie v úlohe Jozefa). Na každú otázku máš 60 sekúnd, poradie odpovedí sa vždy náhodne premieša a na konci uvidíš úspešnosť, známku a prehľad otázok na zopakovanie.",
+            examInfoTitle: "Skúšobná písomka z kapitol o Jozefovi (60 s na otázku)",
+            examInfoDesc: "Klasická testová písomka z kapitol Genezis 37 a 39–50. Na každú otázku máš 60 sekúnd, poradie odpovedí sa vždy náhodne premieša a na konci uvidíš úspešnosť, známku a prehľad otázok na zopakovanie.",
             btnStartExam: "Spustiť skúšobnú písomku",
-            examModeLabel: "Biblická písomka (60 s / otázka)",
+            examModeLabel: "Písomka Jozef (60 s / otázka)",
             examEndTop: "Výsledok skúšobnej písomky",
             examScoreSummary: (pct, correctCount, totalCount) => `Správne odpovede: ${correctCount}/${totalCount} (${pct}%)`,
             examAccuracyLabel: (pct, correctCount, totalCount) => `Úspešnosť: ${pct}% (${correctCount}/${totalCount} správne)`,
@@ -1497,10 +1497,10 @@ HTML_CONTENT = """
             correctBadge: "Správne",
             incorrectBadge: "Nesprávne",
             examGrades: [
-                { minPct: 85, grade: "Výborný (1)", title: "Výborný prehľad v biblických príbehoch", desc: "S istotou si odpovedal na väčšinu otázok naprieč celým písmom." },
-                { minPct: 65, grade: "Chválitebný (2)", title: "Dobrá znalosť biblických udalostí", desc: "Väčšinu otázok si zvládol správne; pozri si otázky na zopakovanie." },
-                { minPct: 45, grade: "Dobrý (3)", title: "Pevný základ, priestor na zlepšenie", desc: "Základné príbehy poznáš, oplatí sa ešte prejsť detaily a mená." },
-                { minPct: 0, grade: "Potrebuje zopakovanie", title: "Oplatí sa zopakovať biblické kapitoly", desc: "Prečítaj si skrátené kapitoly alebo zopakuj hlavné príbehy a vyskúšaj písomku znova." }
+                { minPct: 85, grade: "Výborný (1)", title: "Výborný prehľad v kapitolách o Jozefovi", desc: "S istotou si odpovedal na väčšinu otázok z Genezis 37 a 39–50." },
+                { minPct: 65, grade: "Chválitebný (2)", title: "Dobrá znalosť Jozefovho príbehu", desc: "Väčšinu otázok si zvládol správne; pozri si otázky na zopakovanie." },
+                { minPct: 45, grade: "Dobrý (3)", title: "Pevný základ, priestor na zlepšenie", desc: "Hlavné udalosti poznáš, oplatí sa ešte prejsť detaily z kapitol." },
+                { minPct: 0, grade: "Potrebuje zopakovanie", title: "Oplatí sa zopakovať kapitoly o Jozefovi", desc: "Prečítaj si skrátené kapitoly alebo zopakuj hlavné body a vyskúšaj písomku znova." }
             ],
             guideWTitle: "Múdrosť",
             guideWDesc: "Rozvaha, výklad snov, obozretnosť a cit pre situáciu.",
@@ -1603,184 +1603,184 @@ HTML_CONTENT = """
             questions: [
                 {
                     chapter: "Genezis 37 • Otázka 1",
-                    question: "Otec Jakub ti dáva pestrý plášť a bratia ťa znenávidia. Ako zareaguješ na ich pohľady?",
-                    story: "Jakub ťa uprednostňuje pred staršími bratmi a ty si im práve vyrozprával sny o snopoch a hviezdach, ktoré sa ti klaňajú. Bratia na teba žiarlia.",
+                    question: "Po tom, čo si vyrozprával sny o snopoch a nebeských telesách, bratia ťa podozrievajú z túžby vládnuť. Ako na to zareaguješ?",
+                    story: "V dome v Kanaáne cítíš, že bratia sa na teba pozerajú s čoraz väčšou nedôverou a otec si všíma ich napätie.",
                     choices: [
-                        { text: "Oblečieš si ho hrdo pred nimi, nech vidia, že ťa má otec najradšej.", wisdom: -4, faith: 2, rule: 0, ref: "Genezis 37, 3–4", note: "Otvorená pýcha ešte viac podnecuje hnev bratov, ktorí už nemôžu hovoriť s tebou v pokoji." },
-                        { text: "Zoberieš plášť s vďakou, no nabudúce budeš rozprávať opatrnejšie.", wisdom: 8, faith: 5, rule: 0, ref: "Genezis 37, 3–11", note: "Pokora a obozretnosť znižujú zbytočné napätie, no žiarlivosť bratov už narastá." },
-                        { text: "Odmietneš plášť, aby si nerozdúchaval napätie v rodine.", wisdom: 6, faith: 6, rule: 0, ref: "Genezis 37, 3–11", note: "Snažíš sa upokojiť situáciu v dome, hoci dar od otca mal svoju symboliku." }
+                        { text: "Dodáš, že kým sa sny nenaplnia, nech ťa berú ako najmladšieho člena rodiny, nie ako panovníka.", wisdom: 9, faith: 6, rule: 0, ref: "Genezis 37, 5–11", note: "Uznanie súčasného postavenia v rodine zmierňuje okOkamžitý výbuch, hoci napätie pretrváva." },
+                        { text: "Zopakuješ sny ešte dôraznejšie, aby si dokázal, že majú pravdu.", wisdom: -5, faith: 2, rule: 0, ref: "Genezis 37, 8–10", note: "Ďalšie zdôrazňovanie snov iba prehlbuje odpor starších bratov." },
+                        { text: "Odídeš bokom a necháš otca, nech to v dome posúdi sám.", wisdom: 6, faith: 7, rule: 0, ref: "Genezis 37, 10–11", note: "Snažíš sa nezasahovať do hádky a nechať veci dozrieť." }
                     ]
                 },
                 {
                     chapter: "Genezis 37 • Otázka 2",
-                    question: "Bratia ťa chytia pri Dótane a hodia do prázdnej jamy. Čo urobíš?",
-                    story: "Namiesto toho, aby ťa vypočuli, strhnú z teba plášť a hodia ťa do jamy. Z diaľky sa blížia obchodníci na ceste do Egypta.",
+                    question: "Bratia ti strhli pestrý plášť a spúšťajú ťa do prázdnej cisterny. Aký bude tvoj prvý vnútorný krok?",
+                    story: "Na pastvinách pri Dótane zmizla otcova ochrana a nad hlavou máš len otvor do jamy.",
                     choices: [
-                        { text: "Zúfalo kričíš na bratov a preklínaš ich za zradu.", wisdom: -5, faith: -4, rule: 0, ref: "Genezis 37, 23–28", note: "Bolesť a zúfalstvo sú pochopiteľné, no hnev ti berie vnútorný pokoj." },
-                        { text: "Snažíš sa zachovať pokoj a všímaš si, kto prichádza.", wisdom: 8, faith: 6, rule: 0, ref: "Genezis 37, 25–28", note: "Zachovávaš si čistú hlavu a vnímaš okolnosti okolo seba." },
-                        { text: "Modlíš sa a prosíš Boha o ochranu, hoci nevieš, čo bude ďalej.", wisdom: 4, faith: 12, rule: 0, ref: "Genezis 37, 23–28", note: "Aj v hlbokej jame držíš nádej a vieru, že ťa Boh neopustí ani v cudzine." }
+                        { text: "Spoľahneš sa na Boha, že ťa v tejto tme nenechá napospas osudu.", wisdom: 6, faith: 13, rule: 0, ref: "Genezis 37, 23–28", note: "Dôvera v pomoc zhora ti dáva vnútornú oporu aj v bezvýchodiskovej situácii." },
+                        { text: "Snažíš sa zapamätať si tváre a hlasy všetkých, kto sa na tom podieľal, kvôli budúcemu účtovaniu.", wisdom: 3, faith: -6, rule: 0, ref: "Genezis 37, 24–28", note: "Pamäť na krivdu ti ostane, no živenie zášti ťa vnútorne zaťažuje." },
+                        { text: "Hľadáš v jame oporu pre nohy a sleduješ, kam mieria karavány na obzore.", wisdom: 9, faith: 5, rule: 2, ref: "Genezis 37, 25–28", note: "Praktická pozornosť ti pomáha lepšie vnímať, čo sa deje v okolí." }
                     ]
                 },
                 {
                     chapter: "Genezis 39 • Otázka 3",
-                    question: "Predali ťa do Egypta do domu hodnostára Putifara. Ako pristúpiš k novej práci?",
-                    story: "Si v cudzej krajine bez rodiny, no darí sa ti v každej úlohe. Putifar ti postupne zveruje správu celého svojho domu.",
+                    question: "Putifar ti zveril správu celého svojho domu. Ako nastavíš chod domácnosti a majetku?",
+                    story: "Všetko, čo robíš v Putifarovej domácnosti, napreduje a pán ti necháva voľnú ruku pri riadení chodu domu.",
                     choices: [
-                        { text: "Pracuješ poctivo a svedomito, akoby si slúžil pre vyšší cieľ.", wisdom: 10, faith: 10, rule: 8, ref: "Genezis 39, 2–6", note: "Tvoja spoľahlivosť prinesie požehnanie celému domu a Putifar ti zverí všetko, čo má." },
-                        { text: "Robíš len to najnutnejšie – veď si predsa len otrok.", wisdom: -5, faith: -3, rule: -4, ref: "Genezis 39, 2–6", note: "Nedôvera a pasivita by ťa pripravili o príležitosť ukázať svoje schopnosti." },
-                        { text: "Využiješ dôveru pána na to, aby si si potichu zabezpečil lepší život.", wisdom: 4, faith: -5, rule: 5, ref: "Genezis 39, 4–6", note: "Získavaš vplyv, ale vlastný prospech oslabuje tvoju vnútornú integritu." }
+                        { text: "Zavedieš prehľadný poriadok, spoľahlivú evidenciu a poctivú prácu bez podvádzania.", wisdom: 11, faith: 9, rule: 11, ref: "Genezis 39, 4–6", note: "Poriadok a poctivosť upevňujú tvoje postavenie správcu." },
+                        { text: "Budeš prísny len navonok a hlavne sa postaráš o vlastné zásoby.", wisdom: 3, faith: -4, rule: 6, ref: "Genezis 39, 4–6", note: "Majetok pod správou funguje, ale chýba mu úprimná vernosť." },
+                        { text: "Necháš veci plynúť samy, aby si na seba príliš neupozorňoval.", wisdom: -4, faith: 0, rule: -5, ref: "Genezis 39, 2–6", note: "Nedbalosť by oslabila dôveru, ktorú ti Putifar preukázal." }
                     ]
                 },
                 {
                     chapter: "Genezis 39 • Otázka 4",
-                    question: "Putifarova žena na teba nalieha a pokúša ťa. Ako sa rozhodneš?",
-                    story: "Je to nebezpečná situácia – ak odmietneš, môže ťa ohovoriť; ak ustúpiš, zradíš dôveru aj svoje svedomie.",
+                    question: "Putifarova žena ťa opakovane pokúša a chytí ťa za plášť. Ako sa zachováš v rozhodujúcej chvíli?",
+                    story: "Si v dome sám a tlak na teba vrcholí; ak ustúpiš, stratíš vernosť Bohu aj svojmu pánovi.",
                     choices: [
-                        { text: "Snažíš sa s ňou vyjednávať, aby si ju neurazil a zároveň neodovzdal.", wisdom: 4, faith: -4, rule: 0, ref: "Genezis 39, 8–12", note: "Zotrvávanie v nebezpečnej situácii zvyšuje riziko, že sa veci zvrtne." },
-                        { text: "Podľahneš nátlaku zo strachu z jej vplyvu.", wisdom: -10, faith: -12, rule: -5, ref: "Genezis 39, 7–10", note: "Zradil si dôveru svojho pána a stratil vnútornú oporu." },
-                        { text: "Rázne odmietneš a utečieš preč, nech to stojí čokoľvek.", wisdom: 8, faith: 14, rule: 2, ref: "Genezis 39, 7–20", note: "Uchránil si svoje svedomie, hoci ťa krivé obvinenie dostane do väzenia." }
+                        { text: "Okamžite odmietneš a vybehneš von, hoci ti v ruke ostane plášť.", wisdom: 9, faith: 15, rule: 2, ref: "Genezis 39, 11–13", note: "Rozhodný útek chráni tvoje svedomie, aj keď to vedie ku krivému obvineniu." },
+                        { text: "Skúsiš ju presvedčiť dlhým rozhovorom v izbe, aby nevznikol rozruch.", wisdom: 2, faith: -5, rule: -2, ref: "Genezis 39, 10–12", note: "Zdržiavanie sa v nebezpečnej blízkosti zvyšuje riziko pasce." },
+                        { text: "Ustúpiš, aby si si udržal pokojný život v dome.", wisdom: -10, faith: -12, rule: -6, ref: "Genezis 39, 7–10", note: "Zradil si zverenú dôveru a stratil vnútornú celistvosť." }
                     ]
                 },
                 {
                     chapter: "Genezis 40 • Otázka 5",
-                    question: "Si neprávom vo väzení. Faraónov čašník a pekár majú zvláštne sny. Ako reaguješ?",
-                    story: "Obaja sú znepokojení zo svojich snov a nemajú nikoho, kto by im ich vyložil. Ty si vo väzení získal rešpekt dozorcu.",
+                    question: "Vo väzení ti čašník a pekár vyrozprávajú svoje sny. Po výklade prosíš čašníka, aby si na teba spomenul.",
+                    story: "Obaja majú sny, ktoré súvisia s ich osudom na faraónovom dvore, a ty im ich vysvetlíš podľa Božieho vedenia.",
                     choices: [
-                        { text: "Odmietneš im pomôcť, pretože tebe nikto nepomohol dostať sa von.", wisdom: -6, faith: -6, rule: -3, ref: "Genezis 40, 6–8", note: "Zatrpknutosť by uzavrela cestu, ktorá ťa má neskôr priviesť na faraónov dvor." },
-                        { text: "Pomôžeš im a povieš, že výklad patrí Bohu – požiadaš čašníka, aby si na teba spomenul.", wisdom: 10, faith: 12, rule: 4, ref: "Genezis 40, 8–15", note: "Sny sa naplnia presne podľa tvojho výkladu, hoci čašník na teba načas zabudne." },
-                        { text: "Vyložíš im sny, ale čašníkovi nič nehovoríš a čakáš, čo bude.", wisdom: 6, faith: 5, rule: 0, ref: "Genezis 40, 12–19", note: "Výklad je presný, no nevyužil si príležitosť požiadať o pomoc pri prepustení." }
+                        { text: "Vyložíš sny jasne a poctivo a požiadaš čašníka o prihovorenie, keď sa vráti do služby.", wisdom: 10, faith: 11, rule: 5, ref: "Genezis 40, 8–15", note: "Urobil si, čo bolo v tvojich silách; čašník však na sľub načas zabudne." },
+                        { text: "Povíš len čašníkovi dobrú správu a pekárovi zatajíš zmysel jeho sna.", wisdom: -3, faith: -4, rule: 0, ref: "Genezis 40, 16–19", note: "Zatajovanie pravdy narúša úprimnosť, s ktorou si pristupoval k výkladu." },
+                        { text: "Odmietneš vykladať sny, kým ťa neprepustia z väzenia.", wisdom: -5, faith: -5, rule: -2, ref: "Genezis 40, 6–8", note: "Podmieňovanie pomoci by ťa pripravilo o dôležitú príležitosť." }
                     ]
                 },
                 {
                     chapter: "Genezis 41 • Otázka 6",
-                    question: "Čašník na teba dva roky zabudol, no teraz ťa naraz volajú pred faraóna. Čo povieš?",
-                    story: "Faraón mal dva sny o siedmich tučných kravách a siedmich chudých kravách a o siedmich klasoch. Očakáva od teba odpoveď.",
+                    question: "Faraón mal dva sny o kravách a klasoch a nikto v Egypte ich nevie vyložiť. Ako podáš ich význam?",
+                    story: "Predvolali ťa priamo z väzenia pred panovníka, ktorého sny trápia celú krajinu.",
                     choices: [
-                        { text: "Predstavíš sa ako najlepší vykladač snov v celom Egypte.", wisdom: 2, faith: -6, rule: 6, ref: "Genezis 41, 16", note: "Pôsobíš sebavedomo, ale pripisuješ si zásluhu, ktorá ti nepatrí." },
-                        { text: "Najprv pripomenieš faraónovi, že si vo väzení sedel neprávom.", wisdom: -4, faith: -2, rule: -4, ref: "Genezis 41, 14–16", note: "Namiesto riešenia faraónovho problému sa vraciaš k vlastnej krivde." },
-                        { text: "Povieš, že múdrosť nie je tvoja, ale Boh dá faraónovi pokojnú odpoveď.", wisdom: 12, faith: 14, rule: 10, ref: "Genezis 41, 14–32", note: "Pokora pred faraónom ti dáva autoritu a jasný pohľad na význam oboch snov." }
+                        { text: "Spojíš oba sny do jedného výkladu: príde 7 rokov hojnosti a po nich 7 rokov hladomoru.", wisdom: 13, faith: 13, rule: 11, ref: "Genezis 41, 25–32", note: "Jasne ukážeš, že oba sny majú ten istý zmysel a vyžadujú včasnú prípravu." },
+                        { text: "Vyložíš len sny o kravách a sny o klasoch necháš bez vysvetlenia.", wisdom: 2, faith: 2, rule: 2, ref: "Genezis 41, 25–27", note: "Čiastočný výklad by neodpovedal na celú vážnosť faraónovho varovania." },
+                        { text: "Povieš faraónovi, že sny netreba riešiť, kým sa neprešetrí tvoje uväznenie.", wisdom: -5, faith: -3, rule: -5, ref: "Genezis 41, 14–16", note: "Odklon od podstaty faraónových snov by oslabil tvoje postavenie." }
                     ]
                 },
                 {
                     chapter: "Genezis 41 • Otázka 7",
-                    question: "Faraón ťa ustanoví za správcu Egypta. Ako nastavíš sedem rokov hojnosti?",
-                    story: "Predpovedal si sedem úrodných rokov a po nich sedem rokov hladomoru. Celá krajina teraz čaká na tvoje rozhodnutie.",
+                    question: "Ako správca Egypta organizuješ zber a uskladnenie obilia počas siedmich úrodných rokov?",
+                    story: "Faraón ti zveril správu krajiny a čaká, ako pripravíš Egypt na nadchádzajúci hladomor.",
                     choices: [
-                        { text: "Zavedieš prísny, ale spravodlivý systém: piatina úrody do sýpok na celých 7 rokov hladu.", wisdom: 14, faith: 8, rule: 16, ref: "Genezis 41, 33–49", note: "Riziko sa vyplatilo – zásoby udržia Egypt pri živote počas celého sedemročného hladomoru." },
-                        { text: "Uložíš len malú rezervu, aby ľudia v dobrých rokoch netrpeli obmedzeniami.", wisdom: -12, faith: -4, rule: -14, ref: "Genezis 41, 47–57", note: "Riziko sa nevyplatilo – keď príde dlhý hladomor, malé zásoby sa rýchlo minú." },
-                        { text: "Vytvoríš tvrdý štátny monopol a obilie budeš predávať za vysokú cenu.", wisdom: 5, faith: -6, rule: 10, ref: "Genezis 41, 53–57", note: "Štát získa obrovskú moc a majetok, no ľudia znášajú tvrdé podmienky." }
+                        { text: "Vybuduješ mestské sýpky a sústredíš do nich obilie z úrodných rokov pre čas núdze.", wisdom: 14, faith: 8, rule: 16, ref: "Genezis 41, 46–49", note: "Systematické ukladanie obilia zachráni Egypt aj okolité krajiny pred hladom." },
+                        { text: "Rozdáš všetku úrodu hneď počas dobrých rokov, aby bol ľud spokojný dnes.", wisdom: -12, faith: -4, rule: -14, ref: "Genezis 41, 47–57", note: "Bez zásob by krajina v rokoch hladomoru čelila ťažkému nedostatku." },
+                        { text: "Sústredíš obilie len do hlavného mesta a na ostatné oblasti nebudeš brať ohľad.", wisdom: 3, faith: -4, rule: 6, ref: "Genezis 41, 48", note: "Nerovnomerná príprava by zhoršila situáciu v ďalších častiach krajiny." }
                     ]
                 },
                 {
-                    chapter: "Genezis 42 • Otázka 8",
-                    question: "Hladomor dolieha na celý svet a prichádzajú tvoji bratia. Nespoznajú ťa. Ako sa zachováš?",
-                    story: "Stoja pred tebou muži, ktorí ťa kedysi hodili do jamy. Poklonia sa ti – presne ako v tvojich snoch z mladosti.",
+                    chapter: "Genezis 42–43 • Otázka 8",
+                    question: "Bratia prišli do Egypta po obilie, no chýba najmladší Benjamín. Ako ich preveríš?",
+                    story: "Poklonili sa ti ako egyptskému správcovi a ty chceš vedieť, ako sa správajú k rodine a k najmladšiemu bratovi.",
                     choices: [
-                        { text: "Hneď im prezradíš, kto si, a objímeš ich bez akéhokoľvek overovania.", wisdom: -2, faith: 10, rule: 2, ref: "Genezis 42, 7–9", note: "Rýchle odhalenie prinesie okamžité emócie, ale neoverí, či sa bratia naozaj zmenili." },
-                        { text: "Ovládneš emócie, hovoríš prísne a preveríš, či sú úprimní a hovoria pravdu.", wisdom: 12, faith: 6, rule: 10, ref: "Genezis 42, 6–24", note: "Chceš zistiť, či sa bratia zmenili a či im záleží na otcovi a Benjamínovi." },
-                        { text: "Obviníš ich zo špionáže a hneď uväzníš všetkých okrem jedného, aby priniesli Benjamína.", wisdom: 5, faith: -4, rule: 6, ref: "Genezis 42, 9–20", note: "Tvrdý tlak ich donúti vrátiť sa, no rodina doma prežíva veľký strach." }
+                        { text: "Požiadaš, aby nabudúce priviedli Benjamína, a zatiaľ si preveríš ich pravdivosť a zásoby.", wisdom: 11, faith: 7, rule: 10, ref: "Genezis 42, 15–20", note: "Skúška ukáže, či bratia dodržia slovo a či ochránia Benjamína." },
+                        { text: "Hneď im dáš obilie a bez akýchkoľvek otázok ich pošleš domov.", wisdom: 1, faith: 8, rule: 2, ref: "Genezis 42, 7–14", note: "Rýchle vybavenie pomôže s obilím, ale neoverí zmenu ich prístupu." },
+                        { text: "Odmietneš im predať akékoľvek obilie pre dávnu zradu v Dótane.", wisdom: -8, faith: -9, rule: -6, ref: "Genezis 42, 21–24", note: "Odmietnutie pomoci by ublížilo aj nevinným ľuďom a otcovi doma." }
                     ]
                 },
                 {
                     chapter: "Genezis 44 • Otázka 9",
-                    question: "Strieborný pohár sa nájde u najmladšieho Benjamína. Júda sa ponúkne do otroctva namiesto neho.",
-                    story: "Júda prosí, aby mohol zostať v otroctve namiesto Benjamína, pretože smrť chlapca by zlomila srdce vášmu otcovi Jakubovi.",
+                    question: "Strieborný pohár sa našiel v Benjamínovom vreci a Júda prosí za otca a chlapca. Čo urobíš?",
+                    story: "Júda pred tebou otvorene hovorí o tom, ako by strata Benjamína zničila vášho otca.",
                     choices: [
-                        { text: "Prijmeš Júdu ako otroka a Benjamína pošleš preč, aby si otestoval ich odvahu ešte viac.", wisdom: -4, faith: -6, rule: 4, ref: "Genezis 44, 16–17", note: "Skúšku ešte predlžuješ, hoci dôkaz o zmene bratov už leží pred tebou." },
-                        { text: "Povieš, že potrestáš len vinníka, u ktorého sa pohár našiel.", wisdom: 2, faith: -4, rule: 6, ref: "Genezis 44, 17", note: "Držíš sa formálneho trestu, ale prehliadaš obetu, ktorú Júda ponúka pre otca." },
-                        { text: "Vidíš úprimnú zmenu srdca a obetu – rozhodneš sa odhaliť pravdu.", wisdom: 12, faith: 14, rule: 8, ref: "Genezis 44, 18–34; 45, 1–5", note: "Júdova obeta dokáže, že bratia už nie sú ľahostajní – nastáva zlom stretnutia." }
+                        { text: "Odpustíš skúšku, prepustíš bratov zo zovretia a odhalíš im, že si Jozef.", wisdom: 12, faith: 15, rule: 8, ref: "Genezis 44, 33–34; 45, 1–4", note: "Júdova obeta pre otca je kľúčovým dôkazom zmeny – nastáva odhalenie a zmierenie." },
+                        { text: "Ponecháš Benjamína v službe a ostatných bratov pošleš preč.", wisdom: -4, faith: -6, rule: 3, ref: "Genezis 44, 17", note: "Oddelenie Benjamína by prinieslo presne tú bolesť, ktorej chcel Júda zabrániť." },
+                        { text: "Predĺžiš skúšku o ďalší rok, kým opäť neprídu.", wisdom: -3, faith: -4, rule: 2, ref: "Genezis 44, 16–34", note: "Zbytočné naťahovanie skúšky by len predĺžilo napätie v rodine." }
                     ]
                 },
                 {
                     chapter: "Genezis 45–50 • Otázka 10",
-                    question: "Otec Jakub zomrel a bratia sa boja pomsty. Ako uzavrieš príbeh svojej rodiny?",
-                    story: "Bratia ti posielajú odkaz s prosbou o odpustenie a sami prichádzajú s obavou, že im teraz vrátiš všetko zlé.",
+                    question: "Po príchode rodiny do Egypta a neskôr po Jakubovej smrti bratia prosia o odpustenie. Aké je tvoje slovo?",
+                    story: "Celý rod našiel útočisko v Egypte, no bratia stále cítia tiahu minulosti.",
                     choices: [
-                        { text: "Odpustíš im, no ponecháš si nad nimi prísny dohľad do konca života.", wisdom: 6, faith: 4, rule: 8, ref: "Genezis 50, 19–21", note: "Rodina ostáva v bezpečí, no úplná dôvera sa buduje len pomaly." },
-                        { text: "Pripomenieš im každú krivdu z minulosti, nech nikdy nezabudnú.", wisdom: -10, faith: -10, rule: -6, ref: "Genezis 50, 17–20", note: "Odmietnutie odpustenia udržiava strach a tieň minulosti nad celým rodom." },
-                        { text: "Odpustíš im z celého srdca: čo vy ste zamýšľali na zlé, Boh obrátil na dobré.", wisdom: 14, faith: 16, rule: 12, ref: "Genezis 50, 15–21", note: "Odpustenie uzdravuje rodinu a dáva zmysel aj všetkým ťažkým rokom, ktorými si prešiel." }
+                        { text: "Potvrdíš im odpustenie a ukážeš, že Boh dokáže obrátiť aj zlé plány na záchranu.", wisdom: 14, faith: 16, rule: 12, ref: "Genezis 45, 5–8; 50, 19–21", note: "Úprimné odpustenie a pokojné slovo prinášajú rodine istotu a zmierenie." },
+                        { text: "Prijmeš ich do krajiny, ale pripomenieš im, že o všetkom rozhoduješ len ty.", wisdom: 4, faith: 2, rule: 9, ref: "Genezis 50, 18–20", note: "Moc ostáva v tvojich rukách, no chýba hlbšie zmierenie srdca." },
+                        { text: "Odmietneš odpustiť a vyčítaš im všetko, čím si prešiel od mladosti.", wisdom: -10, faith: -10, rule: -6, ref: "Genezis 50, 17–20", note: "Nevypustené krivdy bránia skutočnému uzdraveniu rodinných vzťahov." }
                     ]
                 }
             ],
             bibleExamQuestions: [
                 {
-                    chapter: "Genezis 6–9 • Noemov koráb",
-                    question: "Aké znamenie zmluvy po potope dal Boh Noemovi a celej zemi?",
-                    story: "Po ustúpení vôd potopy nasledovalo zasľúbenie, že zem už nezničí potopa.",
+                    chapter: "Genezis 37 • Pestrý plášť a jama",
+                    question: "Čím namočili bratia Jozefov plášť, aby presvedčili otca Jakuba, že Jozefa zožrala divá zver?",
+                    story: "Bratia chceli zakryť predaj Jozefa a vytvoriť falošný dôkaz v Kanaáne.",
                     choices: [
-                        { text: "Dúhu na oblaku.", correct: true, ref: "Genezis 9, 12–17", note: "Správne – dúha je znamením zmluvy po potope." },
-                        { text: "Kamennú hviezdu na vrchu Sinaj.", correct: false, ref: "Genezis 9, 12–17", note: "Nie – znamením po potope bola dúha." },
-                        { text: "Zlatý prsteň pre najstaršieho syna.", correct: false, ref: "Genezis 9, 12–17", note: "Nie – išlo o dúhu na oblaku." }
+                        { text: "Do krvi zabitého kozľaťa.", correct: true, ref: "Genezis 37, 31–32", note: "Správne – plášť namočili do krvi kozľaťa." },
+                        { text: "Do vody z rieky Jordán.", correct: false, ref: "Genezis 37, 31–32", note: "Nie – použili krv zabitého kozľaťa." },
+                        { text: "Do šťavy z granátových jabĺk.", correct: false, ref: "Genezis 37, 31–32", note: "Nie – išlo o krv kozľaťa." }
                     ]
                 },
                 {
-                    chapter: "Exodus 20 • Desatoro",
-                    question: "Kde dostal Mojžiš desať prikázaní?",
-                    story: "Po odchode z Egypta viedol Mojžiš ľud cez púšť.",
+                    chapter: "Genezis 37 • Dótan",
+                    question: "Kde našiel Jozef svojich bratov, keď ho otec Jakub poslal zistiť, ako sa im darí?",
+                    story: "Jozef najprv hľadal bratov pri Sicheme a napokon ich našiel inde.",
                     choices: [
-                        { text: "Na vrchu Sinaj (Choréb).", correct: true, ref: "Exodus 19–20", note: "Správne – Mojžiš prijal prikázania na vrchu Sinaj." },
-                        { text: "V meste Jeruzalem pri chráme.", correct: false, ref: "Exodus 19–20", note: "Nie – prikázania boli dané na vrchu Sinaj." },
-                        { text: "Pri rieke Jordán pri vstupe do Judey.", correct: false, ref: "Exodus 19–20", note: "Nie – odohralo sa to na vrchu Sinaj." }
+                        { text: "V Dótane.", correct: true, ref: "Genezis 37, 17", note: "Správne – bratia boli v Dótane." },
+                        { text: "V Beteli.", correct: false, ref: "Genezis 37, 17", note: "Nie – bratia sa presunuli do Dótanu." },
+                        { text: "V Hebrone.", correct: false, ref: "Genezis 37, 17", note: "Nie – odpoveď je Dótan." }
                     ]
                 },
                 {
-                    chapter: "1. Samuelova 17 • Dávid a Goliáš",
-                    question: "Akou zbraňou porazil mladý Dávid filištínskeho obra Goliáša?",
-                    story: "Dávid neprijal ťažkú kráľovskú zbroj a vyšiel proti Goliášovi len s tým, čo poznal z pasenia.",
+                    chapter: "Genezis 39 • Putifarov dom",
+                    question: "Kto kúpil Jozefa v Egypte a zveril mu správu svojho domu?",
+                    story: "Jozef sa po príchode do Egypta dostal do domácnosti vysokého úradníka.",
                     choices: [
-                        { text: "Prakom a hladkým kameňom z potoka.", correct: true, ref: "1. Samuelova 17, 40–50", note: "Správne – Dávid použil prak a kameň." },
-                        { text: "Kráľovským mečom a bronzovým štítom.", correct: false, ref: "1. Samuelova 17, 40–50", note: "Nie – Saulovu zbroj odmietol." },
-                        { text: "Lukom a ohnivými šípmi.", correct: false, ref: "1. Samuelova 17, 40–50", note: "Nie – použil prak a kameň." }
+                        { text: "Putifar, faraónov dvoran a veliteľ telesnej stráže.", correct: true, ref: "Genezis 39, 1–4", note: "Správne – Jozefa kúpil Putifar." },
+                        { text: "Najvyšší kňaz v On (Heliopole).", correct: false, ref: "Genezis 39, 1–4", note: "Nie – kúpil ho Putifar." },
+                        { text: "Hlavný pekár kráľovského dvora.", correct: false, ref: "Genezis 39, 1–4", note: "Nie – išlo o Putifara." }
                     ]
                 },
                 {
-                    chapter: "Daniel 6 • Levova jama",
-                    question: "Prečo hodili proroka Daniela do levovej jamy?",
-                    story: "Daniel vynikal múdrosťou a vernosťou v babylonskej a perzskej správe.",
+                    chapter: "Genezis 40 • Sny vo väzení",
+                    question: "Ktorí dvaja faraónovi úradníci mali sny vo väzení, ktoré im Jozef vyložil?",
+                    story: "Obaja sa dostali do väzenia a znepokojili ich sny, ktoré sa o tri dni naplnili.",
                     choices: [
-                        { text: "Pretože sa napriek kráľovmu zákazu naďalej modlil k svojmu Bohu.", correct: true, ref: "Daniel 6, 7–17", note: "Správne – Daniel sa modlil k Bohu trikrát denne aj po vydaní zákazu." },
-                        { text: "Pretože odmietol zaplatiť dane z úrody.", correct: false, ref: "Daniel 6, 7–17", note: "Nie – išlo o vernosť modlitbe napriek zákazu." },
-                        { text: "Pretože utiekol z kráľovského mesta pred útokom.", correct: false, ref: "Daniel 6, 7–17", note: "Nie – uväznili ho pre modlitbu." }
+                        { text: "Hlavný čašník a hlavný pekár.", correct: true, ref: "Genezis 40, 1–5; 12–19", note: "Správne – išlo o hlavného čašníka a hlavného pekára." },
+                        { text: "Hlavný pisár a veliteľ vojska.", correct: false, ref: "Genezis 40, 1–5", note: "Nie – boli to hlavný čašník a hlavný pekár." },
+                        { text: "Správca sýpok a kráľovský lekár.", correct: false, ref: "Genezis 40, 1–5", note: "Nie – správna odpoveď je hlavný čašník a hlavný pekár." }
                     ]
                 },
                 {
-                    chapter: "Jonáš 1–3 • Ninive",
-                    question: "Do ktorého mesta mal ísť prorok Jonáš kázať pokánie?",
-                    story: "Jonáš sa najprv pokúsil ujsť loďou opačným smerom.",
+                    chapter: "Genezis 41 • Faraónove sny",
+                    question: "Aké dva sny mal faraón, ktoré Jozef vyložil ako sedem rokov hojnosti a sedem rokov hladomoru?",
+                    story: "Faraón mal dva sny s rovnakým významom o budúcnosti Egypta.",
                     choices: [
-                        { text: "Do veľkého mesta Ninive.", correct: true, ref: "Jonáš 1, 2; 3, 1–4", note: "Správne – Jonáš mal ísť do Ninive." },
-                        { text: "Do prístavu Joppe.", correct: false, ref: "Jonáš 1, 2", note: "Nie – Joppe bolo miestom, odkiaľ chcel ujsť loďou." },
-                        { text: "Do mesta Nazaret.", correct: false, ref: "Jonáš 3, 1–4", note: "Nie – posolstvo smerovalo do Ninive." }
+                        { text: "O siedmich tučných a siedmich vychudnutých kravách a o siedmich plných a siedmich tenkých klasoch.", correct: true, ref: "Genezis 41, 1–7; 25–30", note: "Správne – sny o kravách a klasoch." },
+                        { text: "O siedmich hviezdach a siedmich horiacich kríkoch.", correct: false, ref: "Genezis 41, 1–7", note: "Nie – sny hovorili o kravách a klasoch." },
+                        { text: "O siedmich zlatých sochách a siedmich riekach.", correct: false, ref: "Genezis 41, 1–7", note: "Nie – išlo o kravy a klasy." }
                     ]
                 },
                 {
-                    chapter: "Matúš 3 • Ján Krstiteľ",
-                    question: "Kde krstil Ján Krstiteľ a čím bol oblečený?",
-                    story: "Ján pripravoval cestu a vyzýval ľudí na pokánie.",
+                    chapter: "Genezis 41 • Správca Egypta",
+                    question: "Aké postavenie dostal Jozef po tom, čo vyložil faraónove sny?",
+                    story: "Faraón uznal Jozefovu rozvahu a múdrosť pri riadení krajiny.",
                     choices: [
-                        { text: "Pri rieke Jordán; nosil odev z ťavej srsti a kožený opasok.", correct: true, ref: "Matúš 3, 4–6", note: "Správne – krstil v Jordáne a mal odev z ťavej srsti." },
-                        { text: "V jeruzalemskom chráme; nosil ľanové rúcho kňaza.", correct: false, ref: "Matúš 3, 4–6", note: "Nie – pôsobil na púšti a pri Jordáne." },
-                        { text: "Na Galilejskom mori; nosil rybársku sieť.", correct: false, ref: "Matúš 3, 4–6", note: "Nie – krstil v rieke Jordán." }
+                        { text: "Stal sa správcom celého Egypta – druhým po faraónovi.", correct: true, ref: "Genezis 41, 40–43", note: "Správne – Jozef bol ustanovený za správcu celého Egypta." },
+                        { text: "Stal sa veliteľom hraničnej pevnosti pri rieke.", correct: false, ref: "Genezis 41, 40–43", note: "Nie – zverili mu správu celého Egypta." },
+                        { text: "Vrátil sa okamžite domov do Kanaánu s darom obilia.", correct: false, ref: "Genezis 41, 40–43", note: "Nie – zostal spravovať Egypt." }
                     ]
                 },
                 {
-                    chapter: "Lukáš 15 • Márnotratný syn",
-                    question: "Ako reagoval otec v podobenstve o márnotratnom synovi, keď sa syn vrátil domov?",
-                    story: "Mladší syn minul svoj podiel majetku a v núdzi sa rozhodol vrátiť.",
+                    chapter: "Genezis 42–44 • Benjamín a strieborný pohár",
+                    question: "Ktorý predmet dal Jozef ukryť do vreca najmladšieho brata Benjamína pri skúške bratov?",
+                    story: "Po nájdení tohto predmetu sa bratia vrátili pred správcu a Júda prosil za Benjamína.",
                     choices: [
-                        { text: "Už zďaleka ho uvidel, zľutoval sa, bežal mu naproti, objal ho a urobil hostinu.", correct: true, ref: "Lukáš 15, 20–24", note: "Správne – otec ho prijal s láskou a radosťou." },
-                        { text: "Nepustil ho cez prah, kým nesplatí celý majetok.", correct: false, ref: "Lukáš 15, 20–24", note: "Nie – otec ho s radosťou prijal späť." },
-                        { text: "Poslal ho pracovať ako nádenníka na cudzie polia.", correct: false, ref: "Lukáš 15, 20–24", note: "Nie – otec mu dal slávnostný odev a prsteň." }
+                        { text: "Svoj strieborný pohár.", correct: true, ref: "Genezis 44, 1–2; 12", note: "Správne – do vreca dali Jozefov strieborný pohár." },
+                        { text: "Zlatý pečaťný prsteň.", correct: false, ref: "Genezis 44, 1–2", note: "Nie – išlo o strieborný pohár." },
+                        { text: "Bronzový meč egyptskej stráže.", correct: false, ref: "Genezis 44, 1–2", note: "Nie – bol to strieborný pohár." }
                     ]
                 },
                 {
-                    chapter: "Genezis 37 • Jozefov príbeh",
-                    question: "Kde bratia hodili Jozefa do jamy a aký kovový predmet sa neskôr našiel v Benjamínovom vreci?",
-                    story: "Otázka spája kľúčové body z príbehu o Jozefovi.",
+                    chapter: "Genezis 45–50 • Záchrana rodu",
+                    question: "Kto z bratov vystúpil pred Jozefom a ponúkol sa namiesto Benjamína, aby uchránil otca Jakuba?",
+                    story: "Tento príhovor zlomil Jozefovo zdržanlivé vystupovanie a viedol k odhaleniu pravdy.",
                     choices: [
-                        { text: "Pri Dótane; v Benjamínovom vreci bol strieborný pohár.", correct: true, ref: "Genezis 37, 17; 44, 12", note: "Správne – udalosť pri Dótane a strieborný pohár." },
-                        { text: "V Memfise; v Benjamínovom vreci bola zlatá koruna.", correct: false, ref: "Genezis 44, 12", note: "Nie – išlo o Dótan a strieborný pohár." },
-                        { text: "V Betleheme; v Benjamínovom vreci bol bronzový štít.", correct: false, ref: "Genezis 44, 12", note: "Nie – správna odpoveď je Dótan a strieborný pohár." }
+                        { text: "Júda.", correct: true, ref: "Genezis 44, 18; 33–34", note: "Správne – pred Jozefom prehovoril a ponúkol sa Júda." },
+                        { text: "Rúben.", correct: false, ref: "Genezis 44, 18", note: "Nie – vtedy sa ponúkol Júda." },
+                        { text: "Lévi.", correct: false, ref: "Genezis 44, 18", note: "Nie – správna odpoveď je Júda." }
                     ]
                 }
             ],
@@ -1795,7 +1795,7 @@ HTML_CONTENT = """
         en: {
             topRef: "Genesis 37 • 39–50",
             title: "Joseph: From the Pit to the Throne",
-            lead: "Welcome to the lobby. Walk through 10 key moments as Joseph, explore the pixel map in Free Play, read shortened chapters, or test your knowledge in a practice exam.",
+            lead: "Welcome to the lobby. Walk through 10 refreshed moments from the chapters on Joseph, explore the pixel map in Free Play, read shortened chapters, or test your knowledge in a practice exam.",
             tabLobby: "Lobby",
             tabFreeplay: "Free Play (Map)",
             tabChapters: "Read Shortened Chapters",
@@ -1811,10 +1811,10 @@ HTML_CONTENT = """
             serverBoardTitle: "Recent Server Results",
             serverBoardEmpty: "No server results recorded yet.",
             serverBoardItem: (item) => `${item.ending_title} (${item.mode}) — ${item.total_score} pts`,
-            examInfoTitle: "Bible Practice Test (60s per question)",
-            examInfoDesc: "A regular test across various Bible stories (not roleplaying as Joseph). Each question gives you 60 seconds, choices are shuffled on every run, and at the end you get score percentage, grade, and review items.",
+            examInfoTitle: "Joseph Chapters Practice Test (60s per question)",
+            examInfoDesc: "A regular test from Genesis 37 and 39–50. Each question gives you 60 seconds, choices are shuffled on every run, and at the end you get score percentage, grade, and review items.",
             btnStartExam: "Start Practice Test",
-            examModeLabel: "Bible Practice Test (60s / question)",
+            examModeLabel: "Joseph Test (60s / question)",
             examEndTop: "Practice Test Result",
             examScoreSummary: (pct, correctCount, totalCount) => `Correct answers: ${correctCount}/${totalCount} (${pct}%)`,
             examAccuracyLabel: (pct, correctCount, totalCount) => `Accuracy: ${pct}% (${correctCount}/${totalCount} correct)`,
@@ -1823,10 +1823,10 @@ HTML_CONTENT = """
             correctBadge: "Correct",
             incorrectBadge: "Incorrect",
             examGrades: [
-                { minPct: 85, grade: "A (Excellent)", title: "Strong Command of Bible Stories", desc: "You answered most questions accurately across key scripture passages." },
-                { minPct: 65, grade: "B (Good)", title: "Solid Grasp of Key Events", desc: "Most answers hit the mark; check the questions listed for review." },
-                { minPct: 45, grade: "C (Fair)", title: "Working Foundation, Room to Grow", desc: "You know the core stories – reviewing details will raise your score." },
-                { minPct: 0, grade: "Review Needed", title: "Worth Another Read Through the Stories", desc: "Review the shortened chapters or key Bible passages and try the test again." }
+                { minPct: 85, grade: "A (Excellent)", title: "Strong Command of the Joseph Chapters", desc: "You answered most questions accurately across Genesis 37 and 39–50." },
+                { minPct: 65, grade: "B (Good)", title: "Solid Grasp of Joseph's Story", desc: "Most answers hit the mark; check the questions listed for review." },
+                { minPct: 45, grade: "C (Fair)", title: "Working Foundation, Room to Grow", desc: "You know the main events – reviewing chapter details will raise your score." },
+                { minPct: 0, grade: "Review Needed", title: "Worth Another Read Through the Chapters", desc: "Review the shortened chapters or key events and try the test again." }
             ],
             guideWTitle: "Wisdom",
             guideWDesc: "Discernment, dream interpretation, caution, and reading the moment.",
@@ -1929,184 +1929,184 @@ HTML_CONTENT = """
             questions: [
                 {
                     chapter: "Genesis 37 • Question 1",
-                    question: "Father Jacob gives you a coat of many colors and your brothers hate you. How do you react?",
-                    story: "Jacob favors you over your older brothers, and you have just shared dreams of sheaves and stars bowing down to you. Your brothers are jealous.",
+                    question: "After you share dreams of sheaves and celestial bodies, your brothers suspect you of wanting rule. How do you respond?",
+                    story: "At home in Canaan, you sense growing distrust from your brothers and notice your father watching the tension.",
                     choices: [
-                        { text: "Wear it proudly in front of them so they see Father loves you most.", wisdom: -4, faith: 2, rule: 0, ref: "Genesis 37:3–4", note: "Open pride fuels anger even further, making peaceful conversation harder." },
-                        { text: "Accept the coat gratefully, but speak more carefully next time.", wisdom: 8, faith: 5, rule: 0, ref: "Genesis 37:3–11", note: "Humility and caution reduce needless friction, though your brothers' jealousy is already growing." },
-                        { text: "Decline the coat to avoid stirring up tension in the household.", wisdom: 6, faith: 6, rule: 0, ref: "Genesis 37:3–11", note: "You try to keep peace at home, even though the gift carried special meaning from your father." }
+                        { text: "Add that until dreams are fulfilled, they should treat you as a younger brother, not a ruler.", wisdom: 9, faith: 6, rule: 0, ref: "Genesis 37:5–11", note: "Acknowledging your place in the family eases immediate friction, though tension remains." },
+                        { text: "Repeat the dreams even more forcefully to prove they are right.", wisdom: -5, faith: 2, rule: 0, ref: "Genesis 37:8–10", note: "Pressing the dreams further deepens your older brothers' resentment." },
+                        { text: "Step aside and let your father weigh the matter at home.", wisdom: 6, faith: 7, rule: 0, ref: "Genesis 37:10–11", note: "You try not to fuel an argument and let things settle." }
                     ]
                 },
                 {
                     chapter: "Genesis 37 • Question 2",
-                    question: "Your brothers seize you at Dothan and throw you into an empty pit. What do you do?",
-                    story: "Instead of listening to you, they strip off your coat and drop you into the pit. Traders heading toward Egypt appear in the distance.",
+                    question: "Your brothers strip off your ornate coat and lower you into an empty pit. What is your first inner step?",
+                    story: "Out on the pastures at Dothan, your father's protection is gone and only the pit opening is above you.",
                     choices: [
-                        { text: "Cry out in despair at your brothers and curse their betrayal.", wisdom: -5, faith: -4, rule: 0, ref: "Genesis 37:23–28", note: "Your pain is real, yet anger drains your inner steadiness." },
-                        { text: "Stay calm and pay close attention to who is arriving.", wisdom: 8, faith: 6, rule: 0, ref: "Genesis 37:25–28", note: "You keep a clear head and observe what unfolds around you." },
-                        { text: "Pray and ask God for protection even without knowing what comes next.", wisdom: 4, faith: 12, rule: 0, ref: "Genesis 37:23–28", note: "Even inside a deep pit, you hold onto hope and trust that God will not abandon you." }
+                        { text: "Trust God that you will not be abandoned to fate in the dark.", wisdom: 6, faith: 13, rule: 0, ref: "Genesis 37:23–28", note: "Trust in help from above gives you inner steadiness even in a tight spot." },
+                        { text: "Memorize every face and voice involved so you can settle scores later.", wisdom: 3, faith: -6, rule: 0, ref: "Genesis 37:24–28", note: "You remember the wrong, yet holding onto resentment weighs you down inside." },
+                        { text: "Find footing in the pit and watch which caravans appear on the horizon.", wisdom: 9, faith: 5, rule: 2, ref: "Genesis 37:25–28", note: "Practical awareness helps you track what unfolds around you." }
                     ]
                 },
                 {
                     chapter: "Genesis 39 • Question 3",
-                    question: "You are sold into Egypt into the house of Potiphar. How do you approach your new duties?",
-                    story: "You are in a foreign land far from family, yet success follows your work. Potiphar gradually places his entire household in your care.",
+                    question: "Potiphar puts you in charge of his whole household. How do you run the house and estate?",
+                    story: "Everything you touch in Potiphar's household prospers, and your master leaves wide responsibility in your hands.",
                     choices: [
-                        { text: "Work honestly and diligently as if serving a higher purpose.", wisdom: 10, faith: 10, rule: 8, ref: "Genesis 39:2–6", note: "Your dependability brings blessing to the house, and Potiphar trusts you with everything." },
-                        { text: "Do only the bare minimum – after all, you are treated as a slave.", wisdom: -5, faith: -3, rule: -4, ref: "Genesis 39:2–6", note: "Resentment and passivity would waste a chance to prove your capability." },
-                        { text: "Use your master's trust to quietly secure personal comfort.", wisdom: 4, faith: -5, rule: 5, ref: "Genesis 39:4–6", note: "You gain influence, though self-interest weakens your integrity." }
+                        { text: "Set up clear order, reliable tracking, and honest work without shortcuts.", wisdom: 11, faith: 9, rule: 11, ref: "Genesis 39:4–6", note: "Order and honesty strengthen your standing as steward." },
+                        { text: "Appear strict on the surface while quietly securing your own reserves.", wisdom: 3, faith: -4, rule: 6, ref: "Genesis 39:4–6", note: "The household runs, but genuine faithfulness is missing." },
+                        { text: "Let things drift so you draw as little attention to yourself as possible.", wisdom: -4, faith: 0, rule: -5, ref: "Genesis 39:2–6", note: "Carelessness would weaken the trust Potiphar placed in you." }
                     ]
                 },
                 {
                     chapter: "Genesis 39 • Question 4",
-                    question: "Potiphar's wife pressures and tempts you. How do you respond?",
-                    story: "It is a dangerous trap – refusing may bring false accusations, while giving in betrays trust and conscience.",
+                    question: "Potiphar's wife presses you repeatedly and grabs your garment. How do you act in that moment?",
+                    story: "You are alone in the house under mounting pressure; giving in betrays God and your master.",
                     choices: [
-                        { text: "Try to negotiate with her so you neither offend her nor give in.", wisdom: 4, faith: -4, rule: 0, ref: "Genesis 39:8–12", note: "Lingering in a risky spot raises the danger of things spiraling." },
-                        { text: "Give in under pressure out of fear of her influence.", wisdom: -10, faith: -12, rule: -5, ref: "Genesis 39:7–10", note: "You betray trust and lose your inner anchor." },
-                        { text: "Refuse firmly and run away, whatever the cost may be.", wisdom: 8, faith: 14, rule: 2, ref: "Genesis 39:7–20", note: "You keep your conscience clear, even though a false accusation sends you to prison." }
+                        { text: "Refuse immediately and run outside, even leaving your garment behind.", wisdom: 9, faith: 15, rule: 2, ref: "Genesis 39:11–13", note: "A decisive escape protects your conscience, even when false blame follows." },
+                        { text: "Try to talk her down at length inside the room to avoid a scene.", wisdom: 2, faith: -5, rule: -2, ref: "Genesis 39:10–12", note: "Lingering in a risky spot raises the chance of a trap." },
+                        { text: "Give in to keep an easy life inside the household.", wisdom: -10, faith: -12, rule: -6, ref: "Genesis 39:7–10", note: "You betray entrusted responsibility and lose inner integrity." }
                     ]
                 },
                 {
                     chapter: "Genesis 40 • Question 5",
-                    question: "You are imprisoned unjustly. Pharaoh's cupbearer and baker have troubling dreams. How do you react?",
-                    story: "Both men are anxious about their dreams and have no interpreter. In prison, you have already earned the warden's trust.",
+                    question: "In prison, the cupbearer and baker share their dreams. After interpreting them, you ask the cupbearer to remember you.",
+                    story: "Both men have dreams tied to their fate at court, and you explain them through God's guidance.",
                     choices: [
-                        { text: "Refuse to help since no one helped get you out of prison.", wisdom: -6, faith: -6, rule: -3, ref: "Genesis 40:6–8", note: "Bitterness would close the path that later leads you to Pharaoh's court." },
-                        { text: "Help them, say that interpretations belong to God, and ask the cupbearer to remember you.", wisdom: 10, faith: 12, rule: 4, ref: "Genesis 40:8–15", note: "Both dreams come true just as you interpreted them, though the cupbearer forgets you for a time." },
-                        { text: "Interpret their dreams but say nothing to the cupbearer and wait.", wisdom: 6, faith: 5, rule: 0, ref: "Genesis 40:12–19", note: "Your interpretation is accurate, though you miss asking for help with your release." }
+                        { text: "Give a clear, honest interpretation and ask the cupbearer to mention you when restored.", wisdom: 10, faith: 11, rule: 5, ref: "Genesis 40:8–15", note: "You do what you can; the cupbearer, however, forgets his promise for a time." },
+                        { text: "Tell only the cupbearer good news and withhold the baker's dream meaning.", wisdom: -3, faith: -4, rule: 0, ref: "Genesis 40:16–19", note: "Withholding part of the truth goes against straightforward honesty." },
+                        { text: "Refuse to interpret dreams unless you are released from prison first.", wisdom: -5, faith: -5, rule: -2, ref: "Genesis 40:6–8", note: "Making help conditional would close an important door." }
                     ]
                 },
                 {
                     chapter: "Genesis 41 • Question 6",
-                    question: "After two years, you are suddenly summoned before Pharaoh. What do you say?",
-                    story: "Pharaoh has dreamed of seven fat cows and seven thin cows, and seven grain heads. He looks to you for an answer.",
+                    question: "Pharaoh had two dreams of cows and grain heads that no one in Egypt can interpret. How do you present their meaning?",
+                    story: "Brought straight from prison before the king, you face a ruler troubled over his land's future.",
                     choices: [
-                        { text: "Present yourself as the finest dream interpreter in all of Egypt.", wisdom: 2, faith: -6, rule: 6, ref: "Genesis 41:16", note: "You sound confident, yet claim credit that does not belong to you." },
-                        { text: "Remind Pharaoh first that you spent years in prison unjustly.", wisdom: -4, faith: -2, rule: -4, ref: "Genesis 41:14–16", note: "Instead of addressing Pharaoh's crisis, you focus on your own grievance." },
-                        { text: "Say that wisdom is not yours alone, and God will give Pharaoh a peaceful answer.", wisdom: 12, faith: 14, rule: 10, ref: "Genesis 41:14–32", note: "Humility before Pharaoh gives you clarity and authority as you explain both dreams." }
+                        { text: "Connect both dreams into one meaning: 7 years of plenty followed by 7 years of famine.", wisdom: 13, faith: 13, rule: 11, ref: "Genesis 41:25–32", note: "You show clearly that both dreams share one urgent message requiring preparation." },
+                        { text: "Interpret only the cows and leave the grain heads unexplained.", wisdom: 2, faith: 2, rule: 2, ref: "Genesis 41:25–27", note: "A partial answer would miss the full weight of Pharaoh's warning." },
+                        { text: "Tell Pharaoh not to address the dreams until your imprisonment is reviewed.", wisdom: -5, faith: -3, rule: -5, ref: "Genesis 41:14–16", note: "Sidestepping Pharaoh's dreams would weaken your standing." }
                     ]
                 },
                 {
                     chapter: "Genesis 41 • Question 7",
-                    question: "Pharaoh appoints you ruler over Egypt. How do you manage the seven years of plenty?",
-                    story: "You foretold seven abundant years followed by seven years of severe famine. The land awaits your plan.",
+                    question: "As ruler over Egypt, how do you organize grain collection and storage during the seven abundant years?",
+                    story: "Pharaoh placed Egypt's administration in your hands and looks to how you prepare for famine.",
                     choices: [
-                        { text: "Set up a strict yet fair reserve: store a fifth of the harvest for all seven famine years.", wisdom: 14, faith: 8, rule: 16, ref: "Genesis 41:33–49", note: "The risk pays off – stored grain sustains Egypt through the entire seven-year famine." },
-                        { text: "Store only a small reserve so people enjoy full abundance in the good years.", wisdom: -12, faith: -4, rule: -14, ref: "Genesis 41:47–57", note: "The risk backfires – when the long famine hits, small reserves run out quickly." },
-                        { text: "Create a tight state monopoly and sell grain at a steep price.", wisdom: 5, faith: -6, rule: 10, ref: "Genesis 41:53–57", note: "The crown gains vast wealth and control, while people face harsh terms." }
+                        { text: "Build city granaries and store grain from plenty years for times of scarcity.", wisdom: 14, faith: 8, rule: 16, ref: "Genesis 41:46–49", note: "Systematic grain storage sustains Egypt and neighboring lands through famine." },
+                        { text: "Distribute all harvest right away in good years so people stay happy today.", wisdom: -12, faith: -4, rule: -14, ref: "Genesis 41:47–57", note: "Without reserves, the land faces severe shortage when famine arrives." },
+                        { text: "Concentrate grain only in the capital without regard for other districts.", wisdom: 3, faith: -4, rule: 6, ref: "Genesis 41:48", note: "Uneven preparation would worsen hardship elsewhere in the land." }
                     ]
                 },
                 {
-                    chapter: "Genesis 42 • Question 8",
-                    question: "Famine spreads across the land and your brothers arrive to buy grain without recognizing you. How do you act?",
-                    story: "The men who once threw you into a pit bow down before you, just as in your childhood dreams.",
+                    chapter: "Genesis 42–43 • Question 8",
+                    question: "Your brothers come to Egypt for grain, but youngest brother Benjamin is missing. How do you test them?",
+                    story: "They bow before you as Egypt's governor while you look to see how they treat family and Benjamin.",
                     choices: [
-                        { text: "Reveal who you are right away and embrace them without testing them.", wisdom: -2, faith: 10, rule: 2, ref: "Genesis 42:7–9", note: "An immediate reveal brings strong emotion, without testing whether their hearts shifted." },
-                        { text: "Hold back emotion, speak firmly, and test whether they are honest and changed.", wisdom: 12, faith: 6, rule: 10, ref: "Genesis 42:6–24", note: "You want to see if your brothers have changed and care for your father and Benjamin." },
-                        { text: "Accuse them of spying and imprison most of them until they bring Benjamin.", wisdom: 5, faith: -4, rule: 6, ref: "Genesis 42:9–20", note: "Firm pressure forces their return, though heavy worry falls on your father at home." }
+                        { text: "Require them to bring Benjamin next time while testing their truthfulness and grain need.", wisdom: 11, faith: 7, rule: 10, ref: "Genesis 42:15–20", note: "The test shows whether they keep their word and protect Benjamin." },
+                        { text: "Give them grain right away and send them home with no questions asked.", wisdom: 1, faith: 8, rule: 2, ref: "Genesis 42:7–14", note: "Quick grain helps them return, without testing whether their mindset shifted." },
+                        { text: "Refuse any grain sale because of the old betrayal at Dothan.", wisdom: -8, faith: -9, rule: -6, ref: "Genesis 42:21–24", note: "Refusing help would harm innocent people and your father back home." }
                     ]
                 },
                 {
                     chapter: "Genesis 44 • Question 9",
-                    question: "The silver cup is found in Benjamin's sack, and Judah offers himself as a slave in Benjamin's place.",
-                    story: "Judah pleads to stay in slavery instead of Benjamin because losing the boy would break your aging father's heart.",
+                    question: "The silver cup is found in Benjamin's sack, and Judah pleads for your father and the boy. What do you do?",
+                    story: "Judah speaks openly before you about how losing Benjamin would break your father's heart.",
                     choices: [
-                        { text: "Accept Judah as a slave and send Benjamin away to test their resolve further.", wisdom: -4, faith: -6, rule: 4, ref: "Genesis 44:16–17", note: "You prolong the test even after real care for your father is already shown." },
-                        { text: "Declare that only the one found with the cup will be held.", wisdom: 2, faith: -4, rule: 6, ref: "Genesis 44:17", note: "You stick to a strict rule while overlooking Judah's plea for your father." },
-                        { text: "Recognize genuine repentance and self-sacrifice – choose to reveal the truth.", wisdom: 12, faith: 14, rule: 8, ref: "Genesis 44:18–34; 45:1–5", note: "Judah's willingness to stand in for Benjamin proves real change and brings the turning point." }
+                        { text: "End the test, release the brothers' tension, and reveal that you are Joseph.", wisdom: 12, faith: 15, rule: 8, ref: "Genesis 44:33–34; 45:1–4", note: "Judah's plea for your father proves real change – bringing recognition and reunion." },
+                        { text: "Keep Benjamin in service and send the other brothers away.", wisdom: -4, faith: -6, rule: 3, ref: "Genesis 44:17", note: "Holding Benjamin would inflict the exact grief Judah sought to prevent." },
+                        { text: "Extend the test for another year until they return again.", wisdom: -3, faith: -4, rule: 2, ref: "Genesis 44:16–34", note: "Prolonging the test unnecessarily would keep family anxiety alive." }
                     ]
                 },
                 {
                     chapter: "Genesis 45–50 • Question 10",
-                    question: "Jacob has died and your brothers fear revenge. How do you close your family's story?",
-                    story: "Your brothers send word asking for forgiveness and come fearing you will now repay every wrong.",
+                    question: "After the family settles in Egypt and later after Jacob's death, your brothers ask forgiveness. What is your word?",
+                    story: "The whole clan has refuge in Egypt, yet your brothers still feel the weight of the past.",
                     choices: [
-                        { text: "Forgive them, yet keep them under close watch for the rest of your days.", wisdom: 6, faith: 4, rule: 8, ref: "Genesis 50:19–21", note: "The family stays safe, though full trust takes longer to rebuild." },
-                        { text: "Remind them of every past wrong so they never forget.", wisdom: -10, faith: -10, rule: -6, ref: "Genesis 50:17–20", note: "Withholding forgiveness keeps fear and old wounds alive across the family." },
-                        { text: "Forgive them wholeheartedly: what you meant for evil, God turned for good.", wisdom: 14, faith: 16, rule: 12, ref: "Genesis 50:15–21", note: "Forgiveness heals the family and gives purpose even to the hardest years you endured." }
+                        { text: "Affirm forgiveness and show that God can turn harmful plans toward preserving life.", wisdom: 14, faith: 16, rule: 12, ref: "Genesis 45:5–8; 50:19–21", note: "Wholehearted forgiveness and steady words bring reassurance and peace to the family." },
+                        { text: "Welcome them in the land while reminding them that all authority rests with you.", wisdom: 4, faith: 2, rule: 9, ref: "Genesis 50:18–20", note: "Authority stays firmly yours, though deeper heart reconciliation is missing." },
+                        { text: "Refuse to forgive and recount everything you endured since youth.", wisdom: -10, faith: -10, rule: -6, ref: "Genesis 50:17–20", note: "Unforgiven grievances keep family wounds from truly healing." }
                     ]
                 }
             ],
             bibleExamQuestions: [
                 {
-                    chapter: "Genesis 6–9 • Noah's Ark",
-                    question: "What sign of covenant after the flood did God give Noah and the earth?",
-                    story: "After the floodwaters receded came a promise not to destroy the earth by flood again.",
+                    chapter: "Genesis 37 • Ornate Coat and Pit",
+                    question: "What did the brothers dip Joseph's coat into to convince Jacob that a wild beast devoured him?",
+                    story: "The brothers wanted to hide selling Joseph and create false evidence back in Canaan.",
                     choices: [
-                        { text: "A rainbow in the clouds.", correct: true, ref: "Genesis 9:12–17", note: "Correct – the rainbow was the sign of the covenant after the flood." },
-                        { text: "A stone star on Mount Sinai.", correct: false, ref: "Genesis 9:12–17", note: "No – the sign after the flood was the rainbow." },
-                        { text: "A gold ring for the eldest son.", correct: false, ref: "Genesis 9:12–17", note: "No – it was a rainbow in the clouds." }
+                        { text: "The blood of a slaughtered goat.", correct: true, ref: "Genesis 37:31–32", note: "Correct – they dipped the coat in goat's blood." },
+                        { text: "Water from the Jordan River.", correct: false, ref: "Genesis 37:31–32", note: "No – they used the blood of a slaughtered goat." },
+                        { text: "Juice from crushed pomegranates.", correct: false, ref: "Genesis 37:31–32", note: "No – it was goat's blood." }
                     ]
                 },
                 {
-                    chapter: "Exodus 20 • Ten Commandments",
-                    question: "Where did Moses receive the Ten Commandments?",
-                    story: "After leaving Egypt, Moses led the people through the wilderness.",
+                    chapter: "Genesis 37 • Dothan",
+                    question: "Where did Joseph find his brothers after Jacob sent him to check on their welfare?",
+                    story: "Joseph first looked near Shechem and then found them elsewhere.",
                     choices: [
-                        { text: "On Mount Sinai (Horeb).", correct: true, ref: "Exodus 19–20", note: "Correct – Moses received the commandments on Mount Sinai." },
-                        { text: "Inside the temple in Jerusalem.", correct: false, ref: "Exodus 19–20", note: "No – the commandments were given on Mount Sinai." },
-                        { text: "By the Jordan River entering Judea.", correct: false, ref: "Exodus 19–20", note: "No – this took place on Mount Sinai." }
+                        { text: "At Dothan.", correct: true, ref: "Genesis 37:17", note: "Correct – the brothers were at Dothan." },
+                        { text: "At Bethel.", correct: false, ref: "Genesis 37:17", note: "No – the brothers had moved to Dothan." },
+                        { text: "At Hebron.", correct: false, ref: "Genesis 37:17", note: "No – the answer is Dothan." }
                     ]
                 },
                 {
-                    chapter: "1 Samuel 17 • David and Goliath",
-                    question: "With what weapon did young David defeat the Philistine giant Goliath?",
-                    story: "David declined heavy royal armor and went out with what he knew from herding.",
+                    chapter: "Genesis 39 • Potiphar's House",
+                    question: "Who bought Joseph in Egypt and placed him in charge of his household?",
+                    story: "After arriving in Egypt, Joseph entered the home of a high official.",
                     choices: [
-                        { text: "A sling and a smooth stone from the stream.", correct: true, ref: "1 Samuel 17:40–50", note: "Correct – David used a sling and a stone." },
-                        { text: "A royal sword and bronze shield.", correct: false, ref: "1 Samuel 17:40–50", note: "No – he declined Saul's armor." },
-                        { text: "A bow and flaming arrows.", correct: false, ref: "1 Samuel 17:40–50", note: "No – he used a sling and stone." }
+                        { text: "Potiphar, an officer of Pharaoh and captain of the guard.", correct: true, ref: "Genesis 39:1–4", note: "Correct – Potiphar bought Joseph." },
+                        { text: "The high priest of On (Heliopolis).", correct: false, ref: "Genesis 39:1–4", note: "No – Potiphar bought him." },
+                        { text: "The chief baker of the royal court.", correct: false, ref: "Genesis 39:1–4", note: "No – it was Potiphar." }
                     ]
                 },
                 {
-                    chapter: "Daniel 6 • Lions' Den",
-                    question: "Why was the prophet Daniel cast into the lions' den?",
-                    story: "Daniel stood out for wisdom and faithfulness in imperial service.",
+                    chapter: "Genesis 40 • Dreams in Prison",
+                    question: "Which two royal officials had dreams in prison that Joseph interpreted?",
+                    story: "Both were held in prison and troubled by dreams fulfilled three days later.",
                     choices: [
-                        { text: "Because he kept praying to his God despite the king's decree.", correct: true, ref: "Daniel 6:7–17", note: "Correct – Daniel prayed to God three times a day despite the decree." },
-                        { text: "Because he refused to pay harvest taxes.", correct: false, ref: "Daniel 6:7–17", note: "No – it was due to faithfulness in prayer against the decree." },
-                        { text: "Because he fled the royal city before an attack.", correct: false, ref: "Daniel 6:7–17", note: "No – he was arrested for praying." }
+                        { text: "The chief cupbearer and the chief baker.", correct: true, ref: "Genesis 40:1–5; 12–19", note: "Correct – the chief cupbearer and chief baker." },
+                        { text: "The chief scribe and army commander.", correct: false, ref: "Genesis 40:1–5", note: "No – they were the chief cupbearer and chief baker." },
+                        { text: "The granary overseer and royal physician.", correct: false, ref: "Genesis 40:1–5", note: "No – the answer is the chief cupbearer and chief baker." }
                     ]
                 },
                 {
-                    chapter: "Jonah 1–3 • Nineveh",
-                    question: "To which city was the prophet Jonah sent to call for repentance?",
-                    story: "Jonah first tried to flee by ship in the opposite direction.",
+                    chapter: "Genesis 41 • Pharaoh's Dreams",
+                    question: "Which two dreams did Pharaoh have that Joseph interpreted as seven plenty years and seven famine years?",
+                    story: "Pharaoh had two dreams carrying the same message about Egypt's future.",
                     choices: [
-                        { text: "To the great city of Nineveh.", correct: true, ref: "Jonah 1:2; 3:1–4", note: "Correct – Jonah was sent to Nineveh." },
-                        { text: "To the seaport of Joppa.", correct: false, ref: "Jonah 1:2", note: "No – Joppa was where he boarded a ship to flee." },
-                        { text: "To the town of Nazareth.", correct: false, ref: "Jonah 3:1–4", note: "No – the message was directed to Nineveh." }
+                        { text: "Seven fat and seven gaunt cows, and seven full and seven thin heads of grain.", correct: true, ref: "Genesis 41:1–7; 25–30", note: "Correct – dreams of cows and grain heads." },
+                        { text: "Seven stars and seven burning bushes.", correct: false, ref: "Genesis 41:1–7", note: "No – the dreams were about cows and grain heads." },
+                        { text: "Seven golden statues and seven rivers.", correct: false, ref: "Genesis 41:1–7", note: "No – they were about cows and grain heads." }
                     ]
                 },
                 {
-                    chapter: "Matthew 3 • John the Baptist",
-                    question: "Where did John the Baptist baptize, and what was his clothing made of?",
-                    story: "John prepared the way and called people to repentance.",
+                    chapter: "Genesis 41 • Ruler of Egypt",
+                    question: "What position did Joseph receive after interpreting Pharaoh's dreams?",
+                    story: "Pharaoh recognized Joseph's discernment and wisdom for governing the land.",
                     choices: [
-                        { text: "By the Jordan River; he wore camel's hair and a leather belt.", correct: true, ref: "Matthew 3:4–6", note: "Correct – he baptized in the Jordan and wore camel's hair." },
-                        { text: "In the Jerusalem temple; he wore priestly linen.", correct: false, ref: "Matthew 3:4–6", note: "No – he preached in the wilderness and by the Jordan." },
-                        { text: "By the Sea of Galilee; he wore a fisherman's net.", correct: false, ref: "Matthew 3:4–6", note: "No – he baptized in the Jordan River." }
+                        { text: "He became ruler over all Egypt – second only to Pharaoh.", correct: true, ref: "Genesis 41:40–43", note: "Correct – Joseph was made ruler over all Egypt." },
+                        { text: "He became commander of a river border outpost.", correct: false, ref: "Genesis 41:40–43", note: "No – he was placed over all Egypt." },
+                        { text: "He returned home to Canaan right away with a load of grain.", correct: false, ref: "Genesis 41:40–43", note: "No – he remained to govern Egypt." }
                     ]
                 },
                 {
-                    chapter: "Luke 15 • Prodigal Son",
-                    question: "How did the father in the parable of the prodigal son respond when his son returned?",
-                    story: "The younger son had spent his share and decided to come back home.",
+                    chapter: "Genesis 42–44 • Benjamin and the Silver Cup",
+                    question: "Which item did Joseph have placed inside youngest brother Benjamin's sack during the test?",
+                    story: "After it was found, the brothers came back before the governor and Judah pleaded for Benjamin.",
                     choices: [
-                        { text: "He saw him from afar, had compassion, ran to embrace him, and held a feast.", correct: true, ref: "Luke 15:20–24", note: "Correct – the father welcomed him back with love and joy." },
-                        { text: "He refused him at the gate until the estate was repaid.", correct: false, ref: "Luke 15:20–24", note: "No – the father received him joyfully." },
-                        { text: "He sent him to work as a hired laborer on distant fields.", correct: false, ref: "Luke 15:20–24", note: "No – he gave him a fine robe and ring." }
+                        { text: "His silver cup.", correct: true, ref: "Genesis 44:1–2; 12", note: "Correct – Joseph's silver cup was placed in the sack." },
+                        { text: "A gold signet ring.", correct: false, ref: "Genesis 44:1–2", note: "No – it was a silver cup." },
+                        { text: "A bronze sword of the guard.", correct: false, ref: "Genesis 44:1–2", note: "No – it was a silver cup." }
                     ]
                 },
                 {
-                    chapter: "Genesis 37 • Joseph Narrative",
-                    question: "Where did the brothers throw Joseph into a pit, and what metal item was later found in Benjamin's sack?",
-                    story: "This question connects key details from Joseph's account.",
+                    chapter: "Genesis 45–50 • Saving the Family",
+                    question: "Which brother stepped forward before Joseph and offered himself in Benjamin's place to spare father Jacob?",
+                    story: "That plea broke Joseph's restraint and led to revealing his identity.",
                     choices: [
-                        { text: "At Dothan; a silver cup was found in Benjamin's sack.", correct: true, ref: "Genesis 37:17; 44:12", note: "Correct – Dothan and the silver cup." },
-                        { text: "In Memphis; a gold crown was found in Benjamin's sack.", correct: false, ref: "Genesis 44:12", note: "No – it was Dothan and a silver cup." },
-                        { text: "In Bethlehem; a bronze shield was found in Benjamin's sack.", correct: false, ref: "Genesis 44:12", note: "No – the answer is Dothan and a silver cup." }
+                        { text: "Judah.", correct: true, ref: "Genesis 44:18; 33–34", note: "Correct – Judah stepped forward and offered himself." },
+                        { text: "Reuben.", correct: false, ref: "Genesis 44:18", note: "No – Judah made that plea." },
+                        { text: "Levi.", correct: false, ref: "Genesis 44:18", note: "No – the answer is Judah." }
                     ]
                 }
             ],
@@ -2346,15 +2346,12 @@ HTML_CONTENT = """
     }
 
     function drawDetailedCharacterSprite(ctx, cx, cy, ch) {
-        // 1px = 1 canvas pixel, centered around (cx, cy), ~14x18px humanoid sprite
         const px = Math.round(cx - 7);
         const py = Math.round(cy - 10);
 
-        // Ground shadow
         ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
         ctx.fillRect(px + 2, py + 17, 10, 2);
 
-        // If Joseph, draw multi-colored coat flowing behind & over shoulders
         if (ch.hasCoat) {
             ctx.fillStyle = "#b85d3b";
             ctx.fillRect(px + 1, py + 6, 12, 8);
@@ -2366,7 +2363,6 @@ HTML_CONTENT = """
             ctx.fillRect(px + 2, py + 11, 10, 2);
         }
 
-        // Legs & sandals
         ctx.fillStyle = ch.legColor;
         ctx.fillRect(px + 4, py + 12, 2, 4);
         ctx.fillRect(px + 8, py + 12, 2, 4);
@@ -2374,18 +2370,15 @@ HTML_CONTENT = """
         ctx.fillRect(px + 4, py + 16, 2, 1);
         ctx.fillRect(px + 8, py + 16, 2, 1);
 
-        // Torso / tunic
         ctx.fillStyle = ch.color;
         ctx.fillRect(px + 4, py + 7, 6, 5);
         if (ch.hasCoat) {
-            // Front stripes on Joseph's coat
             ctx.fillStyle = "#ffd37a";
             ctx.fillRect(px + 4, py + 8, 6, 1);
             ctx.fillStyle = "#c94a38";
             ctx.fillRect(px + 4, py + 10, 6, 1);
         }
 
-        // Arms & hands
         ctx.fillStyle = ch.hasCoat ? "#e6b85c" : ch.color;
         ctx.fillRect(px + 2, py + 7, 2, 4);
         ctx.fillRect(px + 10, py + 7, 2, 4);
@@ -2393,7 +2386,6 @@ HTML_CONTENT = """
         ctx.fillRect(px + 2, py + 11, 2, 2);
         ctx.fillRect(px + 10, py + 11, 2, 2);
 
-        // Head & hair
         ctx.fillStyle = ch.skinColor;
         ctx.fillRect(px + 4, py + 2, 6, 5);
         ctx.fillStyle = ch.hairColor;
@@ -2401,7 +2393,6 @@ HTML_CONTENT = """
         ctx.fillRect(px + 3, py + 2, 1, 3);
         ctx.fillRect(px + 10, py + 2, 1, 2);
 
-        // Eyes
         ctx.fillStyle = "#120e08";
         ctx.fillRect(px + 5, py + 4, 1, 1);
         ctx.fillRect(px + 8, py + 4, 1, 1);
@@ -3199,7 +3190,7 @@ HTML_CONTENT = """
             renderWeakSpots(tr, examRes.weakItems);
 
             syncScoreToBackend({
-                mode: "bible_exam_60s",
+                mode: "joseph_exam_60s",
                 ending_code: "exam_result",
                 ending_title: examRes.title,
                 wisdom: examRes.correctCount,
