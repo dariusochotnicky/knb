@@ -20,9 +20,10 @@ HTML_CONTENT = """
             --sand: #c9ad7c;
             --terracotta: #b85d3b;
             --danger: #d9534f;
+            --positive: #74d680;
             --text: #f3ede2;
             --text-muted: #b3a792;
-            --border: rgba(230, 184, 92, 0.22);
+            --border: rgba(230, 184, 92, 0.24);
         }
 
         * {
@@ -34,25 +35,32 @@ HTML_CONTENT = """
             min-height: 100vh;
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
             background:
-                radial-gradient(circle at top, rgba(230, 184, 92, 0.14), transparent 45%),
-                radial-gradient(circle at bottom right, rgba(184, 93, 59, 0.12), transparent 45%),
+                radial-gradient(circle at top, rgba(230, 184, 92, 0.16), transparent 48%),
+                radial-gradient(circle at bottom right, rgba(184, 93, 59, 0.14), transparent 48%),
                 var(--bg-dark);
             color: var(--text);
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 24px;
+            padding: 28px 20px;
         }
 
         .container {
             width: 100%;
-            max-width: 840px;
-            background: linear-gradient(180deg, rgba(28, 25, 19, 0.96), rgba(16, 14, 10, 0.98));
+            max-width: 1040px;
+            background: linear-gradient(180deg, rgba(28, 25, 19, 0.97), rgba(16, 14, 10, 0.99));
             border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 32px;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+            border-radius: 22px;
+            padding: 38px 40px;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.8);
             animation: fadeIn 0.35s ease;
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 24px 18px;
+                border-radius: 16px;
+            }
         }
 
         @keyframes fadeIn {
@@ -65,30 +73,31 @@ HTML_CONTENT = """
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
-            margin-bottom: 12px;
+            gap: 14px;
+            margin-bottom: 14px;
         }
 
         .subtitle-top {
             text-transform: uppercase;
             letter-spacing: 3px;
-            font-size: 0.78rem;
+            font-size: 0.82rem;
             color: var(--gold);
+            font-weight: 700;
         }
 
         .top-controls {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
         }
 
         .icon-btn {
             background: var(--bg-elevated);
             border: 1px solid var(--border);
             color: var(--text-muted);
-            border-radius: 8px;
-            padding: 6px 10px;
-            font-size: 0.8rem;
+            border-radius: 9px;
+            padding: 7px 12px;
+            font-size: 0.84rem;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -103,7 +112,7 @@ HTML_CONTENT = """
             display: inline-flex;
             background: var(--bg-elevated);
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: 9px;
             overflow: hidden;
         }
 
@@ -111,8 +120,8 @@ HTML_CONTENT = """
             background: transparent;
             border: none;
             color: var(--text-muted);
-            padding: 6px 11px;
-            font-size: 0.8rem;
+            padding: 7px 13px;
+            font-size: 0.84rem;
             font-weight: 700;
             cursor: pointer;
         }
@@ -126,8 +135,8 @@ HTML_CONTENT = """
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 10px;
-            margin-bottom: 22px;
+            gap: 12px;
+            margin-bottom: 26px;
         }
 
         .nav-tab-btn {
@@ -135,8 +144,8 @@ HTML_CONTENT = """
             border: 1px solid var(--border);
             color: var(--text-muted);
             border-radius: 999px;
-            padding: 8px 18px;
-            font-size: 0.9rem;
+            padding: 10px 24px;
+            font-size: 0.96rem;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -154,19 +163,26 @@ HTML_CONTENT = """
         }
 
         h1 {
-            margin: 4px 0 10px;
+            margin: 6px 0 12px;
             text-align: center;
-            font-size: 2rem;
+            font-size: 2.35rem;
             color: var(--gold-bright);
             letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 640px) {
+            h1 {
+                font-size: 1.75rem;
+            }
         }
 
         .lead {
             text-align: center;
             color: var(--text-muted);
-            line-height: 1.6;
-            margin: 0 auto 20px;
-            max-width: 650px;
+            line-height: 1.65;
+            font-size: 1.03rem;
+            margin: 0 auto 24px;
+            max-width: 760px;
         }
 
         .save-banner {
@@ -174,35 +190,35 @@ HTML_CONTENT = """
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
-            background: rgba(230, 184, 92, 0.08);
+            gap: 12px;
+            background: rgba(230, 184, 92, 0.09);
             border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 10px 14px;
-            margin-bottom: 14px;
-            font-size: 0.86rem;
+            border-radius: 12px;
+            padding: 13px 18px;
+            margin-bottom: 16px;
+            font-size: 0.93rem;
             color: var(--sand);
         }
 
         .endings-shelf {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 20px;
+            gap: 10px;
+            margin-bottom: 24px;
         }
 
         .ending-chip {
-            font-size: 0.78rem;
+            font-size: 0.85rem;
             font-weight: 700;
-            padding: 5px 10px;
-            border-radius: 8px;
+            padding: 7px 14px;
+            border-radius: 10px;
             border: 1px solid var(--border);
             background: var(--bg-elevated);
             color: var(--text-muted);
         }
 
         .ending-chip.unlocked {
-            background: rgba(230, 184, 92, 0.16);
+            background: rgba(230, 184, 92, 0.17);
             border-color: var(--gold);
             color: var(--gold-bright);
         }
@@ -210,9 +226,9 @@ HTML_CONTENT = """
         .audio-panel {
             background: var(--bg-elevated);
             border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 18px;
-            margin-bottom: 20px;
+            border-radius: 16px;
+            padding: 22px 24px;
+            margin-bottom: 24px;
         }
 
         .audio-header {
@@ -220,28 +236,28 @@ HTML_CONTENT = """
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
-            margin-bottom: 10px;
+            gap: 12px;
+            margin-bottom: 12px;
         }
 
         .audio-title {
             font-weight: 700;
             color: var(--gold-bright);
-            font-size: 1rem;
+            font-size: 1.06rem;
         }
 
         .audio-controls {
             display: flex;
-            gap: 8px;
+            gap: 10px;
         }
 
         .btn-audio {
             background: rgba(230, 184, 92, 0.16);
             color: var(--gold-bright);
             border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 7px 13px;
-            font-size: 0.88rem;
+            border-radius: 9px;
+            padding: 8px 15px;
+            font-size: 0.9rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -254,54 +270,59 @@ HTML_CONTENT = """
 
         .brief-text {
             margin: 0;
-            font-size: 0.94rem;
-            line-height: 1.6;
+            font-size: 0.99rem;
+            line-height: 1.68;
             color: var(--sand);
         }
 
         .audio-status {
-            margin-top: 8px;
-            font-size: 0.8rem;
+            margin-top: 10px;
+            font-size: 0.84rem;
             color: var(--text-muted);
         }
 
         .stats-guide {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 10px;
-            margin-bottom: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin-bottom: 24px;
         }
 
         .guide-pill {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(230, 184, 92, 0.14);
-            border-radius: 10px;
-            padding: 10px 12px;
-            font-size: 0.82rem;
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(230, 184, 92, 0.18);
+            border-radius: 12px;
+            padding: 15px 16px;
+            font-size: 0.9rem;
             color: var(--text-muted);
-            line-height: 1.4;
+            line-height: 1.5;
         }
 
         .guide-pill strong {
-            color: var(--gold);
+            color: var(--gold-bright);
             display: block;
-            margin-bottom: 2px;
+            margin-bottom: 4px;
+            font-size: 0.98rem;
         }
 
         .mode-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 12px;
-            margin-bottom: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+            gap: 15px;
+            margin-bottom: 28px;
         }
 
         .mode-card {
             background: var(--bg-elevated);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 14px;
+            border-radius: 14px;
+            padding: 18px;
             cursor: pointer;
             transition: all 0.2s ease;
+            min-height: 118px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .mode-card:hover {
@@ -311,37 +332,37 @@ HTML_CONTENT = """
 
         .mode-card.active {
             border-color: var(--gold-bright);
-            background: rgba(230, 184, 92, 0.14);
+            background: rgba(230, 184, 92, 0.15);
             box-shadow: 0 0 0 1px var(--gold-bright);
         }
 
         .mode-title {
             font-weight: 700;
             color: var(--gold-bright);
-            margin-bottom: 6px;
-            font-size: 0.98rem;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
         }
 
         .mode-desc {
-            font-size: 0.84rem;
+            font-size: 0.9rem;
             color: var(--text-muted);
-            line-height: 1.42;
+            line-height: 1.48;
         }
 
         .chapters-list {
             display: flex;
             flex-direction: column;
-            gap: 16px;
-            margin-bottom: 26px;
+            gap: 18px;
+            margin-bottom: 28px;
         }
 
         .chapter-card {
-            background: linear-gradient(135deg, rgba(33, 29, 22, 0.95), rgba(22, 20, 16, 0.95));
+            background: linear-gradient(135deg, rgba(33, 29, 22, 0.96), rgba(22, 20, 16, 0.96));
             border: 1px solid var(--border);
             border-left: 4px solid var(--gold);
-            border-radius: 14px;
-            padding: 20px 22px;
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+            border-radius: 15px;
+            padding: 22px 24px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
             transition: transform 0.2s ease, border-color 0.2s ease;
         }
 
@@ -355,45 +376,57 @@ HTML_CONTENT = """
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 8px;
-            margin-bottom: 10px;
+            gap: 10px;
+            margin-bottom: 12px;
         }
 
         .chapter-card-title {
-            font-size: 1.1rem;
+            font-size: 1.14rem;
             font-weight: 700;
             color: var(--gold-bright);
             margin: 0;
         }
 
+        .chapter-card-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
         .chapter-card-pill {
-            font-size: 0.75rem;
+            font-size: 0.76rem;
             font-weight: 700;
             letter-spacing: 0.8px;
             text-transform: uppercase;
             color: var(--sand);
             background: rgba(230, 184, 92, 0.12);
             border: 1px solid rgba(230, 184, 92, 0.25);
-            padding: 3px 10px;
+            padding: 4px 11px;
             border-radius: 999px;
+        }
+
+        .chapter-paragraphs {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
 
         .chapter-card-body {
             margin: 0;
-            font-size: 0.98rem;
-            line-height: 1.72;
+            font-size: 1rem;
+            line-height: 1.74;
             color: var(--text);
         }
 
         .btn-primary {
             width: 100%;
-            padding: 15px 20px;
+            padding: 16px 22px;
             border: none;
-            border-radius: 10px;
+            border-radius: 12px;
             background: linear-gradient(135deg, var(--gold), var(--terracotta));
             color: #120e08;
             font-weight: 800;
-            font-size: 1.05rem;
+            font-size: 1.08rem;
             letter-spacing: 0.4px;
             cursor: pointer;
             transition: transform 0.15s ease, filter 0.15s ease;
@@ -406,13 +439,13 @@ HTML_CONTENT = """
 
         .btn-secondary {
             width: 100%;
-            padding: 12px 18px;
-            border-radius: 10px;
+            padding: 13px 20px;
+            border-radius: 12px;
             background: var(--bg-elevated);
             border: 1px solid var(--gold);
             color: var(--gold-bright);
             font-weight: 700;
-            font-size: 0.96rem;
+            font-size: 0.98rem;
             cursor: pointer;
             margin-bottom: 12px;
             transition: all 0.2s ease;
@@ -441,14 +474,14 @@ HTML_CONTENT = """
             background: rgba(230, 184, 92, 0.15);
             border: 1px solid var(--border);
             color: var(--gold-bright);
-            padding: 6px 12px;
+            padding: 6px 14px;
             border-radius: 999px;
-            font-size: 0.82rem;
+            font-size: 0.85rem;
             font-weight: 700;
         }
 
         .step-counter {
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             color: var(--text-muted);
             font-weight: 600;
         }
@@ -457,9 +490,9 @@ HTML_CONTENT = """
             background: rgba(230, 184, 92, 0.14);
             border: 1px solid var(--gold);
             color: var(--gold-bright);
-            padding: 4px 10px;
+            padding: 4px 11px;
             border-radius: 999px;
-            font-size: 0.84rem;
+            font-size: 0.86rem;
             font-weight: 800;
         }
 
@@ -471,11 +504,11 @@ HTML_CONTENT = """
 
         .progress-track {
             width: 100%;
-            height: 7px;
+            height: 8px;
             background: var(--bg-elevated);
             border-radius: 999px;
             overflow: hidden;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
         }
 
         .progress-fill {
@@ -488,48 +521,54 @@ HTML_CONTENT = """
         .stats-bar {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin-bottom: 22px;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 560px) {
+            .stats-bar {
+                grid-template-columns: 1fr;
+            }
         }
 
         .stat-box {
             background: var(--bg-elevated);
             border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 12px;
+            border-radius: 12px;
+            padding: 14px;
             text-align: center;
         }
 
         .stat-label {
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             color: var(--text-muted);
             text-transform: uppercase;
             letter-spacing: 0.8px;
         }
 
         .stat-number {
-            margin-top: 4px;
-            font-size: 1.25rem;
+            margin-top: 5px;
+            font-size: 1.35rem;
             font-weight: 800;
             color: var(--gold-bright);
         }
 
         .question-title {
-            font-size: 1.08rem;
+            font-size: 1.14rem;
             color: var(--gold);
             font-weight: 700;
             margin-bottom: 10px;
         }
 
         .story-box {
-            font-size: 1.05rem;
-            line-height: 1.7;
+            font-size: 1.06rem;
+            line-height: 1.72;
             color: var(--text);
-            background: rgba(255, 255, 255, 0.02);
+            background: rgba(255, 255, 255, 0.025);
             border-left: 3px solid var(--gold);
-            padding: 14px 18px;
-            border-radius: 0 10px 10px 0;
-            margin-bottom: 20px;
+            padding: 16px 20px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 22px;
         }
 
         .choices-list {
@@ -541,11 +580,11 @@ HTML_CONTENT = """
         .choice-btn {
             background: var(--bg-elevated);
             border: 1px solid var(--border);
-            border-radius: 11px;
-            padding: 14px 18px;
+            border-radius: 12px;
+            padding: 15px 18px;
             color: var(--text);
-            font-size: 0.98rem;
-            line-height: 1.45;
+            font-size: 1rem;
+            line-height: 1.48;
             text-align: left;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -558,12 +597,12 @@ HTML_CONTENT = """
             background: rgba(230, 184, 92, 0.16);
             color: var(--gold-bright);
             border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 2px 7px;
-            font-size: 0.8rem;
+            border-radius: 7px;
+            padding: 2px 8px;
+            font-size: 0.82rem;
             font-weight: 800;
             flex-shrink: 0;
-            margin-top: 1px;
+            margin-top: 2px;
         }
 
         .choice-btn:hover {
@@ -575,39 +614,63 @@ HTML_CONTENT = """
         .feedback-box {
             background: rgba(230, 184, 92, 0.09);
             border: 1px solid var(--gold);
-            border-radius: 12px;
-            padding: 18px;
+            border-radius: 14px;
+            padding: 20px;
             margin-bottom: 18px;
         }
 
         .feedback-ref {
-            font-size: 0.84rem;
+            font-size: 0.86rem;
             font-weight: 700;
             color: var(--gold-bright);
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
 
         .feedback-deltas {
-            font-size: 0.9rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .delta-chip {
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
             color: var(--sand);
-            margin-bottom: 10px;
-            font-weight: 600;
+        }
+
+        .delta-chip.pos {
+            color: var(--positive);
+            border-color: rgba(116, 214, 128, 0.45);
+            background: rgba(116, 214, 128, 0.09);
+        }
+
+        .delta-chip.neg {
+            color: #ff8b87;
+            border-color: rgba(217, 83, 79, 0.45);
+            background: rgba(217, 83, 79, 0.1);
         }
 
         .feedback-note {
             margin: 0;
-            line-height: 1.6;
+            line-height: 1.65;
             color: var(--text);
         }
 
         .shortcut-hint {
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             color: var(--text-muted);
         }
 
         .secondary-row {
             margin-top: 16px;
             display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
             justify-content: space-between;
             align-items: center;
         }
@@ -616,7 +679,7 @@ HTML_CONTENT = """
             background: none;
             border: none;
             color: var(--text-muted);
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             cursor: pointer;
             text-decoration: underline;
             padding: 4px 0;
@@ -629,14 +692,14 @@ HTML_CONTENT = """
         .ending-card {
             background: var(--bg-elevated);
             border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 22px;
+            border-radius: 16px;
+            padding: 24px;
             margin-bottom: 20px;
         }
 
         .ending-tag {
             display: inline-block;
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             text-transform: uppercase;
             letter-spacing: 1px;
             color: var(--gold);
@@ -645,22 +708,37 @@ HTML_CONTENT = """
         }
 
         .ending-title {
-            font-size: 1.45rem;
+            font-size: 1.5rem;
             color: var(--gold-bright);
             margin: 0 0 10px;
         }
 
         .ending-text {
-            line-height: 1.65;
+            line-height: 1.68;
             color: var(--text);
             margin: 0;
+        }
+
+        .run-meta-banner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            background: rgba(230, 184, 92, 0.08);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-size: 0.92rem;
+            color: var(--sand);
+            font-weight: 600;
         }
 
         .summary-box {
             background: var(--bg-elevated);
             border: 1px solid var(--border);
             border-radius: 14px;
-            padding: 18px;
+            padding: 20px;
             margin-bottom: 22px;
         }
 
@@ -668,7 +746,7 @@ HTML_CONTENT = """
             font-size: 0.95rem;
             font-weight: 700;
             color: var(--gold);
-            margin: 0 0 12px;
+            margin: 0 0 14px;
             text-transform: uppercase;
             letter-spacing: 0.7px;
         }
@@ -683,11 +761,11 @@ HTML_CONTENT = """
         }
 
         .history-item {
-            font-size: 0.9rem;
-            line-height: 1.45;
+            font-size: 0.92rem;
+            line-height: 1.5;
             color: var(--text-muted);
             border-bottom: 1px solid rgba(230, 184, 92, 0.12);
-            padding-bottom: 8px;
+            padding-bottom: 9px;
         }
 
         .history-item strong {
@@ -696,7 +774,7 @@ HTML_CONTENT = """
 
         .copy-status {
             text-align: center;
-            font-size: 0.85rem;
+            font-size: 0.88rem;
             color: var(--gold-bright);
             margin-bottom: 10px;
             min-height: 1.2em;
@@ -855,6 +933,11 @@ HTML_CONTENT = """
             <p id="ending-desc" class="ending-text"></p>
         </div>
 
+        <div class="run-meta-banner">
+            <span id="end-mode-label">Režim: Zlatý stred</span>
+            <span id="end-total-score">Celkové skóre: 0</span>
+        </div>
+
         <div class="stats-bar">
             <div class="stat-box">
                 <div id="end-lbl-wisdom" class="stat-label">Múdrosť</div>
@@ -902,6 +985,7 @@ HTML_CONTENT = """
             lead: "Vitaj v lobby. Prejdi 10 kľúčových situácií zo života Jozefa – od žiarlivosti bratov v Kanaáne, cez väzenie v Egypte a výklad snov až po odpustenie rodine.",
             tabLobby: "Lobby",
             tabChapters: "Prečítať skrátené kapitoly",
+            btnListenChapter: "Vypočuť kapitolu",
             btnStartFromChapters: "Prejsť na hru",
             guideWTitle: "Múdrosť",
             guideWDesc: "Rozvaha, výklad snov, obozretnosť a cit pre situáciu.",
@@ -914,8 +998,9 @@ HTML_CONTENT = """
             btnListen: "Vypočuť text",
             btnStop: "Zastaviť",
             summaryText: "Bratia žiarlia na Jozefa pre otcovu priazeň a sny, hodia ho do jamy a predajú do Egypta. Tam ho neprávom uväznia, no on vyloží sny spoluväzňom aj faraónovi. Faraón ho urobí správcom Egypta, kde počas hladomoru preverí prichádzajúcich bratov a napokon im odpustí, aby zachránil celú rodinu.",
-            audioIdle: "Klikni na „Vypočuť text“ pre hlasové načítanie zhrnutia.",
+            audioIdle: "Klikni na „Vypočuť text“ pri úvode alebo pri ktorejkoľvek kapitole.",
             audioSpeaking: "Čítam text...",
+            audioChapterSpeaking: (title) => `Čítam: ${title}...`,
             audioDone: "Čítanie dokončené.",
             audioStopped: "Čítanie zastavené.",
             audioUnsupported: "Tvoj prehliadač nepodporuje hlasové čítanie – prečítaj si text vyššie.",
@@ -933,11 +1018,14 @@ HTML_CONTENT = """
             lblWisdom: "Múdrosť",
             lblFaith: "Viera",
             lblRule: "Správa Egypta",
+            noChangeLabel: "Bez zmeny",
             btnNext: "Pokračovať",
             btnFinish: "Zobraziť koniec príbehu",
             btnLobby: "Späť do lobby",
             shortcutHint: "Klávesy: 1–3 odpoveď • Enter pokračovať",
             endTop: "Záver príbehu",
+            modePrefix: "Režim",
+            totalScorePrefix: "Celkové skóre",
             summaryHeading: "Prehľad tvojich rozhodnutí",
             btnCopy: "Skopírovať výsledok",
             copiedMsg: "Výsledok bol skopírovaný do schránky.",
@@ -957,27 +1045,42 @@ HTML_CONTENT = """
                 {
                     pill: "Kapitola 37",
                     title: "Genezis 37: Zrada v rodine a cesta do otroctva",
-                    text: "Jakub má Jozefa zo všetkých synov najradšej, keďže sa mu narodil v starobe, a daruje mu vzácny pestrý plášť. Starší bratia preto cítia rastúcu žiarlivosť a nevraživosť, ktorú ešte prehĺbia Jozefove sny o tom, že sa mu raz poklonia jeho snopy aj hviezdy. Keď Jozef príde za bratmi na pastviny pri Dótane, bratia sa proti nemu spoja, strhnú z neho plášť, hodia ho do prázdnej jamy a napokon ho predajú prechádzajúcim obchodníkom smerujúcim do Egypta. Otcovi Jakubovi potom namočia Jozefov plášť do kozlej krvi a dajú mu uveriť, že ho zožrala divá zver."
+                    paragraphs: [
+                        "Jakub má Jozefa zo všetkých synov najradšej, keďže sa mu narodil v starobe, a daruje mu vzácny pestrý plášť. Starší bratia preto cítia rastúcu žiarlivosť a nevraživosť, ktorú ešte prehĺbia Jozefove sny o tom, že sa mu raz poklonia jeho snopy aj hviezdy.",
+                        "Keď Jozef príde za bratmi na pastviny pri Dótane, bratia sa proti nemu spoja, strhnú z neho plášť, hodia ho do prázdnej jamy a napokon ho predajú prechádzajúcim obchodníkom smerujúcim do Egypta. Otcovi Jakubovi potom namočia Jozefov plášť do kozlej krvi a dajú mu uveriť, že ho zožrala divá zver."
+                    ]
                 },
                 {
                     pill: "Kapitoly 39–40",
                     title: "Genezis 39–40: Skúšky v Egypte a snové veštenie vo väzení",
-                    text: "V Egypte Jozefa kúpil Putifar, vysoký faraónov hodnostár, a pretože Jozefovi sa darilo v každej úlohe, zveril mu správu celého domu. Keď ho však Putifarova manželka neúspešne zvádza a on odmietne, falošne ho obviní a Jozef končí v kráľovskom väzení. Ani za mrežami sa však nevzdáva, získa si dôveru veliteľa väznice a pomáha spoluväzňom – faraónovmu čašníkovi a pekárovi – keď im správne vyloží ich znepokojujúce sny. Čašník sa po prepustení vráti na dvor, no na Jozefa na celé dva roky zabudne."
+                    paragraphs: [
+                        "V Egypte Jozefa kúpil Putifar, vysoký faraónov hodnostár, a pretože Jozefovi sa darilo v každej úlohe, zveril mu správu celého domu. Keď ho však Putifarova manželka neúspešne zvádza a on odmietne, falošne ho obviní a Jozef končí v kráľovskom väzení.",
+                        "Ani za mrežami sa však nevzdáva, získa si dôveru veliteľa väznice a pomáha spoluväzňom – faraónovmu čašníkovi a pekárovi – keď im správne vyloží ich znepokojujúce sny. Čašník sa po prepustení vráti na dvor, no na Jozefa na celé dva roky zabudne."
+                    ]
                 },
                 {
                     pill: "Kapitola 41",
                     title: "Genezis 41: Faraónove sny a vzostup na správcu Egypta",
-                    text: "Po dvoch rokoch má samotný faraón dva záhadné sny o siedmich tučných kravách, ktoré pohltí sedem vychudnutých kráv, a o siedmich plných klasoch, ktoré spáli suchý východný vietor. Keď si čašník konečne spomenie na Jozefa, predvedú ho pred faraóna a Jozef vysvetlí, že múdrosť pochádza od Boha: Egypt čaká sedem rokov mimoriadnej úrody, po ktorých príde sedem rokov ťažkého hladomoru. Zároveň faraónovi poradí, aby vymenoval múdreho správcu na ukladanie zásob obilia. Faraón ohromený jeho rozvahou ustanoví Jozefa za druhého najmocnejšieho muža v celom Egypte."
+                    paragraphs: [
+                        "Po dvoch rokoch má samotný faraón dva záhadné sny o siedmich tučných kravách, ktoré pohltí sedem vychudnutých kráv, a o siedmich plných klasoch, ktoré spáli suchý východný vietor. Keď si čašník konečne spomenie na Jozefa, predvedú ho pred faraóna a Jozef vysvetlí, že múdrosť pochádza od Boha: Egypt čaká sedem rokov mimoriadnej úrody, po ktorých príde sedem rokov ťažkého hladomoru.",
+                        "Zároveň faraónovi poradí, aby vymenoval múdreho správcu na ukladanie zásob obilia do sýpok. Faraón ohromený jeho rozvahou a prehľadom ustanoví Jozefa za druhého najmocnejšieho muža v celom Egypte."
+                    ]
                 },
                 {
                     pill: "Kapitoly 42–44",
                     title: "Genezis 42–44: Hladomor, návrat bratov a náročná skúška",
-                    text: "Keď hladomor zasiahne Egypt aj okolité krajiny vrátane Kanaánu, otec Jakub pošle svojich synov nakúpiť obilie do Egypta. Bratia predstúpia pred mocného egyptského správcu, nespoznajú v ňom Jozefa a poklonia sa mu až po zem, čím sa naplnia jeho dávne sny. Jozef sa rozhodne preveriť, či sa bratia zmenili a či im naozaj záleží na rodine: správa sa prísne, žiada, aby priviedli najmladšieho brata Benjamína, a pri druhom príchode dá do Benjamínovho vreca ukryť svoj strieborný pohár, aby otestoval ich reakciu."
+                    paragraphs: [
+                        "Keď hladomor zasiahne Egypt aj okolité krajiny vrátane Kanaánu, otec Jakub pošle svojich synov nakúpiť obilie do Egypta. Bratia predstúpia pred mocného egyptského správcu, nespoznajú v ňom Jozefa a poklonia sa mu až po zem, čím sa naplnia jeho dávne sny.",
+                        "Jozef sa rozhodne preveriť, či sa bratia zmenili a či im naozaj záleží na rodine: správa sa prísne, žiada, aby priviedli najmladšieho brata Benjamína, a pri druhom príchode dá do Benjamínovho vreca ukryť svoj strieborný pohár, aby otestoval ich reakciu."
+                    ]
                 },
                 {
                     pill: "Kapitoly 45–50",
                     title: "Genezis 45–50: Obeta Júdu, odpustenie a záchrana celého rodu",
-                    text: "Keď sa strieborný pohár nájde pri Benjamínovi a hrozí mu otroctvo, Júda predstúpi a ponúkne sa ako otrok namiesto neho, aby smrť chlapca nezlomila srdce ich zostarnutému otcovi. Vtedy Jozef vidí úprimné pokánie a obetu svojich bratov, neudrží emócie a odhalí im svoju pravú totožnosť. Upokojuje ich, že ich niekdajšie zlé úmysly sa napokon obrátili na záchranu mnohých životov, pozve celú rodinu do bezpečia v Egypte a aj po Jakubovej smrti zostáva bratom oporou a odpúšťajúcim zmieriteľom."
+                    paragraphs: [
+                        "Keď sa strieborný pohár nájde pri Benjamínovi a hrozí mu otroctvo, Júda predstúpi a ponúkne sa ako otrok namiesto neho, aby smrť chlapca nezlomila srdce ich zostarnutému otcovi. Vtedy Jozef vidí úprimné pokánie a obetu svojich bratov, neudrží emócie a odhalí im svoju pravú totožnosť.",
+                        "Upokojuje ich, že ich niekdajšie zlé úmysly sa napokon obrátili na záchranu mnohých životov, pozve celú rodinu do bezpečia v Egypte a aj po Jakubovej smrti zostáva bratom oporou a odpúšťajúcim zmieriteľom."
+                    ]
                 }
             ],
             questions: [
@@ -1276,6 +1379,7 @@ HTML_CONTENT = """
             lead: "Welcome to the lobby. Walk through 10 key moments in Joseph's life – from his brothers' jealousy in Canaan and imprisonment in Egypt to interpreting dreams and forgiving his family.",
             tabLobby: "Lobby",
             tabChapters: "Read Shortened Chapters",
+            btnListenChapter: "Listen to chapter",
             btnStartFromChapters: "Go to Game",
             guideWTitle: "Wisdom",
             guideWDesc: "Discernment, dream interpretation, caution, and reading the moment.",
@@ -1288,11 +1392,12 @@ HTML_CONTENT = """
             btnListen: "Listen to text",
             btnStop: "Stop",
             summaryText: "Jealous of his father's favor and Joseph's dreams, his brothers throw him into a pit and sell him into Egypt. Falsely accused and imprisoned there, he interprets dreams for fellow prisoners and Pharaoh, becomes ruler over Egypt, tests his brothers during the famine, and forgives them to save the family.",
-            audioIdle: "Click “Listen to text” to hear the spoken summary.",
+            audioIdle: "Click “Listen to text” on the summary or on any chapter.",
             audioSpeaking: "Reading text...",
+            audioChapterSpeaking: (title) => `Reading: ${title}...`,
             audioDone: "Reading finished.",
             audioStopped: "Reading stopped.",
-            audioUnsupported: "Your browser does not support speech synthesis – read the summary above.",
+            audioUnsupported: "Your browser does not support speech synthesis – read the text above.",
             audioError: "Could not start speech synthesis.",
             modeBalancedTitle: "Golden Balance",
             modeBalancedDesc: "Standard start (Wisdom 10, Faith 10, Rule 10).",
@@ -1307,11 +1412,14 @@ HTML_CONTENT = """
             lblWisdom: "Wisdom",
             lblFaith: "Faith",
             lblRule: "Rule of Egypt",
+            noChangeLabel: "No change",
             btnNext: "Continue",
             btnFinish: "Show Ending",
             btnLobby: "Back to lobby",
             shortcutHint: "Keys: 1–3 answer • Enter continue",
             endTop: "End of the Story",
+            modePrefix: "Mode",
+            totalScorePrefix: "Total score",
             summaryHeading: "Summary of Your Decisions",
             btnCopy: "Copy Result",
             copiedMsg: "Result copied to clipboard.",
@@ -1331,27 +1439,42 @@ HTML_CONTENT = """
                 {
                     pill: "Chapter 37",
                     title: "Genesis 37: Family Betrayal and the Road to Slavery",
-                    text: "Jacob loves Joseph more than all his other sons because Joseph was born to him in his old age, and gives him a prized ornate coat. His older brothers grow fiercely resentful, a tension deepened when Joseph shares dreams of sheaves and stars bowing down to him. When Joseph goes out to check on his brothers near Dothan, they turn on him, strip off his coat, throw him into an empty pit, and sell him to passing traders bound for Egypt. Afterward, they dip Joseph's coat in goat's blood and convince Jacob that a wild beast killed him."
+                    paragraphs: [
+                        "Jacob loves Joseph more than all his other sons because Joseph was born to him in his old age, and gives him a prized ornate coat. His older brothers grow fiercely resentful, a tension deepened when Joseph shares dreams of sheaves and stars bowing down to him.",
+                        "When Joseph goes out to check on his brothers near Dothan, they turn on him, strip off his coat, throw him into an empty pit, and sell him to passing traders bound for Egypt. Afterward, they dip Joseph's coat in goat's blood and convince Jacob that a wild beast killed him."
+                    ]
                 },
                 {
                     pill: "Chapters 39–40",
                     title: "Genesis 39–40: Trials in Egypt and Dreams in Prison",
-                    text: "In Egypt Joseph is bought by Potiphar, a high official of Pharaoh, and because success follows his hands, he is placed in charge of the entire household. When Potiphar's wife tries to seduce him and Joseph refuses, she falsely accuses him and he is cast into the royal prison. Even behind bars he remains steadfast, earns the warden's trust, and accurately interprets the troubling dreams of Pharaoh's cupbearer and baker. Once restored to court, however, the cupbearer forgets Joseph for two full years."
+                    paragraphs: [
+                        "In Egypt Joseph is bought by Potiphar, a high official of Pharaoh, and because success follows his hands, he is placed in charge of the entire household. When Potiphar's wife tries to seduce him and Joseph refuses, she falsely accuses him and he is cast into the royal prison.",
+                        "Even behind bars he remains steadfast, earns the warden's trust, and accurately interprets the troubling dreams of Pharaoh's cupbearer and baker. Once restored to court, however, the cupbearer forgets Joseph for two full years."
+                    ]
                 },
                 {
                     pill: "Chapter 41",
                     title: "Genesis 41: Pharaoh's Dreams and Rise to Ruler of Egypt",
-                    text: "Two years later, Pharaoh himself is troubled by vivid dreams of seven fat cows swallowed by seven gaunt cows, and seven healthy heads of grain scorched by a dry east wind. When the cupbearer finally remembers Joseph, Joseph is brought before Pharaoh and declares that God will reveal the meaning: Egypt will see seven years of great abundance followed by seven years of severe famine. He advises Pharaoh to appoint a wise overseer to store grain in the plenty years, and Pharaoh places Joseph in charge of all Egypt."
+                    paragraphs: [
+                        "Two years later, Pharaoh himself is troubled by vivid dreams of seven fat cows swallowed by seven gaunt cows, and seven healthy heads of grain scorched by a dry east wind. When the cupbearer finally remembers Joseph, Joseph is brought before Pharaoh and declares that God will reveal the meaning: Egypt will see seven years of great abundance followed by seven years of severe famine.",
+                        "He advises Pharaoh to appoint a wise overseer to store grain in the plenty years, and Pharaoh places Joseph in charge of all Egypt as second only to the throne."
+                    ]
                 },
                 {
                     pill: "Chapters 42–44",
                     title: "Genesis 42–44: Famine, the Brothers' Return, and a Crucial Test",
-                    text: "When famine spreads across Egypt and surrounding lands including Canaan, Jacob sends his sons to Egypt to buy grain. The brothers bow low before Egypt's powerful governor without recognizing Joseph, fulfilling his youthful dreams. Determined to see whether his brothers have changed and care for their family, Joseph speaks sternly, demands they bring youngest brother Benjamin, and on their second visit hides his silver cup in Benjamin's sack to test their loyalty."
+                    paragraphs: [
+                        "When famine spreads across Egypt and surrounding lands including Canaan, Jacob sends his sons to Egypt to buy grain. The brothers bow low before Egypt's powerful governor without recognizing Joseph, fulfilling his youthful dreams.",
+                        "Determined to see whether his brothers have changed and care for their family, Joseph speaks sternly, demands they bring youngest brother Benjamin, and on their second visit hides his silver cup in Benjamin's sack to test their loyalty."
+                    ]
                 },
                 {
                     pill: "Chapters 45–50",
                     title: "Genesis 45–50: Judah's Plea, Forgiveness, and Saving the Clan",
-                    text: "When the silver cup is discovered with Benjamin and slavery threatens him, Judah steps forward and offers himself as a slave in Benjamin's place so the boy's loss will not break their aging father's heart. Seeing genuine repentance and sacrifice in his brothers, Joseph reveals his true identity with deep emotion. He reassures them that what they intended for harm was turned toward preserving life, settles the whole family safely in Egypt, and remains a forgiving protector even after Jacob's death."
+                    paragraphs: [
+                        "When the silver cup is discovered with Benjamin and slavery threatens him, Judah steps forward and offers himself as a slave in Benjamin's place so the boy's loss will not break their aging father's heart. Seeing genuine repentance and sacrifice in his brothers, Joseph reveals his true identity with deep emotion.",
+                        "He reassures them that what they intended for harm was turned toward preserving life, settles the whole family safely in Egypt, and remains a forgiving protector even after Jacob's death."
+                    ]
                 }
             ],
             questions: [
@@ -1715,15 +1838,23 @@ HTML_CONTENT = """
         const list = document.getElementById("chapters-list");
         list.innerHTML = "";
 
-        tr.shortChapters.forEach(ch => {
+        tr.shortChapters.forEach((ch, idx) => {
             const card = document.createElement("div");
             card.className = "chapter-card";
+
+            const parasHtml = ch.paragraphs
+                .map(p => `<p class="chapter-card-body">${p}</p>`)
+                .join("");
+
             card.innerHTML = `
                 <div class="chapter-card-header">
                     <h3 class="chapter-card-title">${ch.title}</h3>
-                    <span class="chapter-card-pill">${ch.pill}</span>
+                    <div class="chapter-card-actions">
+                        <button type="button" class="btn-audio" onclick="playChapterSpeech(${idx})">${tr.btnListenChapter}</button>
+                        <span class="chapter-card-pill">${ch.pill}</span>
+                    </div>
                 </div>
-                <p class="chapter-card-body">${ch.text}</p>
+                <div class="chapter-paragraphs">${parasHtml}</div>
             `;
             list.appendChild(card);
         });
@@ -1805,6 +1936,36 @@ HTML_CONTENT = """
         }, 1000);
     }
 
+    function renderDeltasBadges(deltasObj) {
+        const tr = t();
+        const container = document.getElementById("feedback-deltas");
+        container.innerHTML = "";
+
+        const entries = [
+            { label: tr.lblWisdom, val: deltasObj.wisdom },
+            { label: tr.lblFaith, val: deltasObj.faith },
+            { label: tr.lblRule, val: deltasObj.rule }
+        ];
+
+        const nonZero = entries.filter(item => item.val !== 0);
+        if (!nonZero.length) {
+            const span = document.createElement("span");
+            span.className = "delta-chip";
+            span.innerText = tr.noChangeLabel;
+            container.appendChild(span);
+            return;
+        }
+
+        nonZero.forEach(item => {
+            const span = document.createElement("span");
+            const isPos = item.val > 0;
+            span.className = `delta-chip ${isPos ? "pos" : "neg"}`;
+            const sign = isPos ? `+${item.val}` : `${item.val}`;
+            span.innerText = `${sign} ${item.label}`;
+            container.appendChild(span);
+        });
+    }
+
     function handleTimeout() {
         const tr = t();
         const q = tr.questions[currentIndex];
@@ -1825,18 +1986,12 @@ HTML_CONTENT = """
             rule: penalty.rule
         });
 
-        const parts = [
-            formatDelta(tr.lblWisdom, penalty.wisdom),
-            formatDelta(tr.lblFaith, penalty.faith),
-            formatDelta(tr.lblRule, penalty.rule)
-        ].filter(Boolean);
-
         document.getElementById("choices-box").classList.add("hidden");
         const feedbackPanel = document.getElementById("feedback-panel");
         feedbackPanel.classList.remove("hidden");
 
         document.getElementById("feedback-ref").innerText = `${q.chapter} • ${tr.timeoutRef}`;
-        document.getElementById("feedback-deltas").innerText = parts.join(" • ");
+        renderDeltasBadges(penalty);
         document.getElementById("feedback-note").innerText = tr.timeoutNote;
 
         const isLast = currentIndex + 1 >= tr.questions.length;
@@ -1846,6 +2001,17 @@ HTML_CONTENT = """
 
     function t() {
         return i18n[lang];
+    }
+
+    function getSelectedModeTitle() {
+        const tr = t();
+        const map = {
+            balanced: tr.modeBalancedTitle,
+            wise: tr.modeWiseTitle,
+            hard: tr.modeHardTitle,
+            timed: tr.modeTimedTitle
+        };
+        return map[selectedMode] || tr.modeBalancedTitle;
     }
 
     function formatDelta(label, delta) {
@@ -1927,13 +2093,12 @@ HTML_CONTENT = """
         document.getElementById("ui-btn-lobby-end").innerText = tr.btnLobbyEnd;
     }
 
-    function playSummarySpeech() {
+    function speakText(text, startLabel) {
         const statusEl = document.getElementById("audio-status");
-        const text = document.getElementById("summary-text").innerText;
         const tr = t();
 
         if (!("speechSynthesis" in window)) {
-            statusEl.innerText = tr.audioUnsupported;
+            if (statusEl) statusEl.innerText = tr.audioUnsupported;
             return;
         }
 
@@ -1943,16 +2108,31 @@ HTML_CONTENT = """
         utterance.rate = 0.98;
 
         utterance.onstart = () => {
-            statusEl.innerText = tr.audioSpeaking;
+            if (statusEl) statusEl.innerText = startLabel || tr.audioSpeaking;
         };
         utterance.onend = () => {
-            statusEl.innerText = tr.audioDone;
+            if (statusEl) statusEl.innerText = tr.audioDone;
         };
         utterance.onerror = () => {
-            statusEl.innerText = tr.audioError;
+            if (statusEl) statusEl.innerText = tr.audioError;
         };
 
         window.speechSynthesis.speak(utterance);
+    }
+
+    function playSummarySpeech() {
+        const text = document.getElementById("summary-text").innerText;
+        speakText(text, t().audioSpeaking);
+    }
+
+    function playChapterSpeech(chapterIdx) {
+        playTone(560, 0.06);
+        const tr = t();
+        const ch = tr.shortChapters[chapterIdx];
+        if (!ch) return;
+        const fullText = `${ch.title}. ${ch.paragraphs.join(" ")}`;
+        switchLobbyTab("lobby");
+        speakText(fullText, tr.audioChapterSpeaking(ch.pill));
     }
 
     function stopSpeech() {
@@ -2064,18 +2244,12 @@ HTML_CONTENT = """
             rule: choice.rule
         });
 
-        const parts = [
-            formatDelta(tr.lblWisdom, choice.wisdom),
-            formatDelta(tr.lblFaith, choice.faith),
-            formatDelta(tr.lblRule, choice.rule)
-        ].filter(Boolean);
-
         document.getElementById("choices-box").classList.add("hidden");
         const feedbackPanel = document.getElementById("feedback-panel");
         feedbackPanel.classList.remove("hidden");
 
         document.getElementById("feedback-ref").innerText = choice.ref;
-        document.getElementById("feedback-deltas").innerText = parts.length ? parts.join(" • ") : "0";
+        renderDeltasBadges(choice);
         document.getElementById("feedback-note").innerText = choice.note;
 
         const isLast = qIdx + 1 >= tr.questions.length;
@@ -2095,16 +2269,16 @@ HTML_CONTENT = """
         const lastEntry = history[history.length - 1];
         const forgaveAtEnd = lastEntry && lastEntry.cIdx === 0;
 
-        if (total >= 135 && stats.faith >= 55 && forgaveAtEnd) {
+        if (total >= 125 && stats.faith >= 50 && forgaveAtEnd) {
             return tr.endings.savior;
         }
-        if (stats.faith > stats.wisdom && stats.faith > stats.rule && stats.faith >= 45) {
+        if (stats.faith >= stats.wisdom && stats.faith >= stats.rule && stats.faith >= 40) {
             return tr.endings.faithful;
         }
-        if (stats.rule > stats.faith && stats.rule >= 45 && total >= 85) {
+        if (stats.rule >= stats.faith && stats.rule >= 40 && total >= 70) {
             return tr.endings.governor;
         }
-        if (total >= 70) {
+        if (total >= 65 && !forgaveAtEnd) {
             return tr.endings.strict;
         }
         return tr.endings.desert;
@@ -2119,6 +2293,10 @@ HTML_CONTENT = """
         document.getElementById("end-screen").classList.remove("hidden");
         document.getElementById("copy-status").innerText = "";
 
+        const totalScore = stats.wisdom + stats.faith + stats.rule;
+        document.getElementById("end-mode-label").innerText = `${tr.modePrefix}: ${getSelectedModeTitle()}`;
+        document.getElementById("end-total-score").innerText = `${tr.totalScorePrefix}: ${totalScore}`;
+
         document.getElementById("end-wisdom").innerText = stats.wisdom;
         document.getElementById("end-faith").innerText = stats.faith;
         document.getElementById("end-rule").innerText = stats.rule;
@@ -2129,7 +2307,6 @@ HTML_CONTENT = """
         document.getElementById("ending-title").innerText = ending.title;
         document.getElementById("ending-desc").innerText = ending.desc;
 
-        const totalScore = stats.wisdom + stats.faith + stats.rule;
         if (totalScore > saveData.bestScore) {
             saveData.bestScore = totalScore;
         }
@@ -2157,7 +2334,7 @@ HTML_CONTENT = """
 
             const li = document.createElement("li");
             li.className = "history-item";
-            li.innerHTML = `<strong>${idx + 1}. ${q.chapter}:</strong> ${choiceText} <span style="color: var(--gold);">(${deltas || "0"})</span>`;
+            li.innerHTML = `<strong>${idx + 1}. ${q.chapter}:</strong> ${choiceText} <span style="color: var(--gold);">(${deltas || tr.noChangeLabel})</span>`;
             listEl.appendChild(li);
         });
     }
@@ -2166,7 +2343,8 @@ HTML_CONTENT = """
         const tr = t();
         const endingTitle = lastResolvedEnding ? lastResolvedEnding.title : document.getElementById("ending-title").innerText;
         const total = stats.wisdom + stats.faith + stats.rule;
-        const text = `${tr.title} — ${endingTitle} | ${tr.lblWisdom}: ${stats.wisdom}, ${tr.lblFaith}: ${stats.faith}, ${tr.lblRule}: ${stats.rule} (${total})`;
+        const modeTitle = getSelectedModeTitle();
+        const text = `${tr.title} — ${endingTitle} [${tr.modePrefix}: ${modeTitle}] | ${tr.lblWisdom}: ${stats.wisdom}, ${tr.lblFaith}: ${stats.faith}, ${tr.lblRule}: ${stats.rule} | ${tr.totalScorePrefix}: ${total}`;
 
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(() => {
