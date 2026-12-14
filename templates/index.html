@@ -32,7 +32,7 @@
             <button type="button" id="tab-freeplay" class="nav-tab-btn" onclick="switchLobbyTab('freeplay')">Free Play (Mapa)</button>
             <button type="button" id="tab-chapters" class="nav-tab-btn" onclick="switchLobbyTab('chapters')">Prečítať skrátené kapitoly</button>
             <button type="button" id="tab-exam" class="nav-tab-btn" onclick="switchLobbyTab('exam')">Skúšobná písomka</button>
-            <button type="button" id="tab-minigame" class="nav-tab-btn" onclick="switchLobbyTab('minigame')">Minihra sýpky</button>
+            <button type="button" id="tab-minigame" class="nav-tab-btn" onclick="switchLobbyTab('minigame')">Minihra zvitky</button>
         </div>
 
         <!-- TAB 1: LOBBY -->
@@ -192,22 +192,23 @@
         <!-- TAB 5: NOVÁ MINIHRA NA KONCI -->
         <div id="lobby-minigame-view" class="hidden">
             <div class="minigame-panel">
-                <h3 class="minigame-title">Minihra: Triedenie egyptských sýpok</h3>
+                <h3 class="minigame-title">Minihra: Strážca zvitkov a snov</h3>
                 <p class="exam-info-text">
-                    Klikni na <strong>Spustiť minihru</strong> a potom čo najrýchlejšie roztrieď roky hojnosti (<strong>1–7</strong>) do Sýpky hojnosti a roky núdze (<strong>8–14</strong>) do Rezervy na hladomor.
+                    Reaguj na výzvu včas: klikni na <strong>Ľavý</strong> alebo <strong>Pravý</strong> smer (prípadne použi klávesy <strong>◀ / ▶</strong> alebo <strong>A / D</strong>) a zbieraj kombo body.
                 </p>
                 <div class="minigame-hud" style="margin-top: 14px;">
-                    <span>Skóre: <strong id="grain-score">0</strong></span>
-                    <span>Čas: <strong id="grain-time">25</strong>s</span>
-                    <span>Životy: <strong id="grain-lives">3</strong></span>
+                    <span>Skóre: <strong id="dream-score">0</strong></span>
+                    <span>Kombo: <strong id="dream-combo">0x</strong></span>
+                    <span>Čas: <strong id="dream-time">20</strong>s</span>
+                    <span>Životy: <strong id="dream-lives">3</strong></span>
                 </div>
-                <div id="grain-card" class="grain-card">Stlač „Spustiť minihru“</div>
+                <div id="dream-card" class="dream-card">Pripravený na štart</div>
                 <div class="minigame-actions">
-                    <button type="button" id="btn-sort-abundance" class="btn-audio" onclick="handleGrainChoice(true)">Sýpka hojnosti (roky 1–7)</button>
-                    <button type="button" id="btn-sort-famine" class="btn-audio" onclick="handleGrainChoice(false)">Rezerva núdze (roky 8–14)</button>
-                    <button type="button" id="btn-restart-grain" class="btn-audio" onclick="startGrainMinigame()">Spustiť / reštartovať minihru</button>
+                    <button type="button" class="btn-audio" onclick="answerDreamRound('left')">◀ Ľavý zvitok / Úhyb</button>
+                    <button type="button" class="btn-audio" onclick="answerDreamRound('right')">Pravý zvitok / Úhyb ▶</button>
+                    <button type="button" class="btn-audio" onclick="startDreamMinigame()">Spustiť / reštartovať</button>
                 </div>
-                <p id="grain-status" class="audio-status"></p>
+                <p id="dream-status" class="audio-status"></p>
             </div>
         </div>
     </div>
@@ -313,116 +314,5 @@
 </div>
 
 <script src="/static/app.js"></script>
-<script>
-const grainGame = {
-    score: 0,
-    timeLeft: 25,
-    lives: 3,
-    currentYear: 1,
-    timerId: null,
-    active: false
-};
-
-function pickNextYear() {
-    grainGame.currentYear = Math.floor(Math.random() * 14) + 1;
-    const cardEl = document.getElementById("grain-card");
-    if (cardEl) {
-        cardEl.textContent = `Rok ${grainGame.currentYear} — Prichádza zásielka obilia`;
-    }
-}
-
-function updateGrainHud() {
-    const scoreEl = document.getElementById("grain-score");
-    const timeEl = document.getElementById("grain-time");
-    const livesEl = document.getElementById("grain-lives");
-    if (scoreEl) scoreEl.textContent = String(grainGame.score);
-    if (timeEl) timeEl.textContent = String(grainGame.timeLeft);
-    if (livesEl) livesEl.textContent = String(grainGame.lives);
-}
-
-function endGrainGame(message) {
-    grainGame.active = false;
-    clearInterval(grainGame.timerId);
-    grainGame.timerId = null;
-    const statusEl = document.getElementById("grain-status");
-    if (statusEl) {
-        statusEl.textContent = `${message} Finálne skóre: ${grainGame.score}.`;
-    }
-}
-
-function startGrainMinigame() {
-    clearInterval(grainGame.timerId);
-    grainGame.score = 0;
-    grainGame.timeLeft = 25;
-    grainGame.lives = 3;
-    grainGame.active = true;
-    pickNextYear();
-    updateGrainHud();
-
-    const statusEl = document.getElementById("grain-status");
-    if (statusEl) statusEl.textContent = "Minihra beží! Klikni na správnu sýpku.";
-
-    grainGame.timerId = setInterval(() => {
-        if (!grainGame.active) return;
-        grainGame.timeLeft -= 1;
-        updateGrainHud();
-        if (grainGame.timeLeft <= 0) {
-            endGrainGame("Čas vypršal!");
-        }
-    }, 1000);
-}
-
-function handleGrainChoice(chosenAbundance) {
-    if (!grainGame.active) {
-        startGrainMinigame();
-    }
-    const isAbundanceYear = grainGame.currentYear <= 7;
-    const correct = chosenAbundance === isAbundanceYear;
-
-    if (correct) {
-        grainGame.score += 10;
-        const statusEl = document.getElementById("grain-status");
-        if (statusEl) statusEl.textContent = `Správne! Rok ${grainGame.currentYear} uložený (+10 bodov).`;
-    } else {
-        grainGame.lives -= 1;
-        const statusEl = document.getElementById("grain-status");
-        if (statusEl) statusEl.textContent = `Chybná sýpka pre rok ${grainGame.currentYear}! (-1 život)`;
-    }
-
-    updateGrainHud();
-
-    if (grainGame.lives <= 0) {
-        endGrainGame("Prišiel si o všetky životy!");
-        return;
-    }
-    pickNextYear();
-}
-
-const origSwitchLobbyTab = window.switchLobbyTab;
-window.switchLobbyTab = function(tabName) {
-    if (typeof origSwitchLobbyTab === "function") {
-        origSwitchLobbyTab(tabName);
-    }
-    document.querySelectorAll(".nav-tab-btn").forEach(btn => btn.classList.remove("active"));
-    document.getElementById("tab-" + tabName)?.classList.add("active");
-
-    const views = {
-        lobby: document.getElementById("lobby-main-view"),
-        freeplay: document.getElementById("lobby-freeplay-view"),
-        chapters: document.getElementById("lobby-chapters-view"),
-        exam: document.getElementById("lobby-exam-view"),
-        minigame: document.getElementById("lobby-minigame-view")
-    };
-    Object.entries(views).forEach(([key, el]) => {
-        if (el) el.classList.toggle("hidden", key !== tabName);
-    });
-    if (tabName === "minigame" && !grainGame.active) {
-        const statusEl = document.getElementById("grain-status");
-        if (statusEl && !statusEl.textContent) {
-            statusEl.textContent = "Stlač „Spustiť / reštartovať minihru“ alebo rovno klikni na sýpku.";
-        }
-    }
-};
-</script>
 </body>
 </html>
