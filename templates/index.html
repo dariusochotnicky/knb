@@ -314,5 +314,14 @@
 </div>
 
 <script src="/static/app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("button, .mode-card, .char-card, .choice-btn, .filter-chip, .nav-tab-btn").forEach(el => {
+        el.style.pointerEvents = "auto";
+        el.style.position = el.style.position || "relative";
+        el.style.zIndex = "5";
+    });
+});
+</script>
 </body>
 </html>
