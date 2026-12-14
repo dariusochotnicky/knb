@@ -55,6 +55,15 @@ body {
     to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes stageSlideIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.view-animate {
+    animation: stageSlideIn 0.26s ease;
+}
+
 .top-bar {
     display: flex;
     flex-wrap: wrap;
@@ -233,6 +242,7 @@ h1 {
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 13px 14px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .ending-guide-card.unlocked {
@@ -412,13 +422,50 @@ h1 {
     margin-bottom: 24px;
 }
 
+.server-board-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
 .server-board-title {
     font-size: 0.9rem;
     font-weight: 700;
     color: var(--gold);
     text-transform: uppercase;
     letter-spacing: 0.7px;
-    margin: 0 0 10px;
+    margin: 0;
+}
+
+.board-filters {
+    display: flex;
+    gap: 6px;
+}
+
+.filter-chip {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-chip:hover {
+    border-color: var(--gold);
+    color: var(--gold-bright);
+}
+
+.filter-chip.active {
+    background: var(--gold);
+    color: #120e08;
+    border-color: var(--gold-bright);
 }
 
 .server-runs-list {
@@ -427,9 +474,26 @@ h1 {
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    font-size: 0.87rem;
+    gap: 7px;
+    font-size: 0.88rem;
     color: var(--text-muted);
+}
+
+.server-run-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 6px;
+    margin-right: 6px;
+    background: rgba(230, 184, 92, 0.16);
+    color: var(--gold-bright);
+}
+
+.server-run-badge.exam {
+    background: rgba(138, 182, 255, 0.18);
+    color: #9ec5ff;
 }
 
 .char-picker-grid {
@@ -561,6 +625,15 @@ canvas#pixel-map {
     border-radius: 14px;
     padding: 18px 20px;
     margin-bottom: 18px;
+    animation: stageSlideIn 0.25s ease;
+}
+
+.event-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
 }
 
 .location-title {
@@ -822,6 +895,10 @@ canvas#pixel-map {
     color: var(--gold-bright);
 }
 
+.question-stage {
+    transition: opacity 0.2s ease;
+}
+
 .question-title {
     font-size: 1.14rem;
     color: var(--gold);
@@ -886,6 +963,7 @@ canvas#pixel-map {
     border-radius: 14px;
     padding: 20px;
     margin-bottom: 18px;
+    animation: stageSlideIn 0.22s ease;
 }
 
 .feedback-ref {
@@ -964,6 +1042,7 @@ canvas#pixel-map {
     border-radius: 16px;
     padding: 24px;
     margin-bottom: 20px;
+    animation: stageSlideIn 0.3s ease;
 }
 
 .ending-tag {
