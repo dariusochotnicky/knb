@@ -955,7 +955,7 @@ HTML_CONTENT = """
     <div id="lobby-shell">
         <h1 id="ui-title">Jozef: Cesta z jamy na trón</h1>
         <p id="ui-lead" class="lead">
-            Vitaj v lobby. Prejdi 10 kľúčových situácií zo života Jozefa, prečítaj si skrátené kapitoly alebo si otestuj znalosti v skúšobnej písomke s časom ako na bežnej písomke.
+            Vitaj v lobby. Prejdi 10 kľúčových situácií v úlohe Jozefa, prečítaj si skrátené kapitoly alebo si otestuj všeobecný prehľad v biblickej skúšobnej písomke s časom ako na bežnej písomke.
         </p>
 
         <div class="lobby-nav">
@@ -1043,9 +1043,9 @@ HTML_CONTENT = """
         <!-- TAB 3: SKÚŠOBNÁ PÍSOMKA -->
         <div id="lobby-exam-view" class="hidden">
             <div class="exam-info-box">
-                <h3 id="exam-info-title" class="exam-info-title">Skúšobná písomka (60 s na otázku)</h3>
+                <h3 id="exam-info-title" class="exam-info-title">Biblická skúšobná písomka (60 s na otázku)</h3>
                 <p id="exam-info-desc" class="exam-info-text">
-                    Každá otázka má časový limit 60 sekúnd ako na bežnej písomke, možnosti sú zamiešané a okrem situačných otázok obsahuje aj priame otázky na mená, miesta a sny. Na konci uvidíš úspešnosť, hodnotenie aj slabšie miesta na zopakovanie.
+                    Klasická testová písomka z rôznych biblických príbehov (nie hranie v úlohe Jozefa). Na každú otázku máš 60 sekúnd, poradie odpovedí sa vždy náhodne premieša a na konci uvidíš úspešnosť, známku a prehľad otázok na zopakovanie.
                 </p>
             </div>
             <button type="button" id="ui-btn-start-exam" class="btn-primary" onclick="startGame('exam')">Spustiť skúšobnú písomku</button>
@@ -1066,7 +1066,7 @@ HTML_CONTENT = """
             <div id="progress-bar" class="progress-fill"></div>
         </div>
 
-        <div class="stats-bar">
+        <div id="stats-bar-game" class="stats-bar">
             <div class="stat-box">
                 <div id="lbl-wisdom" class="stat-label">Múdrosť</div>
                 <div id="stat-wisdom" class="stat-number">10</div>
@@ -1114,7 +1114,7 @@ HTML_CONTENT = """
             <span id="end-total-score">Celkové skóre: 0</span>
         </div>
 
-        <div class="stats-bar">
+        <div id="stats-bar-end" class="stats-bar">
             <div class="stat-box">
                 <div id="end-lbl-wisdom" class="stat-label">Múdrosť</div>
                 <div id="end-wisdom" class="stat-number">0</div>
@@ -1135,7 +1135,7 @@ HTML_CONTENT = """
         </div>
 
         <div class="summary-box">
-            <div id="ui-summary-heading" class="summary-heading">Prehľad tvojich rozhodnutí</div>
+            <div id="ui-summary-heading" class="summary-heading">Prehľad tvojich odpovedí</div>
             <ul id="history-list" class="history-list"></ul>
         </div>
 
@@ -1149,7 +1149,7 @@ HTML_CONTENT = """
 </div>
 
 <script>
-    const STORAGE_KEY = "jozef_game_save_v3";
+    const STORAGE_KEY = "jozef_game_save_v4";
     const STORY_TIMED_LIMIT = 15;
     const EXAM_TIME_LIMIT = 60;
 
@@ -1164,7 +1164,7 @@ HTML_CONTENT = """
         sk: {
             topRef: "Genezis 37 • 39–50",
             title: "Jozef: Cesta z jamy na trón",
-            lead: "Vitaj v lobby. Prejdi 10 kľúčových situácií zo života Jozefa, prečítaj si skrátené kapitoly alebo si otestuj znalosti v skúšobnej písomke s časom ako na bežnej písomke.",
+            lead: "Vitaj v lobby. Prejdi 10 kľúčových situácií v úlohe Jozefa, prečítaj si skrátené kapitoly alebo si otestuj všeobecný prehľad v biblickej skúšobnej písomke s časom ako na bežnej písomke.",
             tabLobby: "Lobby",
             tabChapters: "Prečítať skrátené kapitoly",
             tabExam: "Skúšobná písomka",
@@ -1176,19 +1176,22 @@ HTML_CONTENT = """
             serverBoardTitle: "Posledné výsledky na serveri",
             serverBoardEmpty: "Zatiaľ nie sú uložené žiadne výsledky na serveri.",
             serverBoardItem: (item) => `${item.ending_title} (${item.mode}) — ${item.total_score} b.`,
-            examInfoTitle: "Skúšobná písomka (60 s na otázku)",
-            examInfoDesc: "Každá otázka má časový limit 60 sekúnd ako na bežnej písomke, poradie odpovedí sa mieša a okrem príbehových situácií obsahuje aj faktografické otázky na mená, miesta a sny. Na konci uvidíš úspešnosť, hodnotenie a slabšie miesta.",
+            examInfoTitle: "Biblická skúšobná písomka (60 s na otázku)",
+            examInfoDesc: "Klasická testová písomka z rôznych biblických príbehov (nie hranie v úlohe Jozefa). Na každú otázku máš 60 sekúnd, poradie odpovedí sa vždy náhodne premieša a na konci uvidíš úspešnosť, známku a prehľad otázok na zopakovanie.",
             btnStartExam: "Spustiť skúšobnú písomku",
-            examModeLabel: "Skúšobná písomka (60 s / otázka)",
+            examModeLabel: "Biblická písomka (60 s / otázka)",
             examEndTop: "Výsledok skúšobnej písomky",
-            examAccuracyLabel: (pct, strongCount, totalCount) => `Úspešnosť: ${pct}% (${strongCount}/${totalCount} najlepších odpovedí)`,
-            weakHeading: "Slabšie miesta na zopakovanie",
-            recommendedChoicePrefix: "Odporúčaná možnosť",
+            examScoreSummary: (pct, correctCount, totalCount) => `Správne odpovede: ${correctCount}/${totalCount} (${pct}%)`,
+            examAccuracyLabel: (pct, correctCount, totalCount) => `Úspešnosť: ${pct}% (${correctCount}/${totalCount} správne)`,
+            weakHeading: "Otázky na zopakovanie",
+            recommendedChoicePrefix: "Správna odpoveď",
+            correctBadge: "Správne",
+            incorrectBadge: "Nesprávne",
             examGrades: [
-                { minPct: 85, grade: "Výborný (1)", title: "Istý prehľad v príbehu Jozefa", desc: "S prehľadom si zvládol kľúčové situácie aj fakty od jamy v Kanaáne až po odpustenie v Egypte." },
-                { minPct: 65, grade: "Chválitebný (2)", title: "Dobrá znalosť dejových zvratov", desc: "Väčšinu otázok si zvládol presne; pozri si zvýraznené miesta na zopakovanie." },
-                { minPct: 45, grade: "Dobrý (3)", title: "Pevný základ, priestor na zlepšenie", desc: "Hlavnú líniu príbehu poznáš, oplatí sa ešte prejsť skrátené kapitoly a detaily." },
-                { minPct: 0, grade: "Potrebuje zopakovanie", title: "Oplatí sa zopakovať kapitoly", desc: "Prečítaj si skrátené kapitoly v lobby a vyskúšaj písomku znova – nabudúce bude výsledok lepší." }
+                { minPct: 85, grade: "Výborný (1)", title: "Výborný prehľad v biblických príbehoch", desc: "S istotou si odpovedal na väčšinu otázok naprieč celým písmom." },
+                { minPct: 65, grade: "Chválitebný (2)", title: "Dobrá znalosť biblických udalostí", desc: "Väčšinu otázok si zvládol správne; pozri si otázky na zopakovanie." },
+                { minPct: 45, grade: "Dobrý (3)", title: "Pevný základ, priestor na zlepšenie", desc: "Základné príbehy poznáš, oplatí sa ešte prejsť detaily a mená." },
+                { minPct: 0, grade: "Potrebuje zopakovanie", title: "Oplatí sa zopakovať biblické kapitoly", desc: "Prečítaj si skrátené kapitoly alebo zopakuj hlavné príbehy a vyskúšaj písomku znova." }
             ],
             guideWTitle: "Múdrosť",
             guideWDesc: "Rozvaha, výklad snov, obozretnosť a cit pre situáciu.",
@@ -1231,7 +1234,7 @@ HTML_CONTENT = """
             endTop: "Záver príbehu",
             modePrefix: "Režim",
             totalScorePrefix: "Celkové skóre",
-            summaryHeading: "Prehľad tvojich rozhodnutí",
+            summaryHeading: "Prehľad tvojich odpovedí",
             btnCopy: "Skopírovať výsledok",
             copiedMsg: "Výsledok bol skopírovaný do schránky.",
             copyFallbackMsg: "Nepodarilo sa automaticky skopírovať výsledok.",
@@ -1295,16 +1298,16 @@ HTML_CONTENT = """
                     story: "Jakub ťa uprednostňuje pred staršími bratmi a ty si im práve vyrozprával sny o snopoch a hviezdach, ktoré sa ti klaňajú. Bratia na teba žiarlia.",
                     choices: [
                         {
-                            text: "Zoberieš plášť s vďakou, no nabudúce budeš rozprávať opatrnejšie.",
-                            wisdom: 8, faith: 5, rule: 0,
-                            ref: "Genezis 37, 3–11",
-                            note: "Pokora a obozretnosť znižujú zbytočné napätie, no žiarlivosť bratov už narastá."
-                        },
-                        {
                             text: "Oblečieš si ho hrdo pred nimi, nech vidia, že ťa má otec najradšej.",
                             wisdom: -4, faith: 2, rule: 0,
                             ref: "Genezis 37, 3–4",
                             note: "Otvorená pýcha ešte viac podnecuje hnev bratov, ktorí už nemôžu hovoriť s tebou v pokoji."
+                        },
+                        {
+                            text: "Zoberieš plášť s vďakou, no nabudúce budeš rozprávať opatrnejšie.",
+                            wisdom: 8, faith: 5, rule: 0,
+                            ref: "Genezis 37, 3–11",
+                            note: "Pokora a obozretnosť znižujú zbytočné napätie, no žiarlivosť bratov už narastá."
                         },
                         {
                             text: "Odmietneš plášť, aby si nerozdúchaval napätie v rodine.",
@@ -1320,12 +1323,6 @@ HTML_CONTENT = """
                     story: "Namiesto toho, aby ťa vypočuli, strhnú z teba plášť a hodia ťa do jamy. Z diaľky sa blížia obchodníci na ceste do Egypta.",
                     choices: [
                         {
-                            text: "Modlíš sa a prosíš Boha o ochranu, hoci nevieš, čo bude ďalej.",
-                            wisdom: 4, faith: 12, rule: 0,
-                            ref: "Genezis 37, 23–28",
-                            note: "Aj v hlbokej jame držíš nádej a vieru, že ťa Boh neopustí ani v cudzine."
-                        },
-                        {
                             text: "Zúfalo kričíš na bratov a preklínaš ich za zradu.",
                             wisdom: -5, faith: -4, rule: 0,
                             ref: "Genezis 37, 23–28",
@@ -1336,6 +1333,12 @@ HTML_CONTENT = """
                             wisdom: 8, faith: 6, rule: 0,
                             ref: "Genezis 37, 25–28",
                             note: "Zachovávaš si čistú hlavu a vnímaš okolnosti okolo seba."
+                        },
+                        {
+                            text: "Modlíš sa a prosíš Boha o ochranu, hoci nevieš, čo bude ďalej.",
+                            wisdom: 4, faith: 12, rule: 0,
+                            ref: "Genezis 37, 23–28",
+                            note: "Aj v hlbokej jame držíš nádej a vieru, že ťa Boh neopustí ani v cudzine."
                         }
                     ]
                 },
@@ -1370,12 +1373,6 @@ HTML_CONTENT = """
                     story: "Je to nebezpečná situácia – ak odmietneš, môže ťa ohovoriť; ak ustúpiš, zradíš dôveru aj svoje svedomie.",
                     choices: [
                         {
-                            text: "Rázne odmietneš a utečieš preč, nech to stojí čokoľvek.",
-                            wisdom: 8, faith: 14, rule: 2,
-                            ref: "Genezis 39, 7–20",
-                            note: "Uchránil si svoje svedomie, hoci ťa krivé obvinenie dostane do väzenia."
-                        },
-                        {
                             text: "Snažíš sa s ňou vyjednávať, aby si ju neurazil a zároveň neodovzdal.",
                             wisdom: 4, faith: -4, rule: 0,
                             ref: "Genezis 39, 8–12",
@@ -1386,6 +1383,12 @@ HTML_CONTENT = """
                             wisdom: -10, faith: -12, rule: -5,
                             ref: "Genezis 39, 7–10",
                             note: "Zradil si dôveru svojho pána a stratil vnútornú oporu."
+                        },
+                        {
+                            text: "Rázne odmietneš a utečieš preč, nech to stojí čokoľvek.",
+                            wisdom: 8, faith: 14, rule: 2,
+                            ref: "Genezis 39, 7–20",
+                            note: "Uchránil si svoje svedomie, hoci ťa krivé obvinenie dostane do väzenia."
                         }
                     ]
                 },
@@ -1395,16 +1398,16 @@ HTML_CONTENT = """
                     story: "Obaja sú znepokojení zo svojich snov a nemajú nikoho, kto by im ich vyložil. Ty si vo väzení získal rešpekt dozorcu.",
                     choices: [
                         {
-                            text: "Pomôžeš im a povieš, že výklad patrí Bohu – požiadaš čašníka, aby si na teba spomenul.",
-                            wisdom: 10, faith: 12, rule: 4,
-                            ref: "Genezis 40, 8–15",
-                            note: "Sny sa naplnia presne podľa tvojho výkladu, hoci čašník na teba načas zabudne."
-                        },
-                        {
                             text: "Odmietneš im pomôcť, pretože tebe nikto nepomohol dostať sa von.",
                             wisdom: -6, faith: -6, rule: -3,
                             ref: "Genezis 40, 6–8",
                             note: "Zatrpknutosť by uzavrela cestu, ktorá ťa má neskôr priviesť na faraónov dvor."
+                        },
+                        {
+                            text: "Pomôžeš im a povieš, že výklad patrí Bohu – požiadaš čašníka, aby si na teba spomenul.",
+                            wisdom: 10, faith: 12, rule: 4,
+                            ref: "Genezis 40, 8–15",
+                            note: "Sny sa naplnia presne podľa tvojho výkladu, hoci čašník na teba načas zabudne."
                         },
                         {
                             text: "Vyložíš im sny, ale čašníkovi nič nehovoríš a čakáš, čo bude.",
@@ -1420,12 +1423,6 @@ HTML_CONTENT = """
                     story: "Faraón mal dva sny o siedmich tučných a siedmich chudých kravách a o siedmich klasoch. Očakáva od teba odpoveď.",
                     choices: [
                         {
-                            text: "Povieš, že múdrosť nie je tvoja, ale Boh dá faraónovi pokojnú odpoveď.",
-                            wisdom: 12, faith: 14, rule: 10,
-                            ref: "Genezis 41, 14–32",
-                            note: "Pokora pred faraónom ti dáva autoritu a jasný pohľad na význam oboch snov."
-                        },
-                        {
                             text: "Predstavíš sa ako najlepší vykladač snov v celom Egypte.",
                             wisdom: 2, faith: -6, rule: 6,
                             ref: "Genezis 41, 16",
@@ -1436,6 +1433,12 @@ HTML_CONTENT = """
                             wisdom: -4, faith: -2, rule: -4,
                             ref: "Genezis 41, 14–16",
                             note: "Namiesto riešenia faraónovho problému sa vraciaš k vlastnej krivde."
+                        },
+                        {
+                            text: "Povieš, že múdrosť nie je tvoja, ale Boh dá faraónovi pokojnú odpoveď.",
+                            wisdom: 12, faith: 14, rule: 10,
+                            ref: "Genezis 41, 14–32",
+                            note: "Pokora pred faraónom ti dáva autoritu a jasný pohľad na význam oboch snov."
                         }
                     ]
                 },
@@ -1470,16 +1473,16 @@ HTML_CONTENT = """
                     story: "Stoja pred tebou muži, ktorí ťa kedysi hodili do jamy. Poklonia sa ti – presne ako v tvojich snoch z mladosti.",
                     choices: [
                         {
-                            text: "Ovládneš emócie, hovoríš prísne a preveríš, či sú úprimní a hovoria pravdu.",
-                            wisdom: 12, faith: 6, rule: 10,
-                            ref: "Genezis 42, 6–24",
-                            note: "Chceš zistiť, či sa bratia zmenili a či im záleží na otcovi a Benjamínovi."
-                        },
-                        {
                             text: "Hneď im prezradíš, kto si, a objímeš ich bez akéhokoľvek overovania.",
                             wisdom: -2, faith: 10, rule: 2,
                             ref: "Genezis 42, 7–9",
                             note: "Rýchle odhalenie prinesie okamžité emócie, ale neoverí, či sa bratia naozaj zmenili."
+                        },
+                        {
+                            text: "Ovládneš emócie, hovoríš prísne a preveríš, či sú úprimní a hovoria pravdu.",
+                            wisdom: 12, faith: 6, rule: 10,
+                            ref: "Genezis 42, 6–24",
+                            note: "Chceš zistiť, či sa bratia zmenili a či im záleží na otcovi a Benjamínovi."
                         },
                         {
                             text: "Obviníš ich zo špionáže a hneď uväzníš všetkých okrem jedného, aby priniesli Benjamína.",
@@ -1495,12 +1498,6 @@ HTML_CONTENT = """
                     story: "Júda prosí, aby mohol zostať v otroctve namiesto Benjamína, pretože smrť chlapca by zlomila srdce vášmu otcovi Jakubovi.",
                     choices: [
                         {
-                            text: "Vidíš úprimnú zmenu srdca a obetu – rozhodneš sa odhaliť pravdu.",
-                            wisdom: 12, faith: 14, rule: 8,
-                            ref: "Genezis 44, 18–34; 45, 1–5",
-                            note: "Júdova obeta dokáže, že bratia už nie sú ľahostajní – nastáva zlom stretnutia."
-                        },
-                        {
                             text: "Prijmeš Júdu ako otroka a Benjamína pošleš preč, aby si otestoval ich odvahu ešte viac.",
                             wisdom: -4, faith: -6, rule: 4,
                             ref: "Genezis 44, 16–17",
@@ -1511,6 +1508,12 @@ HTML_CONTENT = """
                             wisdom: 2, faith: -4, rule: 6,
                             ref: "Genezis 44, 17",
                             note: "Držíš sa formálneho trestu, ale prehliadaš obetu, ktorú Júda ponúka pre otca."
+                        },
+                        {
+                            text: "Vidíš úprimnú zmenu srdca a obetu – rozhodneš sa odhaliť pravdu.",
+                            wisdom: 12, faith: 14, rule: 8,
+                            ref: "Genezis 44, 18–34; 45, 1–5",
+                            note: "Júdova obeta dokáže, že bratia už nie sú ľahostajní – nastáva zlom stretnutia."
                         }
                     ]
                 },
@@ -1519,12 +1522,6 @@ HTML_CONTENT = """
                     question: "Otec Jakub zomrel a bratia sa boja pomsty. Ako uzavrieš príbeh svojej rodiny?",
                     story: "Bratia ti posielajú odkaz s prosbou o odpustenie a sami prichádzajú s obavou, že im teraz vrátiš všetko zlé.",
                     choices: [
-                        {
-                            text: "Odpustíš im z celého srdca: čo vy ste zamýšľali na zlé, Boh obrátil na dobré.",
-                            wisdom: 14, faith: 16, rule: 12,
-                            ref: "Genezis 50, 15–21",
-                            note: "Odpustenie uzdravuje rodinu a dáva zmysel aj všetkým ťažkým rokom, ktorými si prešiel."
-                        },
                         {
                             text: "Odpustíš im, no ponecháš si nad nimi prísny dohľad do konca života.",
                             wisdom: 6, faith: 4, rule: 8,
@@ -1536,84 +1533,95 @@ HTML_CONTENT = """
                             wisdom: -10, faith: -10, rule: -6,
                             ref: "Genezis 50, 17–20",
                             note: "Odmietnutie odpustenia udržiava strach a tieň minulosti nad celým rodom."
+                        },
+                        {
+                            text: "Odpustíš im z celého srdca: čo vy ste zamýšľali na zlé, Boh obrátil na dobré.",
+                            wisdom: 14, faith: 16, rule: 12,
+                            ref: "Genezis 50, 15–21",
+                            note: "Odpustenie uzdravuje rodinu a dáva zmysel aj všetkým ťažkým rokom, ktorými si prešiel."
                         }
                     ]
                 }
             ],
-            examExtraQuestions: [
+            bibleExamQuestions: [
                 {
-                    chapter: "Genezis 37 • Fakty",
-                    question: "Kde bratia chytili Jozefa a hodili ho do jamy skôr, než ho predali obchodníkom?",
-                    story: "Jozef išiel skontrolovať svojich bratov, ktorí pásli stáda mimo domova.",
+                    chapter: "Genezis 6–9 • Noemov koráb",
+                    question: "Aké znamenie zmluvy po potope dal Boh Noemovi a celej zemi?",
+                    story: "Po ustúpení vôd potopy nasledovalo zasľúbenie, že zem už nezničí potopa.",
                     choices: [
-                        {
-                            text: "Pri Dótane, kam sa presunuli s ovcami.",
-                            wisdom: 10, faith: 6, rule: 6,
-                            ref: "Genezis 37, 17–28",
-                            note: "Správne – bratia odišli zo Sychemu až do Dótanu."
-                        },
-                        {
-                            text: "Priamo v egyptskom Memfise pri Níle.",
-                            wisdom: -5, faith: 0, rule: -4,
-                            ref: "Genezis 37, 17–28",
-                            note: "Vtedy bol Jozef ešte v Kanaáne, nie v Egypte."
-                        },
-                        {
-                            text: "V Betleheme počas návratu z Egypta.",
-                            wisdom: -5, faith: 0, rule: -4,
-                            ref: "Genezis 37, 17–28",
-                            note: "Nie – udalosť sa odohrala pri Dótane."
-                        }
+                        { text: "Dúhu na oblaku.", correct: true, ref: "Genezis 9, 12–17", note: "Správne – dúha je znamením zmluvy po potope." },
+                        { text: "Kamennú hviezdu na vrchu Sinaj.", correct: false, ref: "Genezis 9, 12–17", note: "Nie – znamením po potope bola dúha." },
+                        { text: "Zlatý prsteň pre najstaršieho syna.", correct: false, ref: "Genezis 9, 12–17", note: "Nie – išlo o dúhu na oblaku." }
                     ]
                 },
                 {
-                    chapter: "Genezis 41 • Fakty",
-                    question: "Čo znamenali faraónove sny o siedmich tučných a siedmich vychudnutých kravách a klasoch?",
-                    story: "Faraón hľadal výklad dvoch snov s rovnakým posolstvom.",
+                    chapter: "Exodus 20 • Desatoro",
+                    question: "Kde dostal Mojžiš desať prikázaní?",
+                    story: "Po odchode z Egypta viedol Mojžiš ľud cez púšť.",
                     choices: [
-                        {
-                            text: "Sedem rokov veľkej hojnosti a po nich sedem rokov ťažkého hladomoru.",
-                            wisdom: 12, faith: 8, rule: 10,
-                            ref: "Genezis 41, 25–32",
-                            note: "Správne – oba sny upozorňovali na ten istý sled siedmich dobrých a siedmich zlých rokov."
-                        },
-                        {
-                            text: "Sedem rokov vojny s Kanaánom a sedem rokov mieru.",
-                            wisdom: -6, faith: 0, rule: -5,
-                            ref: "Genezis 41, 25–32",
-                            note: "Nie – sny sa týkali úrody a hladomoru."
-                        },
-                        {
-                            text: "Okamžitý koniec sucha už nasledujúci deň.",
-                            wisdom: -6, faith: 0, rule: -5,
-                            ref: "Genezis 41, 25–32",
-                            note: "Nie – išlo o sedemročné obdobia."
-                        }
+                        { text: "Na vrchu Sinaj (Choréb).", correct: true, ref: "Exodus 19–20", note: "Správne – Mojžiš prijal prikázania na vrchu Sinaj." },
+                        { text: "V meste Jeruzalem pri chráme.", correct: false, ref: "Exodus 19–20", note: "Nie – prikázania boli dané na vrchu Sinaj." },
+                        { text: "Pri rieke Jordán pri vstupe do Judey.", correct: false, ref: "Exodus 19–20", note: "Nie – odohralo sa to na vrchu Sinaj." }
                     ]
                 },
                 {
-                    chapter: "Genezis 42–44 • Fakty",
-                    question: "Ktorého brata žiadal Jozef priviesť do Egypta a v čom skryl svoj strieborný pohár?",
-                    story: "Jozef chcel overiť bratov pri ich návrate po obilie.",
+                    chapter: "1. Samuelova 17 • Dávid a Goliáš",
+                    question: "Akou zbraňou porazil mladý Dávid filištínskeho obra Goliáša?",
+                    story: "Dávid neprijal ťažkú kráľovskú zbroj a vyšiel proti Goliášovi len s tým, čo poznal z pasenia.",
                     choices: [
-                        {
-                            text: "Najmladšieho Benjamína; pohár dal ukryť do jeho vreca.",
-                            wisdom: 12, faith: 6, rule: 8,
-                            ref: "Genezis 42, 15–20; 44, 1–12",
-                            note: "Správne – Benjamín bol najmladším Jakubovým synom a strieborný pohár sa našiel v jeho vreci."
-                        },
-                        {
-                            text: "Najstaršieho Rúbena; pohár ukryl do paláca na dvore.",
-                            wisdom: -6, faith: 0, rule: -4,
-                            ref: "Genezis 44, 1–12",
-                            note: "Nie – skúška sa sústredila na najmladšieho Benjamína."
-                        },
-                        {
-                            text: "Otca Jakuba; pohár dal do sedla prvého oslíka.",
-                            wisdom: -6, faith: 0, rule: -4,
-                            ref: "Genezis 44, 1–12",
-                            note: "Nie – išlo o Benjamína a jeho vrece."
-                        }
+                        { text: "Prakom a hladkým kameňom z potoka.", correct: true, ref: "1. Samuelova 17, 40–50", note: "Správne – Dávid použil prak a kameň." },
+                        { text: "Kráľovským mečom a bronzovým štítom.", correct: false, ref: "1. Samuelova 17, 40–50", note: "Nie – Saulovu zbroj odmietol." },
+                        { text: "Lukom a ohnivými šípmi.", correct: false, ref: "1. Samuelova 17, 40–50", note: "Nie – použil prak a kameň." }
+                    ]
+                },
+                {
+                    chapter: "Daniel 6 • Levova jama",
+                    question: "Prečo hodili proroka Daniela do levovej jamy?",
+                    story: "Daniel vynikal múdrosťou a vernosťou v babylonskej a perzskej správe.",
+                    choices: [
+                        { text: "Pretože sa napriek kráľovmu zákazu naďalej modlil k svojmu Bohu.", correct: true, ref: "Daniel 6, 7–17", note: "Správne – Daniel sa modlil k Bohu trikrát denne aj po vydaní zákazu." },
+                        { text: "Pretože odmietol zaplatiť dane z úrody.", correct: false, ref: "Daniel 6, 7–17", note: "Nie – išlo o vernosť modlitbe napriek zákazu." },
+                        { text: "Pretože utiekol z kráľovského mesta pred útokom.", correct: false, ref: "Daniel 6, 7–17", note: "Nie – uväznili ho pre modlitbu." }
+                    ]
+                },
+                {
+                    chapter: "Jonáš 1–3 • Ninive",
+                    question: "Do ktorého mesta mal ísť prorok Jonáš kázať pokánie?",
+                    story: "Jonáš sa najprv pokúsil ujsť loďou opačným smerom.",
+                    choices: [
+                        { text: "Do veľkého mesta Ninive.", correct: true, ref: "Jonáš 1, 2; 3, 1–4", note: "Správne – Jonáš mal ísť do Ninive." },
+                        { text: "Do prístavu Joppe.", correct: false, ref: "Jonáš 1, 2", note: "Nie – Joppe bolo miestom, odkiaľ chcel ujsť loďou." },
+                        { text: "Do mesta Nazaret.", correct: false, ref: "Jonáš 3, 1–4", note: "Nie – posolstvo smerovalo do Ninive." }
+                    ]
+                },
+                {
+                    chapter: "Matúš 3 • Ján Krstiteľ",
+                    question: "Kde krstil Ján Krstiteľ a čím bol oblečený?",
+                    story: "Ján pripravoval cestu a vyzýval ľudí na pokánie.",
+                    choices: [
+                        { text: "Pri rieke Jordán; nosil odev z ťavej srsti a kožený opasok.", correct: true, ref: "Matúš 3, 4–6", note: "Správne – krstil v Jordáne a mal odev z ťavej srsti." },
+                        { text: "V jeruzalemskom chráme; nosil ľanové rúcho kňaza.", correct: false, ref: "Matúš 3, 4–6", note: "Nie – pôsobil na púšti a pri Jordáne." },
+                        { text: "Na Galilejskom mori; nosil rybársku sieť.", correct: false, ref: "Matúš 3, 4–6", note: "Nie – krstil v rieke Jordán." }
+                    ]
+                },
+                {
+                    chapter: "Lukáš 15 • Márnotratný syn",
+                    question: "Ako reagoval otec v podobenstve o márnotratnom synovi, keď sa syn vrátil domov?",
+                    story: "Mladší syn minul svoj podiel majetku a v núdzi sa rozhodol vrátiť.",
+                    choices: [
+                        { text: "Už zďaleka ho uvidel, zľutoval sa, bežal mu naproti, objal ho a urobil hostinu.", correct: true, ref: "Lukáš 15, 20–24", note: "Správne – otec ho prijal s láskou a radosťou." },
+                        { text: "Nepustil ho cez prah, kým nesplatí celý majetok.", correct: false, ref: "Lukáš 15, 20–24", note: "Nie – otec ho s radosťou prijal späť." },
+                        { text: "Poslal ho pracovať ako nádenníka na cudzie polia.", correct: false, ref: "Lukáš 15, 20–24", note: "Nie – otec mu dal slávnostný odev a prsteň." }
+                    ]
+                },
+                {
+                    chapter: "Genezis 37 • Jozefov príbeh",
+                    question: "Kde bratia hodili Jozefa do jamy a aký kovový predmet sa neskôr našiel v Benjamínovom vreci?",
+                    story: "Otázka spája kľúčové body z príbehu o Jozefovi.",
+                    choices: [
+                        { text: "Pri Dótane; v Benjamínovom vreci bol strieborný pohár.", correct: true, ref: "Genezis 37, 17; 44, 12", note: "Správne – udalosť pri Dótane a strieborný pohár." },
+                        { text: "V Memfise; v Benjamínovom vreci bola zlatá koruna.", correct: false, ref: "Genezis 44, 12", note: "Nie – išlo o Dótan a strieborný pohár." },
+                        { text: "V Betleheme; v Benjamínovom vreci bol bronzový štít.", correct: false, ref: "Genezis 44, 12", note: "Nie – správna odpoveď je Dótan a strieborný pohár." }
                     ]
                 }
             ],
@@ -1663,7 +1671,7 @@ HTML_CONTENT = """
         en: {
             topRef: "Genesis 37 • 39–50",
             title: "Joseph: From the Pit to the Throne",
-            lead: "Welcome to the lobby. Walk through 10 key moments in Joseph's life, read shortened chapters, or test yourself in a practice exam with regular test timing.",
+            lead: "Welcome to the lobby. Walk through 10 key moments as Joseph, read shortened chapters, or test general Bible knowledge in a practice exam with regular test timing.",
             tabLobby: "Lobby",
             tabChapters: "Read Shortened Chapters",
             tabExam: "Practice Test",
@@ -1675,19 +1683,22 @@ HTML_CONTENT = """
             serverBoardTitle: "Recent Server Results",
             serverBoardEmpty: "No server results recorded yet.",
             serverBoardItem: (item) => `${item.ending_title} (${item.mode}) — ${item.total_score} pts`,
-            examInfoTitle: "Practice Test (60s per question)",
-            examInfoDesc: "Each question gives you 60 seconds like a normal test, choices are shuffled, and factual questions on names, places, and dreams are included alongside story moments. At the end you see accuracy, grade, and weaker spots to review.",
+            examInfoTitle: "Bible Practice Test (60s per question)",
+            examInfoDesc: "A regular test across various Bible stories (not roleplaying as Joseph). Each question gives you 60 seconds, choices are shuffled on every run, and at the end you get score percentage, grade, and review items.",
             btnStartExam: "Start Practice Test",
-            examModeLabel: "Practice Test (60s / question)",
+            examModeLabel: "Bible Practice Test (60s / question)",
             examEndTop: "Practice Test Result",
-            examAccuracyLabel: (pct, strongCount, totalCount) => `Accuracy: ${pct}% (${strongCount}/${totalCount} top answers)`,
-            weakHeading: "Weaker Spots to Review",
-            recommendedChoicePrefix: "Recommended choice",
+            examScoreSummary: (pct, correctCount, totalCount) => `Correct answers: ${correctCount}/${totalCount} (${pct}%)`,
+            examAccuracyLabel: (pct, correctCount, totalCount) => `Accuracy: ${pct}% (${correctCount}/${totalCount} correct)`,
+            weakHeading: "Questions to Review",
+            recommendedChoicePrefix: "Correct answer",
+            correctBadge: "Correct",
+            incorrectBadge: "Incorrect",
             examGrades: [
-                { minPct: 85, grade: "A (Excellent)", title: "Strong Command of Joseph's Story", desc: "You handled key moments and facts smoothly from the pit in Canaan to forgiveness in Egypt." },
-                { minPct: 65, grade: "B (Good)", title: "Solid Grasp of Key Turns", desc: "Most questions hit the mark; check the highlighted review spots below." },
-                { minPct: 45, grade: "C (Fair)", title: "Working Foundation, Room to Grow", desc: "You know the main arc – reviewing the shortened chapters will sharpen your details." },
-                { minPct: 0, grade: "Review Needed", title: "Worth Another Read Through the Chapters", desc: "Read the shortened chapters in the lobby and try the test again for a higher score." }
+                { minPct: 85, grade: "A (Excellent)", title: "Strong Command of Bible Stories", desc: "You answered most questions accurately across key scripture passages." },
+                { minPct: 65, grade: "B (Good)", title: "Solid Grasp of Key Events", desc: "Most answers hit the mark; check the questions listed for review." },
+                { minPct: 45, grade: "C (Fair)", title: "Working Foundation, Room to Grow", desc: "You know the core stories – reviewing details will raise your score." },
+                { minPct: 0, grade: "Review Needed", title: "Worth Another Read Through the Stories", desc: "Review the shortened chapters or key Bible passages and try the test again." }
             ],
             guideWTitle: "Wisdom",
             guideWDesc: "Discernment, dream interpretation, caution, and reading the moment.",
@@ -1730,7 +1741,7 @@ HTML_CONTENT = """
             endTop: "End of the Story",
             modePrefix: "Mode",
             totalScorePrefix: "Total score",
-            summaryHeading: "Summary of Your Decisions",
+            summaryHeading: "Summary of Your Answers",
             btnCopy: "Copy Result",
             copiedMsg: "Result copied to clipboard.",
             copyFallbackMsg: "Could not copy result automatically.",
@@ -1794,16 +1805,16 @@ HTML_CONTENT = """
                     story: "Jacob favors you over your older brothers, and you have just shared dreams of sheaves and stars bowing down to you. Your brothers are jealous.",
                     choices: [
                         {
-                            text: "Accept the coat gratefully, but speak more carefully next time.",
-                            wisdom: 8, faith: 5, rule: 0,
-                            ref: "Genesis 37:3–11",
-                            note: "Humility and caution reduce needless friction, though your brothers' jealousy is already growing."
-                        },
-                        {
                             text: "Wear it proudly in front of them so they see Father loves you most.",
                             wisdom: -4, faith: 2, rule: 0,
                             ref: "Genesis 37:3–4",
                             note: "Open pride fuels anger even further, making peaceful conversation harder."
+                        },
+                        {
+                            text: "Accept the coat gratefully, but speak more carefully next time.",
+                            wisdom: 8, faith: 5, rule: 0,
+                            ref: "Genesis 37:3–11",
+                            note: "Humility and caution reduce needless friction, though your brothers' jealousy is already growing."
                         },
                         {
                             text: "Decline the coat to avoid stirring up tension in the household.",
@@ -1819,12 +1830,6 @@ HTML_CONTENT = """
                     story: "Instead of listening to you, they strip off your coat and drop you into the pit. Traders heading toward Egypt appear in the distance.",
                     choices: [
                         {
-                            text: "Pray and ask God for protection even without knowing what comes next.",
-                            wisdom: 4, faith: 12, rule: 0,
-                            ref: "Genesis 37:23–28",
-                            note: "Even inside a deep pit, you hold onto hope and trust that God will not abandon you."
-                        },
-                        {
                             text: "Cry out in despair at your brothers and curse their betrayal.",
                             wisdom: -5, faith: -4, rule: 0,
                             ref: "Genesis 37:23–28",
@@ -1835,6 +1840,12 @@ HTML_CONTENT = """
                             wisdom: 8, faith: 6, rule: 0,
                             ref: "Genesis 37:25–28",
                             note: "You keep a clear head and observe what unfolds around you."
+                        },
+                        {
+                            text: "Pray and ask God for protection even without knowing what comes next.",
+                            wisdom: 4, faith: 12, rule: 0,
+                            ref: "Genesis 37:23–28",
+                            note: "Even inside a deep pit, you hold onto hope and trust that God will not abandon you."
                         }
                     ]
                 },
@@ -1869,12 +1880,6 @@ HTML_CONTENT = """
                     story: "It is a dangerous trap – refusing may bring false accusations, while giving in betrays trust and conscience.",
                     choices: [
                         {
-                            text: "Refuse firmly and run away, whatever the cost may be.",
-                            wisdom: 8, faith: 14, rule: 2,
-                            ref: "Genesis 39:7–20",
-                            note: "You keep your conscience clear, even though a false accusation sends you to prison."
-                        },
-                        {
                             text: "Try to negotiate with her so you neither offend her nor give in.",
                             wisdom: 4, faith: -4, rule: 0,
                             ref: "Genesis 39:8–12",
@@ -1885,6 +1890,12 @@ HTML_CONTENT = """
                             wisdom: -10, faith: -12, rule: -5,
                             ref: "Genesis 39:7–10",
                             note: "You betray trust and lose your inner anchor."
+                        },
+                        {
+                            text: "Refuse firmly and run away, whatever the cost may be.",
+                            wisdom: 8, faith: 14, rule: 2,
+                            ref: "Genesis 39:7–20",
+                            note: "You keep your conscience clear, even though a false accusation sends you to prison."
                         }
                     ]
                 },
@@ -1894,16 +1905,16 @@ HTML_CONTENT = """
                     story: "Both men are anxious about their dreams and have no interpreter. In prison, you have already earned the warden's trust.",
                     choices: [
                         {
-                            text: "Help them, say that interpretations belong to God, and ask the cupbearer to remember you.",
-                            wisdom: 10, faith: 12, rule: 4,
-                            ref: "Genesis 40:8–15",
-                            note: "Both dreams come true just as you interpreted them, though the cupbearer forgets you for a time."
-                        },
-                        {
                             text: "Refuse to help since no one helped get you out of prison.",
                             wisdom: -6, faith: -6, rule: -3,
                             ref: "Genesis 40:6–8",
                             note: "Bitterness would close the path that later leads you to Pharaoh's court."
+                        },
+                        {
+                            text: "Help them, say that interpretations belong to God, and ask the cupbearer to remember you.",
+                            wisdom: 10, faith: 12, rule: 4,
+                            ref: "Genesis 40:8–15",
+                            note: "Both dreams come true just as you interpreted them, though the cupbearer forgets you for a time."
                         },
                         {
                             text: "Interpret their dreams but say nothing to the cupbearer and wait.",
@@ -1919,12 +1930,6 @@ HTML_CONTENT = """
                     story: "Pharaoh has dreamed of seven fat cows and seven thin cows, and seven grain heads. He looks to you for an answer.",
                     choices: [
                         {
-                            text: "Say that wisdom is not yours alone, and God will give Pharaoh a peaceful answer.",
-                            wisdom: 12, faith: 14, rule: 10,
-                            ref: "Genesis 41:14–32",
-                            note: "Humility before Pharaoh gives you clarity and authority as you explain both dreams."
-                        },
-                        {
                             text: "Present yourself as the finest dream interpreter in all of Egypt.",
                             wisdom: 2, faith: -6, rule: 6,
                             ref: "Genesis 41:16",
@@ -1935,6 +1940,12 @@ HTML_CONTENT = """
                             wisdom: -4, faith: -2, rule: -4,
                             ref: "Genesis 41:14–16",
                             note: "Instead of addressing Pharaoh's crisis, you focus on your own grievance."
+                        },
+                        {
+                            text: "Say that wisdom is not yours alone, and God will give Pharaoh a peaceful answer.",
+                            wisdom: 12, faith: 14, rule: 10,
+                            ref: "Genesis 41:14–32",
+                            note: "Humility before Pharaoh gives you clarity and authority as you explain both dreams."
                         }
                     ]
                 },
@@ -1969,16 +1980,16 @@ HTML_CONTENT = """
                     story: "The men who once threw you into a pit bow down before you, just as in your childhood dreams.",
                     choices: [
                         {
-                            text: "Hold back emotion, speak firmly, and test whether they are honest and changed.",
-                            wisdom: 12, faith: 6, rule: 10,
-                            ref: "Genesis 42:6–24",
-                            note: "You want to see if your brothers have changed and care for your father and Benjamin."
-                        },
-                        {
                             text: "Reveal who you are right away and embrace them without testing them.",
                             wisdom: -2, faith: 10, rule: 2,
                             ref: "Genesis 42:7–9",
                             note: "An immediate reveal brings strong emotion, without testing whether their hearts shifted."
+                        },
+                        {
+                            text: "Hold back emotion, speak firmly, and test whether they are honest and changed.",
+                            wisdom: 12, faith: 6, rule: 10,
+                            ref: "Genesis 42:6–24",
+                            note: "You want to see if your brothers have changed and care for your father and Benjamin."
                         },
                         {
                             text: "Accuse them of spying and imprison most of them until they bring Benjamin.",
@@ -1994,12 +2005,6 @@ HTML_CONTENT = """
                     story: "Judah pleads to stay in slavery instead of Benjamin because losing the boy would break your aging father's heart.",
                     choices: [
                         {
-                            text: "Recognize genuine repentance and self-sacrifice – choose to reveal the truth.",
-                            wisdom: 12, faith: 14, rule: 8,
-                            ref: "Genesis 44:18–34; 45:1–5",
-                            note: "Judah's willingness to stand in for Benjamin proves real change and brings the turning point."
-                        },
-                        {
                             text: "Accept Judah as a slave and send Benjamin away to test their resolve further.",
                             wisdom: -4, faith: -6, rule: 4,
                             ref: "Genesis 44:16–17",
@@ -2010,6 +2015,12 @@ HTML_CONTENT = """
                             wisdom: 2, faith: -4, rule: 6,
                             ref: "Genesis 44:17",
                             note: "You stick to a strict rule while overlooking Judah's plea for your father."
+                        },
+                        {
+                            text: "Recognize genuine repentance and self-sacrifice – choose to reveal the truth.",
+                            wisdom: 12, faith: 14, rule: 8,
+                            ref: "Genesis 44:18–34; 45:1–5",
+                            note: "Judah's willingness to stand in for Benjamin proves real change and brings the turning point."
                         }
                     ]
                 },
@@ -2018,12 +2029,6 @@ HTML_CONTENT = """
                     question: "Jacob has died and your brothers fear revenge. How do you close your family's story?",
                     story: "Your brothers send word asking for forgiveness and come fearing you will now repay every wrong.",
                     choices: [
-                        {
-                            text: "Forgive them wholeheartedly: what you meant for evil, God turned for good.",
-                            wisdom: 14, faith: 16, rule: 12,
-                            ref: "Genesis 50:15–21",
-                            note: "Forgiveness heals the family and gives purpose even to the hardest years you endured."
-                        },
                         {
                             text: "Forgive them, yet keep them under close watch for the rest of your days.",
                             wisdom: 6, faith: 4, rule: 8,
@@ -2035,84 +2040,95 @@ HTML_CONTENT = """
                             wisdom: -10, faith: -10, rule: -6,
                             ref: "Genesis 50:17–20",
                             note: "Withholding forgiveness keeps fear and old wounds alive across the family."
+                        },
+                        {
+                            text: "Forgive them wholeheartedly: what you meant for evil, God turned for good.",
+                            wisdom: 14, faith: 16, rule: 12,
+                            ref: "Genesis 50:15–21",
+                            note: "Forgiveness heals the family and gives purpose even to the hardest years you endured."
                         }
                     ]
                 }
             ],
-            examExtraQuestions: [
+            bibleExamQuestions: [
                 {
-                    chapter: "Genesis 37 • Facts",
-                    question: "Where did the brothers seize Joseph and throw him into a pit before selling him to traders?",
-                    story: "Joseph went to check on his brothers herding flocks away from home.",
+                    chapter: "Genesis 6–9 • Noah's Ark",
+                    question: "What sign of covenant after the flood did God give Noah and the earth?",
+                    story: "After the floodwaters receded came a promise not to destroy the earth by flood again.",
                     choices: [
-                        {
-                            text: "At Dothan, where they had moved with the flocks.",
-                            wisdom: 10, faith: 6, rule: 6,
-                            ref: "Genesis 37:17–28",
-                            note: "Correct – the brothers had moved on from Shechem to Dothan."
-                        },
-                        {
-                            text: "In Egyptian Memphis along the Nile.",
-                            wisdom: -5, faith: 0, rule: -4,
-                            ref: "Genesis 37:17–28",
-                            note: "Joseph was still in Canaan at that point, not Egypt."
-                        },
-                        {
-                            text: "In Bethlehem on the return trip from Egypt.",
-                            wisdom: -5, faith: 0, rule: -4,
-                            ref: "Genesis 37:17–28",
-                            note: "Not quite – the event took place at Dothan."
-                        }
+                        { text: "A rainbow in the clouds.", correct: true, ref: "Genesis 9:12–17", note: "Correct – the rainbow was the sign of the covenant after the flood." },
+                        { text: "A stone star on Mount Sinai.", correct: false, ref: "Genesis 9:12–17", note: "No – the sign after the flood was the rainbow." },
+                        { text: "A gold ring for the eldest son.", correct: false, ref: "Genesis 9:12–17", note: "No – it was a rainbow in the clouds." }
                     ]
                 },
                 {
-                    chapter: "Genesis 41 • Facts",
-                    question: "What did Pharaoh's dreams of seven fat cows and seven thin cows, and grain heads, signify?",
-                    story: "Pharaoh sought the meaning of two dreams carrying one shared message.",
+                    chapter: "Exodus 20 • Ten Commandments",
+                    question: "Where did Moses receive the Ten Commandments?",
+                    story: "After leaving Egypt, Moses led the people through the wilderness.",
                     choices: [
-                        {
-                            text: "Seven years of great plenty followed by seven years of severe famine.",
-                            wisdom: 12, faith: 8, rule: 10,
-                            ref: "Genesis 41:25–32",
-                            note: "Correct – both dreams pointed to seven abundant years followed by seven famine years."
-                        },
-                        {
-                            text: "Seven years of war with Canaan followed by seven years of peace.",
-                            wisdom: -6, faith: 0, rule: -5,
-                            ref: "Genesis 41:25–32",
-                            note: "No – the dreams concerned harvest plenty and famine."
-                        },
-                        {
-                            text: "An immediate end to drought the very next morning.",
-                            wisdom: -6, faith: 0, rule: -5,
-                            ref: "Genesis 41:25–32",
-                            note: "No – the dreams foretold seven-year periods."
-                        }
+                        { text: "On Mount Sinai (Horeb).", correct: true, ref: "Exodus 19–20", note: "Correct – Moses received the commandments on Mount Sinai." },
+                        { text: "Inside the temple in Jerusalem.", correct: false, ref: "Exodus 19–20", note: "No – the commandments were given on Mount Sinai." },
+                        { text: "By the Jordan River entering Judea.", correct: false, ref: "Exodus 19–20", note: "No – this took place on Mount Sinai." }
                     ]
                 },
                 {
-                    chapter: "Genesis 42–44 • Facts",
-                    question: "Which brother did Joseph require them to bring to Egypt, and where was his silver cup hidden?",
-                    story: "Joseph tested his brothers when they returned for grain.",
+                    chapter: "1 Samuel 17 • David and Goliath",
+                    question: "With what weapon did young David defeat the Philistine giant Goliath?",
+                    story: "David declined heavy royal armor and went out with what he knew from herding.",
                     choices: [
-                        {
-                            text: "Youngest brother Benjamin; the cup was placed inside his sack.",
-                            wisdom: 12, faith: 6, rule: 8,
-                            ref: "Genesis 42:15–20; 44:1–12",
-                            note: "Correct – Benjamin was Jacob's youngest son and the silver cup was found in his sack."
-                        },
-                        {
-                            text: "Oldest brother Reuben; the cup was left in the palace courtyard.",
-                            wisdom: -6, faith: 0, rule: -4,
-                            ref: "Genesis 44:1–12",
-                            note: "No – the test centered on youngest brother Benjamin."
-                        },
-                        {
-                            text: "Father Jacob; the cup was tied to the lead donkey.",
-                            wisdom: -6, faith: 0, rule: -4,
-                            ref: "Genesis 44:1–12",
-                            note: "No – it involved Benjamin and his sack."
-                        }
+                        { text: "A sling and a smooth stone from the stream.", correct: true, ref: "1 Samuel 17:40–50", note: "Correct – David used a sling and a stone." },
+                        { text: "A royal sword and bronze shield.", correct: false, ref: "1 Samuel 17:40–50", note: "No – he declined Saul's armor." },
+                        { text: "A bow and flaming arrows.", correct: false, ref: "1 Samuel 17:40–50", note: "No – he used a sling and stone." }
+                    ]
+                },
+                {
+                    chapter: "Daniel 6 • Lions' Den",
+                    question: "Why was the prophet Daniel cast into the lions' den?",
+                    story: "Daniel stood out for wisdom and faithfulness in imperial service.",
+                    choices: [
+                        { text: "Because he kept praying to his God despite the king's decree.", correct: true, ref: "Daniel 6:7–17", note: "Correct – Daniel prayed to God three times a day despite the decree." },
+                        { text: "Because he refused to pay harvest taxes.", correct: false, ref: "Daniel 6:7–17", note: "No – it was due to faithfulness in prayer against the decree." },
+                        { text: "Because he fled the royal city before an attack.", correct: false, ref: "Daniel 6:7–17", note: "No – he was arrested for praying." }
+                    ]
+                },
+                {
+                    chapter: "Jonah 1–3 • Nineveh",
+                    question: "To which city was the prophet Jonah sent to call for repentance?",
+                    story: "Jonah first tried to flee by ship in the opposite direction.",
+                    choices: [
+                        { text: "To the great city of Nineveh.", correct: true, ref: "Jonah 1:2; 3:1–4", note: "Correct – Jonah was sent to Nineveh." },
+                        { text: "To the seaport of Joppa.", correct: false, ref: "Jonah 1:2", note: "No – Joppa was where he boarded a ship to flee." },
+                        { text: "To the town of Nazareth.", correct: false, ref: "Jonah 3:1–4", note: "No – the message was directed to Nineveh." }
+                    ]
+                },
+                {
+                    chapter: "Matthew 3 • John the Baptist",
+                    question: "Where did John the Baptist baptize, and what was his clothing made of?",
+                    story: "John prepared the way and called people to repentance.",
+                    choices: [
+                        { text: "By the Jordan River; he wore camel's hair and a leather belt.", correct: true, ref: "Matthew 3:4–6", note: "Correct – he baptized in the Jordan and wore camel's hair." },
+                        { text: "In the Jerusalem temple; he wore priestly linen.", correct: false, ref: "Matthew 3:4–6", note: "No – he preached in the wilderness and by the Jordan." },
+                        { text: "By the Sea of Galilee; he wore a fisherman's net.", correct: false, ref: "Matthew 3:4–6", note: "No – he baptized in the Jordan River." }
+                    ]
+                },
+                {
+                    chapter: "Luke 15 • Prodigal Son",
+                    question: "How did the father in the parable of the prodigal son respond when his son returned?",
+                    story: "The younger son had spent his share and decided to come back home.",
+                    choices: [
+                        { text: "He saw him from afar, had compassion, ran to embrace him, and held a feast.", correct: true, ref: "Luke 15:20–24", note: "Correct – the father welcomed him back with love and joy." },
+                        { text: "He refused him at the gate until the estate was repaid.", correct: false, ref: "Luke 15:20–24", note: "No – the father received him joyfully." },
+                        { text: "He sent him to work as a hired laborer on distant fields.", correct: false, ref: "Luke 15:20–24", note: "No – he gave him a fine robe and ring." }
+                    ]
+                },
+                {
+                    chapter: "Genesis 37 • Joseph Narrative",
+                    question: "Where did the brothers throw Joseph into a pit, and what metal item was later found in Benjamin's sack?",
+                    story: "This question connects key details from Joseph's account.",
+                    choices: [
+                        { text: "At Dothan; a silver cup was found in Benjamin's sack.", correct: true, ref: "Genesis 37:17; 44:12", note: "Correct – Dothan and the silver cup." },
+                        { text: "In Memphis; a gold crown was found in Benjamin's sack.", correct: false, ref: "Genesis 44:12", note: "No – it was Dothan and a silver cup." },
+                        { text: "In Bethlehem; a bronze shield was found in Benjamin's sack.", correct: false, ref: "Genesis 44:12", note: "No – the answer is Dothan and a silver cup." }
                     ]
                 }
             ],
@@ -2167,6 +2183,7 @@ HTML_CONTENT = """
     let sessionType = "story"; // "story" | "exam"
     let activeQuestions = [];
     let stats = { wisdom: 10, faith: 10, rule: 10 };
+    let examCorrectCount = 0;
     let currentIndex = 0;
     let history = [];
     let pendingNextIndex = null;
@@ -2390,10 +2407,18 @@ HTML_CONTENT = """
         }, 1000);
     }
 
-    function renderDeltasBadges(deltasObj) {
+    function renderDeltasBadges(deltasObj, isExamCorrect = null) {
         const tr = t();
         const container = document.getElementById("feedback-deltas");
         container.innerHTML = "";
+
+        if (sessionType === "exam") {
+            const span = document.createElement("span");
+            span.className = `delta-chip ${isExamCorrect ? "pos" : "neg"}`;
+            span.innerText = isExamCorrect ? tr.correctBadge : tr.incorrectBadge;
+            container.appendChild(span);
+            return;
+        }
 
         const entries = [
             { label: tr.lblWisdom, val: deltasObj.wisdom },
@@ -2420,49 +2445,60 @@ HTML_CONTENT = """
         });
     }
 
-    function getBestChoice(q) {
-        if (!q || !q.choices || !q.choices.length) return null;
-        return q.choices.reduce((best, cur) => {
-            const bestScore = best.wisdom + best.faith + best.rule;
-            const curScore = cur.wisdom + cur.faith + cur.rule;
-            return curScore > bestScore ? cur : best;
-        }, q.choices[0]);
-    }
-
-    function isStrongChoice(q, chosenObj) {
-        if (!chosenObj) return false;
-        const best = getBestChoice(q);
-        if (!best) return false;
-        return (chosenObj.wisdom + chosenObj.faith + chosenObj.rule) === (best.wisdom + best.faith + best.rule);
+    function getCorrectExamChoice(q) {
+        if (!q || !q.choices) return null;
+        return q.choices.find(c => Boolean(c.correct)) || q.choices[0] || null;
     }
 
     function handleTimeout() {
         const tr = t();
         const q = activeQuestions[currentIndex];
-        const penalty = { wisdom: -4, faith: -4, rule: -4 };
 
-        stats.wisdom += penalty.wisdom;
-        stats.faith += penalty.faith;
-        stats.rule += penalty.rule;
-        updateStatsUI();
-        playTone(220, 0.16);
+        if (sessionType === "exam") {
+            playTone(220, 0.16);
+            history.push({
+                qIdx: currentIndex,
+                chosenText: tr.timeoutChoiceText,
+                chosenObj: null,
+                isCorrect: false,
+                wisdom: 0,
+                faith: 0,
+                rule: 0
+            });
 
-        history.push({
-            qIdx: currentIndex,
-            chosenText: tr.timeoutChoiceText,
-            chosenObj: null,
-            wisdom: penalty.wisdom,
-            faith: penalty.faith,
-            rule: penalty.rule
-        });
+            document.getElementById("choices-box").classList.add("hidden");
+            const feedbackPanel = document.getElementById("feedback-panel");
+            feedbackPanel.classList.remove("hidden");
 
-        document.getElementById("choices-box").classList.add("hidden");
-        const feedbackPanel = document.getElementById("feedback-panel");
-        feedbackPanel.classList.remove("hidden");
+            document.getElementById("feedback-ref").innerText = `${q.chapter} • ${tr.timeoutRef}`;
+            renderDeltasBadges({ wisdom: 0, faith: 0, rule: 0 }, false);
+            document.getElementById("feedback-note").innerText = tr.timeoutNote;
+        } else {
+            const penalty = { wisdom: -4, faith: -4, rule: -4 };
+            stats.wisdom += penalty.wisdom;
+            stats.faith += penalty.faith;
+            stats.rule += penalty.rule;
+            updateStatsUI();
+            playTone(220, 0.16);
 
-        document.getElementById("feedback-ref").innerText = `${q.chapter} • ${tr.timeoutRef}`;
-        renderDeltasBadges(penalty);
-        document.getElementById("feedback-note").innerText = tr.timeoutNote;
+            history.push({
+                qIdx: currentIndex,
+                chosenText: tr.timeoutChoiceText,
+                chosenObj: null,
+                isCorrect: false,
+                wisdom: penalty.wisdom,
+                faith: penalty.faith,
+                rule: penalty.rule
+            });
+
+            document.getElementById("choices-box").classList.add("hidden");
+            const feedbackPanel = document.getElementById("feedback-panel");
+            feedbackPanel.classList.remove("hidden");
+
+            document.getElementById("feedback-ref").innerText = `${q.chapter} • ${tr.timeoutRef}`;
+            renderDeltasBadges(penalty, null);
+            document.getElementById("feedback-note").innerText = tr.timeoutNote;
+        }
 
         const isLast = currentIndex + 1 >= activeQuestions.length;
         document.getElementById("ui-btn-next").innerText = isLast ? tr.btnFinish : tr.btnNext;
@@ -2698,8 +2734,7 @@ HTML_CONTENT = """
 
     function buildSessionQuestions(tr, type) {
         if (type === "exam") {
-            const pool = tr.questions.concat(tr.examExtraQuestions || []);
-            return shuffleArray(pool).map(q => ({
+            return shuffleArray(tr.bibleExamQuestions).map(q => ({
                 chapter: q.chapter,
                 question: q.question,
                 story: q.story,
@@ -2723,12 +2758,16 @@ HTML_CONTENT = """
         sessionType = type;
         activeQuestions = buildSessionQuestions(tr, type);
 
-        const m = type === "exam" ? modes.balanced : modes[selectedMode];
+        const m = modes[selectedMode];
         stats = { wisdom: m.wisdom, faith: m.faith, rule: m.rule };
+        examCorrectCount = 0;
         currentIndex = 0;
         history = [];
         pendingNextIndex = null;
         lastResolvedEnding = null;
+
+        document.getElementById("stats-bar-game").classList.toggle("hidden", type === "exam");
+        document.getElementById("stats-bar-end").classList.toggle("hidden", type === "exam");
 
         document.getElementById("lobby-shell").classList.add("hidden");
         document.getElementById("end-screen").classList.add("hidden");
@@ -2800,27 +2839,51 @@ HTML_CONTENT = """
         const q = activeQuestions[qIdx];
         const choice = q.choices[cIdx];
 
-        stats.wisdom += choice.wisdom;
-        stats.faith += choice.faith;
-        stats.rule += choice.rule;
-        updateStatsUI();
+        if (sessionType === "exam") {
+            const isCorrect = Boolean(choice.correct);
+            if (isCorrect) examCorrectCount++;
 
-        history.push({
-            qIdx,
-            chosenText: choice.text,
-            chosenObj: choice,
-            wisdom: choice.wisdom,
-            faith: choice.faith,
-            rule: choice.rule
-        });
+            history.push({
+                qIdx,
+                chosenText: choice.text,
+                chosenObj: choice,
+                isCorrect,
+                wisdom: 0,
+                faith: 0,
+                rule: 0
+            });
 
-        document.getElementById("choices-box").classList.add("hidden");
-        const feedbackPanel = document.getElementById("feedback-panel");
-        feedbackPanel.classList.remove("hidden");
+            document.getElementById("choices-box").classList.add("hidden");
+            const feedbackPanel = document.getElementById("feedback-panel");
+            feedbackPanel.classList.remove("hidden");
 
-        document.getElementById("feedback-ref").innerText = choice.ref;
-        renderDeltasBadges(choice);
-        document.getElementById("feedback-note").innerText = choice.note;
+            document.getElementById("feedback-ref").innerText = choice.ref;
+            renderDeltasBadges({ wisdom: 0, faith: 0, rule: 0 }, isCorrect);
+            document.getElementById("feedback-note").innerText = choice.note;
+        } else {
+            stats.wisdom += choice.wisdom;
+            stats.faith += choice.faith;
+            stats.rule += choice.rule;
+            updateStatsUI();
+
+            history.push({
+                qIdx,
+                chosenText: choice.text,
+                chosenObj: choice,
+                isCorrect: null,
+                wisdom: choice.wisdom,
+                faith: choice.faith,
+                rule: choice.rule
+            });
+
+            document.getElementById("choices-box").classList.add("hidden");
+            const feedbackPanel = document.getElementById("feedback-panel");
+            feedbackPanel.classList.remove("hidden");
+
+            document.getElementById("feedback-ref").innerText = choice.ref;
+            renderDeltasBadges(choice, null);
+            document.getElementById("feedback-note").innerText = choice.note;
+        }
 
         const isLast = qIdx + 1 >= activeQuestions.length;
         document.getElementById("ui-btn-next").innerText = isLast ? tr.btnFinish : tr.btnNext;
@@ -2856,35 +2919,32 @@ HTML_CONTENT = """
 
     function resolveExamResult(tr) {
         const totalQuestions = activeQuestions.length;
-        let strongCount = 0;
         const weakItems = [];
 
         history.forEach(entry => {
             const q = activeQuestions[entry.qIdx];
             if (!q) return;
-            if (isStrongChoice(q, entry.chosenObj)) {
-                strongCount++;
-            } else {
-                const best = getBestChoice(q);
+            if (!entry.isCorrect) {
+                const correctChoice = getCorrectExamChoice(q);
                 weakItems.push({
                     chapter: q.chapter,
                     question: q.question,
-                    bestText: best ? best.text : ""
+                    correctText: correctChoice ? correctChoice.text : ""
                 });
             }
         });
 
-        const pct = Math.round((strongCount / Math.max(totalQuestions, 1)) * 100);
+        const pct = Math.round((examCorrectCount / Math.max(totalQuestions, 1)) * 100);
         const gradeObj = tr.examGrades.find(g => pct >= g.minPct) || tr.examGrades[tr.examGrades.length - 1];
 
         return {
             pct,
-            strongCount,
+            correctCount: examCorrectCount,
             totalQuestions,
             weakItems,
             badge: gradeObj.grade,
             title: gradeObj.title,
-            desc: `${gradeObj.desc} (${tr.examAccuracyLabel(pct, strongCount, totalQuestions)})`
+            desc: `${gradeObj.desc} (${tr.examAccuracyLabel(pct, examCorrectCount, totalQuestions)})`
         };
     }
 
@@ -2902,7 +2962,7 @@ HTML_CONTENT = """
         weakItems.forEach(item => {
             const li = document.createElement("li");
             li.className = "history-item";
-            li.innerHTML = `<strong>${item.chapter}:</strong> ${item.question} — <span style="color: var(--positive);">${tr.recommendedChoicePrefix}: ${item.bestText}</span>`;
+            li.innerHTML = `<strong>${item.chapter}:</strong> ${item.question} — <span style="color: var(--positive);">${tr.recommendedChoicePrefix}: ${item.correctText}</span>`;
             list.appendChild(li);
         });
     }
@@ -2933,23 +2993,36 @@ HTML_CONTENT = """
         document.getElementById("end-screen").classList.remove("hidden");
         document.getElementById("copy-status").innerText = "";
 
-        const totalScore = stats.wisdom + stats.faith + stats.rule;
         document.getElementById("end-mode-label").innerText = `${tr.modePrefix}: ${getSelectedModeTitle()}`;
-        document.getElementById("end-total-score").innerText = `${tr.totalScorePrefix}: ${totalScore}`;
-
-        document.getElementById("end-wisdom").innerText = stats.wisdom;
-        document.getElementById("end-faith").innerText = stats.faith;
-        document.getElementById("end-rule").innerText = stats.rule;
 
         if (sessionType === "exam") {
             const examRes = resolveExamResult(tr);
             lastResolvedEnding = examRes;
+            document.getElementById("end-total-score").innerText =
+                tr.examScoreSummary(examRes.pct, examRes.correctCount, examRes.totalQuestions);
             document.getElementById("ui-end-top").innerText = tr.examEndTop;
             document.getElementById("ending-badge").innerText = examRes.badge;
             document.getElementById("ending-title").innerText = examRes.title;
             document.getElementById("ending-desc").innerText = examRes.desc;
             renderWeakSpots(tr, examRes.weakItems);
+
+            syncScoreToBackend({
+                mode: "bible_exam_60s",
+                ending_code: "exam_result",
+                ending_title: examRes.title,
+                wisdom: examRes.correctCount,
+                faith: examRes.totalQuestions,
+                rule: examRes.pct,
+                total_score: examRes.pct,
+                language: lang
+            });
         } else {
+            const totalScore = stats.wisdom + stats.faith + stats.rule;
+            document.getElementById("end-total-score").innerText = `${tr.totalScorePrefix}: ${totalScore}`;
+            document.getElementById("end-wisdom").innerText = stats.wisdom;
+            document.getElementById("end-faith").innerText = stats.faith;
+            document.getElementById("end-rule").innerText = stats.rule;
+
             const ending = resolveEnding(tr);
             lastResolvedEnding = ending;
             document.getElementById("ui-end-top").innerText = tr.endTop;
@@ -2967,18 +3040,18 @@ HTML_CONTENT = """
             persistSaveData();
             updateSaveBanner();
             renderEndingsGuide();
-        }
 
-        syncScoreToBackend({
-            mode: sessionType === "exam" ? "exam_60s" : selectedMode,
-            ending_code: lastResolvedEnding.code || "exam_result",
-            ending_title: lastResolvedEnding.title,
-            wisdom: stats.wisdom,
-            faith: stats.faith,
-            rule: stats.rule,
-            total_score: totalScore,
-            language: lang
-        });
+            syncScoreToBackend({
+                mode: selectedMode,
+                ending_code: ending.code,
+                ending_title: ending.title,
+                wisdom: stats.wisdom,
+                faith: stats.faith,
+                rule: stats.rule,
+                total_score: totalScore,
+                language: lang
+            });
+        }
 
         const listEl = document.getElementById("history-list");
         listEl.innerHTML = "";
@@ -2987,15 +3060,23 @@ HTML_CONTENT = """
             const q = activeQuestions[entry.qIdx];
             const choiceText = entry.chosenText || "";
 
-            const deltas = [
-                formatDelta(tr.lblWisdom, entry.wisdom),
-                formatDelta(tr.lblFaith, entry.faith),
-                formatDelta(tr.lblRule, entry.rule)
-            ].filter(Boolean).join(", ");
-
             const li = document.createElement("li");
             li.className = "history-item";
-            li.innerHTML = `<strong>${idx + 1}. ${q.chapter}:</strong> ${choiceText} <span style="color: var(--gold);">(${deltas || tr.noChangeLabel})</span>`;
+
+            if (sessionType === "exam") {
+                const statusLabel = entry.isCorrect ? tr.correctBadge : tr.incorrectBadge;
+                const statusColor = entry.isCorrect ? "var(--positive)" : "#ff8b87";
+                li.innerHTML = `<strong>${idx + 1}. ${q.chapter}:</strong> ${choiceText} <span style="color: ${statusColor};">(${statusLabel})</span>`;
+            } else {
+                const deltas = [
+                    formatDelta(tr.lblWisdom, entry.wisdom),
+                    formatDelta(tr.lblFaith, entry.faith),
+                    formatDelta(tr.lblRule, entry.rule)
+                ].filter(Boolean).join(", ");
+
+                li.innerHTML = `<strong>${idx + 1}. ${q.chapter}:</strong> ${choiceText} <span style="color: var(--gold);">(${deltas || tr.noChangeLabel})</span>`;
+            }
+
             listEl.appendChild(li);
         });
     }
@@ -3003,9 +3084,15 @@ HTML_CONTENT = """
     function copyResultSummary() {
         const tr = t();
         const endingTitle = lastResolvedEnding ? lastResolvedEnding.title : document.getElementById("ending-title").innerText;
-        const total = stats.wisdom + stats.faith + stats.rule;
         const modeTitle = getSelectedModeTitle();
-        const text = `${tr.title} — ${endingTitle} [${tr.modePrefix}: ${modeTitle}] | ${tr.lblWisdom}: ${stats.wisdom}, ${tr.lblFaith}: ${stats.faith}, ${tr.lblRule}: ${stats.rule} | ${tr.totalScorePrefix}: ${total}`;
+        let text = "";
+
+        if (sessionType === "exam" && lastResolvedEnding) {
+            text = `${tr.title} — ${tr.examEndTop}: ${endingTitle} (${lastResolvedEnding.pct}%, ${lastResolvedEnding.correctCount}/${lastResolvedEnding.totalQuestions}) [${tr.modePrefix}: ${modeTitle}]`;
+        } else {
+            const total = stats.wisdom + stats.faith + stats.rule;
+            text = `${tr.title} — ${endingTitle} [${tr.modePrefix}: ${modeTitle}] | ${tr.lblWisdom}: ${stats.wisdom}, ${tr.lblFaith}: ${stats.faith}, ${tr.lblRule}: ${stats.rule} | ${tr.totalScorePrefix}: ${total}`;
+        }
 
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(() => {
