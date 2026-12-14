@@ -46,7 +46,7 @@ HTML_CONTENT = """
 
         .container {
             width: 100%;
-            max-width: 820px;
+            max-width: 840px;
             background: linear-gradient(180deg, rgba(28, 25, 19, 0.96), rgba(16, 14, 10, 0.98));
             border: 1px solid var(--border);
             border-radius: 18px;
@@ -66,7 +66,7 @@ HTML_CONTENT = """
             justify-content: space-between;
             align-items: center;
             gap: 12px;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
         .subtitle-top {
@@ -122,8 +122,39 @@ HTML_CONTENT = """
             color: #120e08;
         }
 
+        .lobby-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .nav-tab-btn {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            border-radius: 999px;
+            padding: 8px 18px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-tab-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold-bright);
+        }
+
+        .nav-tab-btn.active {
+            background: linear-gradient(135deg, var(--gold), var(--terracotta));
+            color: #120e08;
+            border-color: transparent;
+        }
+
         h1 {
-            margin: 4px 0 12px;
+            margin: 4px 0 10px;
             text-align: center;
             font-size: 2rem;
             color: var(--gold-bright);
@@ -148,9 +179,32 @@ HTML_CONTENT = """
             border: 1px solid var(--border);
             border-radius: 10px;
             padding: 10px 14px;
-            margin-bottom: 20px;
+            margin-bottom: 14px;
             font-size: 0.86rem;
             color: var(--sand);
+        }
+
+        .endings-shelf {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .ending-chip {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-elevated);
+            color: var(--text-muted);
+        }
+
+        .ending-chip.unlocked {
+            background: rgba(230, 184, 92, 0.16);
+            border-color: var(--gold);
+            color: var(--gold-bright);
         }
 
         .audio-panel {
@@ -158,7 +212,7 @@ HTML_CONTENT = """
             border: 1px solid var(--border);
             border-radius: 14px;
             padding: 18px;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
         }
 
         .audio-header {
@@ -211,6 +265,29 @@ HTML_CONTENT = """
             color: var(--text-muted);
         }
 
+        .stats-guide {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .guide-pill {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(230, 184, 92, 0.14);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .guide-pill strong {
+            color: var(--gold);
+            display: block;
+            margin-bottom: 2px;
+        }
+
         .mode-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -251,6 +328,34 @@ HTML_CONTENT = """
             line-height: 1.42;
         }
 
+        .chapters-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .chapter-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 18px;
+        }
+
+        .chapter-card-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+            margin: 0 0 6px;
+        }
+
+        .chapter-card-body {
+            margin: 0;
+            font-size: 0.94rem;
+            line-height: 1.6;
+            color: var(--text);
+        }
+
         .btn-primary {
             width: 100%;
             padding: 15px 20px;
@@ -268,6 +373,24 @@ HTML_CONTENT = """
         .btn-primary:hover {
             filter: brightness(1.08);
             transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 12px 18px;
+            border-radius: 10px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--gold);
+            color: var(--gold-bright);
+            font-weight: 700;
+            font-size: 0.96rem;
+            cursor: pointer;
+            margin-bottom: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(230, 184, 92, 0.14);
         }
 
         .hud-top {
@@ -454,7 +577,7 @@ HTML_CONTENT = """
         }
 
         .secondary-row {
-            margin-top: 18px;
+            margin-top: 16px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -542,6 +665,14 @@ HTML_CONTENT = """
             color: var(--text);
         }
 
+        .copy-status {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--gold-bright);
+            margin-bottom: 10px;
+            min-height: 1.2em;
+        }
+
         .hidden {
             display: none;
         }
@@ -561,50 +692,81 @@ HTML_CONTENT = """
         </div>
     </div>
 
-    <!-- LOBBY -->
-    <div id="lobby-screen">
+    <!-- LOBBY SHELL -->
+    <div id="lobby-shell">
         <h1 id="ui-title">Jozef: Cesta z jamy na trón</h1>
         <p id="ui-lead" class="lead">
             Vitaj v lobby. Prejdi 10 kľúčových situácií zo života Jozefa – od žiarlivosti bratov v Kanaáne, cez väzenie v Egypte a výklad snov až po odpustenie rodine.
         </p>
 
-        <div class="save-banner">
-            <span id="save-summary-text">Najlepšie skóre: 0 • Odomknuté konce: 0 / 5</span>
-            <button type="button" id="btn-reset-save" class="link-btn" onclick="resetSavedProgress()">Vymazať uložený postup</button>
+        <div class="lobby-nav">
+            <button type="button" id="tab-lobby" class="nav-tab-btn active" onclick="switchLobbyTab('lobby')">Lobby</button>
+            <button type="button" id="tab-chapters" class="nav-tab-btn" onclick="switchLobbyTab('chapters')">Prečítať skrátené kapitoly</button>
         </div>
 
-        <div class="audio-panel">
-            <div class="audio-header">
-                <div id="ui-audio-title" class="audio-title">Pred hraním si vypočuj text</div>
-                <div class="audio-controls">
-                    <button type="button" id="ui-btn-listen" class="btn-audio" onclick="playSummarySpeech()">Vypočuť text</button>
-                    <button type="button" id="ui-btn-stop" class="btn-audio" onclick="stopSpeech()">Zastaviť</button>
+        <!-- TAB 1: LOBBY -->
+        <div id="lobby-main-view">
+            <div class="save-banner">
+                <span id="save-summary-text">Najlepšie skóre: 0 • Odomknuté konce: 0 / 5</span>
+                <button type="button" id="btn-reset-save" class="link-btn" onclick="resetSavedProgress()">Vymazať uložený postup</button>
+            </div>
+
+            <div id="endings-shelf" class="endings-shelf"></div>
+
+            <div class="audio-panel">
+                <div class="audio-header">
+                    <div id="ui-audio-title" class="audio-title">Pred hraním si vypočuj text</div>
+                    <div class="audio-controls">
+                        <button type="button" id="ui-btn-listen" class="btn-audio" onclick="playSummarySpeech()">Vypočuť text</button>
+                        <button type="button" id="ui-btn-stop" class="btn-audio" onclick="stopSpeech()">Zastaviť</button>
+                    </div>
+                </div>
+                <p id="summary-text" class="brief-text"></p>
+                <div id="audio-status" class="audio-status"></div>
+            </div>
+
+            <div class="stats-guide">
+                <div class="guide-pill">
+                    <strong id="guide-w-title">Múdrosť</strong>
+                    <span id="guide-w-desc">Rozvaha, výklad snov, obozretnosť a cit pre situáciu.</span>
+                </div>
+                <div class="guide-pill">
+                    <strong id="guide-f-title">Viera</strong>
+                    <span id="guide-f-desc">Dôvera, vernosť svedomiu a schopnosť odpustiť.</span>
+                </div>
+                <div class="guide-pill">
+                    <strong id="guide-r-title">Správa Egypta</strong>
+                    <span id="guide-r-desc">Poradie v dome a štáte, zásoby na hladomor a autorita.</span>
                 </div>
             </div>
-            <p id="summary-text" class="brief-text"></p>
-            <div id="audio-status" class="audio-status"></div>
+
+            <div class="mode-grid">
+                <div class="mode-card active" data-mode="balanced" onclick="selectMode('balanced', this)">
+                    <div id="mode-balanced-title" class="mode-title">Zlatý stred</div>
+                    <div id="mode-balanced-desc" class="mode-desc">Štandardný štart (Múdrosť 10, Viera 10, Správa 10).</div>
+                </div>
+                <div class="mode-card" data-mode="wise" onclick="selectMode('wise', this)">
+                    <div id="mode-wise-title" class="mode-title">Radca faraóna</div>
+                    <div id="mode-wise-desc" class="mode-desc">Vyššia múdrosť na štarte (Múdrosť 20, Viera 10, Správa 12).</div>
+                </div>
+                <div class="mode-card" data-mode="hard" onclick="selectMode('hard', this)">
+                    <div id="mode-hard-title" class="mode-title">Tvrdá skúška</div>
+                    <div id="mode-hard-desc" class="mode-desc">Náročnejší začiatok (Múdrosť 5, Viera 5, Správa 5).</div>
+                </div>
+                <div class="mode-card" data-mode="timed" onclick="selectMode('timed', this)">
+                    <div id="mode-timed-title" class="mode-title">Rýchly dvor faraóna</div>
+                    <div id="mode-timed-desc" class="mode-desc">20 sekúnd na každú otázku – rozhoduj sa pod tlakom času.</div>
+                </div>
+            </div>
+
+            <button type="button" id="ui-btn-start" class="btn-primary" onclick="startGame()">Vstúpiť do príbehu</button>
         </div>
 
-        <div class="mode-grid">
-            <div class="mode-card active" data-mode="balanced" onclick="selectMode('balanced', this)">
-                <div id="mode-balanced-title" class="mode-title">Zlatý stred</div>
-                <div id="mode-balanced-desc" class="mode-desc">Štandardný štart (Múdrosť 10, Viera 10, Správa 10).</div>
-            </div>
-            <div class="mode-card" data-mode="wise" onclick="selectMode('wise', this)">
-                <div id="mode-wise-title" class="mode-title">Radca faraóna</div>
-                <div id="mode-wise-desc" class="mode-desc">Vyššia múdrosť na štarte (Múdrosť 20, Viera 10, Správa 12).</div>
-            </div>
-            <div class="mode-card" data-mode="hard" onclick="selectMode('hard', this)">
-                <div id="mode-hard-title" class="mode-title">Tvrdá skúška</div>
-                <div id="mode-hard-desc" class="mode-desc">Náročnejší začiatok (Múdrosť 5, Viera 5, Správa 5).</div>
-            </div>
-            <div class="mode-card" data-mode="timed" onclick="selectMode('timed', this)">
-                <div id="mode-timed-title" class="mode-title">Rýchly dvor faraóna</div>
-                <div id="mode-timed-desc" class="mode-desc">20 sekúnd na každú otázku – rozhoduj sa pod tlakom času.</div>
-            </div>
+        <!-- TAB 2: SKRÁTENÉ KAPITOLY -->
+        <div id="lobby-chapters-view" class="hidden">
+            <div id="chapters-list" class="chapters-list"></div>
+            <button type="button" id="ui-btn-start-from-chapters" class="btn-primary" onclick="startGame()">Prejsť na hru</button>
         </div>
-
-        <button type="button" id="ui-btn-start" class="btn-primary" onclick="startGame()">Vstúpiť do príbehu</button>
     </div>
 
     <!-- HRA -->
@@ -684,6 +846,8 @@ HTML_CONTENT = """
             <ul id="history-list" class="history-list"></ul>
         </div>
 
+        <div id="copy-status" class="copy-status"></div>
+        <button type="button" id="ui-btn-copy" class="btn-secondary" onclick="copyResultSummary()">Skopírovať výsledok</button>
         <button type="button" id="ui-btn-restart" class="btn-primary" onclick="startGame()">Hrať znova</button>
         <div class="secondary-row">
             <button type="button" id="ui-btn-lobby-end" class="link-btn" onclick="backToLobby()">Zmeniť režim v lobby</button>
@@ -707,6 +871,16 @@ HTML_CONTENT = """
             topRef: "Genezis 37 • 39–50",
             title: "Jozef: Cesta z jamy na trón",
             lead: "Vitaj v lobby. Prejdi 10 kľúčových situácií zo života Jozefa – od žiarlivosti bratov v Kanaáne, cez väzenie v Egypte a výklad snov až po odpustenie rodine.",
+            tabLobby: "Lobby",
+            tabChapters: "Prečítať skrátené kapitoly",
+            btnStartFromChapters: "Prejsť na hru",
+            guideWTitle: "Múdrosť",
+            guideWDesc: "Rozvaha, výklad snov, obozretnosť a cit pre situáciu.",
+            guideFTitle: "Viera",
+            guideFDesc: "Dôvera, vernosť svedomiu a schopnosť odpustiť.",
+            guideRTitle: "Správa Egypta",
+            guideRDesc: "Poriadok v dome a štáte, zásoby na hladomor a autorita.",
+            lockedLabel: "Neodomknuté",
             audioTitle: "Pred hraním si vypočuj text",
             btnListen: "Vypočuť text",
             btnStop: "Zastaviť",
@@ -736,6 +910,9 @@ HTML_CONTENT = """
             shortcutHint: "Klávesy: 1–3 odpoveď • Enter pokračovať",
             endTop: "Záver príbehu",
             summaryHeading: "Prehľad tvojich rozhodnutí",
+            btnCopy: "Skopírovať výsledok",
+            copiedMsg: "Výsledok bol skopírovaný do schránky.",
+            copyFallbackMsg: "Nepodarilo sa automaticky skopírovať výsledok.",
             btnRestart: "Hrať znova",
             btnLobbyEnd: "Zmeniť režim v lobby",
             soundOn: "Zvuk: ON",
@@ -747,6 +924,28 @@ HTML_CONTENT = """
             timeoutRef: "Časový limit",
             timeoutNote: "Nestihol si odpovedať v stanovenom čase, takže príležitosť ti unikla pomedzi prsty.",
             speechLang: "sk-SK",
+            shortChapters: [
+                {
+                    title: "Genezis 37: Zrada",
+                    text: "Jakub uprednostňuje syna Jozefa, čo v jeho bratoch vyvolá silnú žiarlivosť. Keď im Jozef vyrozpráva sny o tom, že sa mu raz poklonia, bratia ho hodia do jamy a predajú do otroctva v Egypte. Otcovi zaklamú, že ho roztrhala divá zver."
+                },
+                {
+                    title: "Genezis 39–40: Väzenie v Egypte",
+                    text: "V Egypte Jozef verne slúži hodnostárovi Putifarovi, no jeho žena ho falošne obviní a Jozef končí za mrežami. Nevzdáva sa, získa dôveru strážcu a vo väzení správne vyloží sny faraónovmu čašníkovi a pekárovi."
+                },
+                {
+                    title: "Genezis 41: Vzostup k moci",
+                    text: "Po dvoch rokoch má faraón znepokojujúce sny. Čašník si spomenie na Jozefa, ktorý sny vyloží ako predpoveď siedmich rokov hojnosti a siedmich rokov hladomoru. Faraón ho ustanoví za správcu celého Egypta, aby hromadil zásoby obilia."
+                },
+                {
+                    title: "Genezis 42–44: Hladomor a skúška",
+                    text: "Hladomor zasiahne aj Jozefovu rodinu a bratia prídu do Egypta kúpiť jedlo. Nespoznajú ho a poklonia sa mu. Jozef ich podrobí skúške – preveruje ich pravdovravnosť a do vreca najmladšieho Benjamína tajne ukryje svoj strieborný pohár."
+                },
+                {
+                    title: "Genezis 45–50: Odpustenie",
+                    text: "Keď sa brat Júda obetavo ponúkne do otroctva namiesto Benjamína, Jozef vidí, že sa napravili, a odhalí im svoju totožnosť. Odpustí im, presťahuje celú rodinu do Egypta a zlo, ktoré mu urobili, sa premení na záchranu mnohých životov."
+                }
+            ],
             questions: [
                 {
                     chapter: "Genezis 37 • Otázka 1",
@@ -1002,30 +1201,35 @@ HTML_CONTENT = """
             endings: {
                 savior: {
                     code: "savior",
+                    shortName: "Zjednotiteľ",
                     badge: "Koniec 1 / 5 • Zjednotiteľ",
                     title: "Múdry záchranca Egypta a zjednotiteľ rodiny",
                     desc: "Prešiel si jamou, otroctvom aj väzením bez toho, aby ťa zlomila zatrpknutosť. Zachránil si Egypt pred hladomorom a odpustil bratom tak, že z ťažkých čias vznikla nová nádej pre celý rod."
                 },
                 faithful: {
                     code: "faithful",
+                    shortName: "Svedok viery",
                     badge: "Koniec 2 / 5 • Svedok viery",
                     title: "Muž neochvejnej viery a vytrvalosti",
                     desc: "V skúškach si sa opieral predovšetkým o dôveru a vnútornú vernosť. Aj keď cesta nebola jednoduchá, tvoja viera ti pomohla ustáť krivdy a udržať nádej."
                 },
                 governor: {
                     code: "governor",
+                    shortName: "Hospodár",
                     badge: "Koniec 3 / 5 • Hospodár",
                     title: "Mocný hospodár a organizátor Egypta",
                     desc: "Vynikol si v správe sýpok, plánovaní a štátnom poriadku. Egypt pod tebou prežil hladomor, no vzťahy v rodine zostali vecnejšie a menej vrelé."
                 },
                 strict: {
                     code: "strict",
+                    shortName: "Prísny vládca",
                     badge: "Koniec 4 / 5 • Prísny vládca",
                     title: "Prísny miestodržiteľ bez ľahkého odpustenia",
                     desc: "Ovládol si situáciu a udržal moc v rukách, no staré krivdy a prísne podmienky zanechali odstup medzi tebou a tvojimi blízkymi."
                 },
                 desert: {
                     code: "desert",
+                    shortName: "Púštna cesta",
                     badge: "Koniec 5 / 5 • Púštna cesta",
                     title: "Ťažká cesta cez púšť",
                     desc: "Skúšky, zlé odhady alebo tvrdosť zanechali na tvojej ceste výrazné stopy. Príbeh ukazuje, aké náročné je prejsť od jamy až k zmiereniu."
@@ -1036,6 +1240,16 @@ HTML_CONTENT = """
             topRef: "Genesis 37 • 39–50",
             title: "Joseph: From the Pit to the Throne",
             lead: "Welcome to the lobby. Walk through 10 key moments in Joseph's life – from his brothers' jealousy in Canaan and imprisonment in Egypt to interpreting dreams and forgiving his family.",
+            tabLobby: "Lobby",
+            tabChapters: "Read Shortened Chapters",
+            btnStartFromChapters: "Go to Game",
+            guideWTitle: "Wisdom",
+            guideWDesc: "Discernment, dream interpretation, caution, and reading the moment.",
+            guideFTitle: "Faith",
+            guideFDesc: "Trust, loyalty to conscience, and willingness to forgive.",
+            guideRTitle: "Rule of Egypt",
+            guideRDesc: "Order in household and state, famine reserves, and authority.",
+            lockedLabel: "Locked",
             audioTitle: "Listen to the summary before playing",
             btnListen: "Listen to text",
             btnStop: "Stop",
@@ -1065,6 +1279,9 @@ HTML_CONTENT = """
             shortcutHint: "Keys: 1–3 answer • Enter continue",
             endTop: "End of the Story",
             summaryHeading: "Summary of Your Decisions",
+            btnCopy: "Copy Result",
+            copiedMsg: "Result copied to clipboard.",
+            copyFallbackMsg: "Could not copy result automatically.",
             btnRestart: "Play Again",
             btnLobbyEnd: "Change mode in lobby",
             soundOn: "Sound: ON",
@@ -1076,6 +1293,28 @@ HTML_CONTENT = """
             timeoutRef: "Time Limit",
             timeoutNote: "You did not answer before the timer expired, letting the moment slip by.",
             speechLang: "en-US",
+            shortChapters: [
+                {
+                    title: "Genesis 37: Betrayal",
+                    text: "Jacob favors Joseph, sparking deep jealousy among his older brothers. After Joseph shares dreams of his family bowing to him, they throw him into a pit and sell him into slavery in Egypt, telling Jacob a wild beast killed him."
+                },
+                {
+                    title: "Genesis 39–40: Imprisonment in Egypt",
+                    text: "In Egypt Joseph serves Potiphar faithfully, yet Potiphar's wife falsely accuses him and he is thrown into prison. He stays resilient, earns the warden's trust, and accurately interprets the dreams of Pharaoh's cupbearer and baker."
+                },
+                {
+                    title: "Genesis 41: Rise to Power",
+                    text: "Two years later, Pharaoh is troubled by dreams. The cupbearer remembers Joseph, who interprets them as seven years of plenty followed by seven years of famine. Pharaoh appoints him ruler over Egypt to stockpile grain."
+                },
+                {
+                    title: "Genesis 42–44: Famine and Testing",
+                    text: "Famine reaches Joseph's family and his brothers come to Egypt for grain, bowing before him without recognizing him. Joseph tests their sincerity and hides his silver cup in youngest brother Benjamin's sack."
+                },
+                {
+                    title: "Genesis 45–50: Forgiveness",
+                    text: "When Judah offers himself as a slave in Benjamin's place, Joseph sees their genuine change and reveals who he is. He forgives them, brings the family to Egypt, and turns past harm into saving many lives."
+                }
+            ],
             questions: [
                 {
                     chapter: "Genesis 37 • Question 1",
@@ -1331,30 +1570,35 @@ HTML_CONTENT = """
             endings: {
                 savior: {
                     code: "savior",
+                    shortName: "Uniter",
                     badge: "Ending 1 / 5 • Uniter",
                     title: "Wise Savior of Egypt and Uniter of the Family",
                     desc: "You moved through pit, slavery, and prison without letting bitterness break you. You saved Egypt from famine and forgave your brothers so new hope could grow for the entire family."
                 },
                 faithful: {
                     code: "faithful",
+                    shortName: "Witness of Faith",
                     badge: "Ending 2 / 5 • Witness of Faith",
                     title: "Man of Unshakable Faith and Endurance",
                     desc: "Through trials you leaned on trust and inner faithfulness. Even when the road was steep, your faith carried you through injustice and kept hope alive."
                 },
                 governor: {
                     code: "governor",
+                    shortName: "Steward",
                     badge: "Ending 3 / 5 • Steward",
                     title: "Mighty Steward and Organizer of Egypt",
                     desc: "You excelled in granaries, planning, and state order. Egypt endured the famine under your hand, while family bonds stayed more formal and guarded."
                 },
                 strict: {
                     code: "strict",
+                    shortName: "Stern Ruler",
                     badge: "Ending 4 / 5 • Stern Ruler",
                     title: "Stern Governor Without Easy Forgiveness",
                     desc: "You kept control and authority firmly in hand, yet old grievances and strict terms left distance between you and your kin."
                 },
                 desert: {
                     code: "desert",
+                    shortName: "Desert Road",
                     badge: "Ending 5 / 5 • Desert Road",
                     title: "A Hard Road Across the Desert",
                     desc: "Trials, missteps, or harshness left deep marks along the way. The story shows how demanding it is to journey from the pit to reconciliation."
@@ -1364,6 +1608,7 @@ HTML_CONTENT = """
     };
 
     let lang = "sk";
+    let activeLobbyTab = "lobby";
     let selectedMode = "balanced";
     let stats = { wisdom: 10, faith: 10, rule: 10 };
     let currentIndex = 0;
@@ -1373,6 +1618,7 @@ HTML_CONTENT = """
     let audioCtx = null;
     let timerInterval = null;
     let timeLeft = QUESTION_TIME_LIMIT;
+    let lastResolvedEnding = null;
 
     let saveData = loadSaveData();
 
@@ -1400,6 +1646,7 @@ HTML_CONTENT = """
         saveData = { bestScore: 0, unlockedEndings: [] };
         persistSaveData();
         updateSaveBanner();
+        renderEndingsShelf();
         playTone(300, 0.08);
     }
 
@@ -1408,6 +1655,48 @@ HTML_CONTENT = """
         const totalEndings = Object.keys(tr.endings).length;
         document.getElementById("save-summary-text").innerText =
             tr.saveFormat(saveData.bestScore, saveData.unlockedEndings.length, totalEndings);
+    }
+
+    function renderEndingsShelf() {
+        const tr = t();
+        const shelf = document.getElementById("endings-shelf");
+        shelf.innerHTML = "";
+
+        Object.values(tr.endings).forEach(endObj => {
+            const unlocked = saveData.unlockedEndings.includes(endObj.code);
+            const chip = document.createElement("span");
+            chip.className = `ending-chip ${unlocked ? "unlocked" : ""}`;
+            chip.innerText = unlocked ? `✓ ${endObj.shortName}` : `• ${tr.lockedLabel}`;
+            shelf.appendChild(chip);
+        });
+    }
+
+    function renderShortChapters() {
+        const tr = t();
+        const list = document.getElementById("chapters-list");
+        list.innerHTML = "";
+
+        tr.shortChapters.forEach(ch => {
+            const card = document.createElement("div");
+            card.className = "chapter-card";
+            card.innerHTML = `
+                <h3 class="chapter-card-title">${ch.title}</h3>
+                <p class="chapter-card-body">${ch.text}</p>
+            `;
+            list.appendChild(card);
+        });
+    }
+
+    function switchLobbyTab(tabName) {
+        stopSpeech();
+        playTone(500, 0.06);
+        activeLobbyTab = tabName;
+
+        document.getElementById("tab-lobby").classList.toggle("active", tabName === "lobby");
+        document.getElementById("tab-chapters").classList.toggle("active", tabName === "chapters");
+
+        document.getElementById("lobby-main-view").classList.toggle("hidden", tabName !== "lobby");
+        document.getElementById("lobby-chapters-view").classList.toggle("hidden", tabName !== "chapters");
     }
 
     function playTone(freq = 520, duration = 0.07) {
@@ -1548,8 +1837,21 @@ HTML_CONTENT = """
         document.getElementById("btn-sound").innerText = soundEnabled ? tr.soundOn : tr.soundOff;
         document.getElementById("ui-title").innerText = tr.title;
         document.getElementById("ui-lead").innerText = tr.lead;
+        document.getElementById("tab-lobby").innerText = tr.tabLobby;
+        document.getElementById("tab-chapters").innerText = tr.tabChapters;
+        document.getElementById("ui-btn-start-from-chapters").innerText = tr.btnStartFromChapters;
+
+        document.getElementById("guide-w-title").innerText = tr.guideWTitle;
+        document.getElementById("guide-w-desc").innerText = tr.guideWDesc;
+        document.getElementById("guide-f-title").innerText = tr.guideFTitle;
+        document.getElementById("guide-f-desc").innerText = tr.guideFDesc;
+        document.getElementById("guide-r-title").innerText = tr.guideRTitle;
+        document.getElementById("guide-r-desc").innerText = tr.guideRDesc;
+
         document.getElementById("btn-reset-save").innerText = tr.btnResetSave;
         updateSaveBanner();
+        renderEndingsShelf();
+        renderShortChapters();
 
         document.getElementById("ui-audio-title").innerText = tr.audioTitle;
         document.getElementById("ui-btn-listen").innerText = tr.btnListen;
@@ -1578,6 +1880,7 @@ HTML_CONTENT = """
         document.getElementById("end-lbl-faith").innerText = tr.lblFaith;
         document.getElementById("end-lbl-rule").innerText = tr.lblRule;
         document.getElementById("ui-summary-heading").innerText = tr.summaryHeading;
+        document.getElementById("ui-btn-copy").innerText = tr.btnCopy;
         document.getElementById("ui-btn-restart").innerText = tr.btnRestart;
         document.getElementById("ui-btn-lobby-end").innerText = tr.btnLobbyEnd;
     }
@@ -1637,8 +1940,9 @@ HTML_CONTENT = """
         currentIndex = 0;
         history = [];
         pendingNextIndex = null;
+        lastResolvedEnding = null;
 
-        document.getElementById("lobby-screen").classList.add("hidden");
+        document.getElementById("lobby-shell").classList.add("hidden");
         document.getElementById("end-screen").classList.add("hidden");
         document.getElementById("game-screen").classList.remove("hidden");
         document.getElementById("feedback-panel").classList.add("hidden");
@@ -1653,9 +1957,11 @@ HTML_CONTENT = """
         clearTimer();
         playTone(420, 0.06);
         updateSaveBanner();
+        renderEndingsShelf();
         document.getElementById("game-screen").classList.add("hidden");
         document.getElementById("end-screen").classList.add("hidden");
-        document.getElementById("lobby-screen").classList.remove("hidden");
+        document.getElementById("lobby-shell").classList.remove("hidden");
+        switchLobbyTab(activeLobbyTab);
     }
 
     function updateStatsUI() {
@@ -1769,12 +2075,14 @@ HTML_CONTENT = """
         const tr = t();
         document.getElementById("game-screen").classList.add("hidden");
         document.getElementById("end-screen").classList.remove("hidden");
+        document.getElementById("copy-status").innerText = "";
 
         document.getElementById("end-wisdom").innerText = stats.wisdom;
         document.getElementById("end-faith").innerText = stats.faith;
         document.getElementById("end-rule").innerText = stats.rule;
 
         const ending = resolveEnding(tr);
+        lastResolvedEnding = ending;
         document.getElementById("ending-badge").innerText = ending.badge;
         document.getElementById("ending-title").innerText = ending.title;
         document.getElementById("ending-desc").innerText = ending.desc;
@@ -1788,6 +2096,7 @@ HTML_CONTENT = """
         }
         persistSaveData();
         updateSaveBanner();
+        renderEndingsShelf();
 
         const listEl = document.getElementById("history-list");
         listEl.innerHTML = "";
@@ -1809,6 +2118,24 @@ HTML_CONTENT = """
             li.innerHTML = `<strong>${idx + 1}. ${q.chapter}:</strong> ${choiceText} <span style="color: var(--gold);">(${deltas || "0"})</span>`;
             listEl.appendChild(li);
         });
+    }
+
+    function copyResultSummary() {
+        const tr = t();
+        const endingTitle = lastResolvedEnding ? lastResolvedEnding.title : document.getElementById("ending-title").innerText;
+        const total = stats.wisdom + stats.faith + stats.rule;
+        const text = `${tr.title} — ${endingTitle} | ${tr.lblWisdom}: ${stats.wisdom}, ${tr.lblFaith}: ${stats.faith}, ${tr.lblRule}: ${stats.rule} (${total})`;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+                playTone(680, 0.07);
+                document.getElementById("copy-status").innerText = tr.copiedMsg;
+            }).catch(() => {
+                document.getElementById("copy-status").innerText = tr.copyFallbackMsg;
+            });
+        } else {
+            document.getElementById("copy-status").innerText = tr.copyFallbackMsg;
+        }
     }
 
     document.addEventListener("keydown", (e) => {
