@@ -80,8 +80,66 @@ HTML_CONTENT = """
             text-align: center;
             color: var(--text-muted);
             line-height: 1.6;
-            margin: 0 auto 24px;
-            max-width: 600px;
+            margin: 0 auto 22px;
+            max-width: 620px;
+        }
+
+        .audio-panel {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 24px;
+        }
+
+        .audio-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .audio-title {
+            font-weight: 700;
+            color: var(--gold-bright);
+            font-size: 1rem;
+        }
+
+        .audio-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-audio {
+            background: rgba(230, 184, 92, 0.16);
+            color: var(--gold-bright);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 7px 13px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-audio:hover {
+            background: var(--gold);
+            color: #120e08;
+        }
+
+        .brief-text {
+            margin: 0;
+            font-size: 0.94rem;
+            line-height: 1.6;
+            color: var(--sand);
+        }
+
+        .audio-status {
+            margin-top: 8px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
         }
 
         .mode-grid {
@@ -313,6 +371,20 @@ HTML_CONTENT = """
             Vitaj v lobby. Prejdi 10 kľúčových situácií zo života Jozefa – od žiarlivosti bratov v Kanaáne, cez väzenie v Egypte a výklad snov až po odpustenie rodine.
         </p>
 
+        <div class="audio-panel">
+            <div class="audio-header">
+                <div class="audio-title">Pred hraním si vypočuj text</div>
+                <div class="audio-controls">
+                    <button type="button" class="btn-audio" onclick="playSummarySpeech()">Vypočuť text</button>
+                    <button type="button" class="btn-audio" onclick="stopSpeech()">Zastaviť</button>
+                </div>
+            </div>
+            <p id="summary-text" class="brief-text">
+                Bratia žiarlia na Jozefa pre otcovu priazeň a sny, hodia ho do jamy a predajú do Egypta. Tam ho neprávom uväznia, no on vyloží sny spoluväzňom aj faraónovi. Faraón ho urobí správcom Egypta, kde počas hladomoru preverí prichádzajúcich bratov a napokon im odpustí, aby zachránil celú rodinu.
+            </p>
+            <div id="audio-status" class="audio-status">Klikni na „Vypočuť text“ pre hlasové načítanie zhrnutia.</div>
+        </div>
+
         <div class="mode-grid">
             <div class="mode-card active" data-mode="balanced" onclick="selectMode('balanced', this)">
                 <div class="mode-title">Zlatý stred</div>
@@ -510,6 +582,43 @@ HTML_CONTENT = """
         }
     ];
 
+    function playSummarySpeech() {
+        const statusEl = document.getElementById("audio-status");
+        const text = document.getElementById("summary-text").innerText;
+
+        if (!("speechSynthesis" in window)) {
+            statusEl.innerText = "Tvoj prehliadač nepodporuje hlasové čítanie – prečítaj si text vyššie.";
+            return;
+        }
+
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "sk-SK";
+        utterance.rate = 0.98;
+
+        utterance.onstart = () => {
+            statusEl.innerText = "Čítam text...";
+        };
+        utterance.onend = () => {
+            statusEl.innerText = "Čítanie dokončené.";
+        };
+        utterance.onerror = () => {
+            statusEl.innerText = "Nepodarilo sa spustiť hlasové čítanie.";
+        };
+
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function stopSpeech() {
+        if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+        }
+        const statusEl = document.getElementById("audio-status");
+        if (statusEl) {
+            statusEl.innerText = "Čítanie zastavené.";
+        }
+    }
+
     function selectMode(modeKey, element) {
         selectedMode = modeKey;
         document.querySelectorAll(".mode-card").forEach(card => card.classList.remove("active"));
@@ -517,6 +626,7 @@ HTML_CONTENT = """
     }
 
     function startGame() {
+        stopSpeech();
         stats = { ...modes[selectedMode] };
         currentIndex = 0;
 
@@ -529,6 +639,7 @@ HTML_CONTENT = """
     }
 
     function backToLobby() {
+        stopSpeech();
         document.getElementById("game-screen").classList.add("hidden");
         document.getElementById("end-screen").classList.add("hidden");
         document.getElementById("lobby-screen").classList.remove("hidden");
