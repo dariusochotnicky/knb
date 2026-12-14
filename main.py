@@ -1,10 +1,39 @@
+import json
+from pathlib import Path
+from typing import Literal
+
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel
 
 app = FastAPI(title="Jozef: Cesta z jamy na trón")
 
-SUBMITTED_RUNS: list[dict] = []
+SCORES_FILE = Path(__file__).resolve().parent / "scores.json"
+MEMORY_SCORES: list[dict] = []
+
+
+def load_persisted_scores() -> list[dict]:
+    if not SCORES_FILE.exists():
+        return list(MEMORY_SCORES)
+    try:
+        data = json.loads(SCORES_FILE.read_text(encoding="utf-8"))
+        if isinstance(data, list):
+            return data
+    except Exception:
+        pass
+    return list(MEMORY_SCORES)
+
+
+def save_persisted_score(record: dict) -> list[dict]:
+    records = load_persisted_scores()
+    records.append(record)
+    records = records[-100:]
+    try:
+        SCORES_FILE.write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        MEMORY_SCORES.clear()
+        MEMORY_SCORES.extend(records)
+    return records
 
 
 class ScoreSubmission(BaseModel):
@@ -15,7 +44,7 @@ class ScoreSubmission(BaseModel):
     faith: int
     rule: int
     total_score: int
-    language: str = "sk"
+    language: Literal["sk", "en"] = "sk"
 
 
 HTML_CONTENT = """
@@ -296,6 +325,7 @@ HTML_CONTENT = """
 
         .audio-controls {
             display: flex;
+            flex-wrap: wrap;
             gap: 10px;
         }
 
@@ -305,15 +335,16 @@ HTML_CONTENT = """
             border: 1px solid var(--border);
             border-radius: 9px;
             padding: 8px 15px;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s ease;
         }
 
-        .btn-audio:hover {
+        .btn-audio:hover, .btn-audio.playing {
             background: var(--gold);
             color: #120e08;
+            border-color: var(--gold-bright);
         }
 
         .brief-text {
@@ -357,7 +388,7 @@ HTML_CONTENT = """
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
             gap: 15px;
-            margin-bottom: 28px;
+            margin-bottom: 24px;
         }
 
         .mode-card {
@@ -397,6 +428,47 @@ HTML_CONTENT = """
             line-height: 1.48;
         }
 
+        .server-board-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(230, 184, 92, 0.18);
+            border-radius: 14px;
+            padding: 16px 18px;
+            margin-bottom: 24px;
+        }
+
+        .server-board-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            margin: 0 0 10px;
+        }
+
+        .server-runs-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 0.87rem;
+            color: var(--text-muted);
+        }
+
+        .chapters-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 18px;
+            margin-bottom: 18px;
+        }
+
         .chapters-list {
             display: flex;
             flex-direction: column;
@@ -412,6 +484,11 @@ HTML_CONTENT = """
             padding: 22px 24px;
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
             transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .chapter-card.reading {
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 0 1px var(--gold-bright), 0 12px 30px rgba(0, 0, 0, 0.45);
         }
 
         .chapter-card:hover {
@@ -812,6 +889,11 @@ HTML_CONTENT = """
             margin-bottom: 22px;
         }
 
+        .weak-box {
+            border-color: rgba(217, 83, 79, 0.45);
+            background: rgba(217, 83, 79, 0.06);
+        }
+
         .summary-heading {
             font-size: 0.95rem;
             font-weight: 700;
@@ -933,8 +1015,13 @@ HTML_CONTENT = """
                 </div>
                 <div class="mode-card" data-mode="timed" onclick="selectMode('timed', this)">
                     <div id="mode-timed-title" class="mode-title">Rýchly dvor faraóna</div>
-                    <div id="mode-timed-desc" class="mode-desc">20 sekúnd na každú otázku – rozhoduj sa pod tlakom času.</div>
+                    <div id="mode-timed-desc" class="mode-desc">15 sekúnd na každú otázku – rozhoduj sa pod tlakom času.</div>
                 </div>
+            </div>
+
+            <div class="server-board-box">
+                <div id="ui-server-board-title" class="server-board-title">Posledné výsledky na serveri</div>
+                <ul id="server-runs-list" class="server-runs-list"></ul>
             </div>
 
             <button type="button" id="ui-btn-start" class="btn-primary" onclick="startGame('story')">Vstúpiť do príbehu</button>
@@ -942,6 +1029,13 @@ HTML_CONTENT = """
 
         <!-- TAB 2: SKRÁTENÉ KAPITOLY -->
         <div id="lobby-chapters-view" class="hidden">
+            <div class="chapters-toolbar">
+                <div class="audio-controls">
+                    <button type="button" id="ui-btn-play-all" class="btn-audio" onclick="playAllChapters()">Prehrať celý príbeh</button>
+                    <button type="button" id="ui-btn-stop-all" class="btn-audio" onclick="stopSpeech()">Zastaviť čítanie</button>
+                </div>
+                <span id="chapters-read-status" class="audio-status" style="margin-top: 0;"></span>
+            </div>
             <div id="chapters-list" class="chapters-list"></div>
             <button type="button" id="ui-btn-start-from-chapters" class="btn-primary" onclick="startGame('story')">Prejsť na hru</button>
         </div>
@@ -951,7 +1045,7 @@ HTML_CONTENT = """
             <div class="exam-info-box">
                 <h3 id="exam-info-title" class="exam-info-title">Skúšobná písomka (60 s na otázku)</h3>
                 <p id="exam-info-desc" class="exam-info-text">
-                    Každá otázka má časový limit 60 sekúnd, aby si mal pokoj na premyslenie ako na bežnej písomke. Na konci dostaneš percentuálnu úspešnosť, hodnotenie, prehľad bodov a odpovedí.
+                    Každá otázka má časový limit 60 sekúnd ako na bežnej písomke, možnosti sú zamiešané a okrem situačných otázok obsahuje aj priame otázky na mená, miesta a sny. Na konci uvidíš úspešnosť, hodnotenie aj slabšie miesta na zopakovanie.
                 </p>
             </div>
             <button type="button" id="ui-btn-start-exam" class="btn-primary" onclick="startGame('exam')">Spustiť skúšobnú písomku</button>
@@ -1035,6 +1129,11 @@ HTML_CONTENT = """
             </div>
         </div>
 
+        <div id="weak-spots-box" class="summary-box weak-box hidden">
+            <div id="ui-weak-heading" class="summary-heading">Slabšie miesta na zopakovanie</div>
+            <ul id="weak-spots-list" class="history-list"></ul>
+        </div>
+
         <div class="summary-box">
             <div id="ui-summary-heading" class="summary-heading">Prehľad tvojich rozhodnutí</div>
             <ul id="history-list" class="history-list"></ul>
@@ -1044,14 +1143,14 @@ HTML_CONTENT = """
         <button type="button" id="ui-btn-copy" class="btn-secondary" onclick="copyResultSummary()">Skopírovať výsledok</button>
         <button type="button" id="ui-btn-restart" class="btn-primary" onclick="restartCurrentSession()">Hrať znova</button>
         <div class="secondary-row">
-            <button type="button" id="ui-btn-lobby-end" class="link-btn" onclick="backToLobby()">Zmeniť režim v lobby</button>
+            <button type="button" id="ui-btn-lobby-end" class="link-btn" onclick="backToLobby()">Späť do lobby</button>
         </div>
     </div>
 </div>
 
 <script>
-    const STORAGE_KEY = "jozef_game_save_v2";
-    const STORY_TIMED_LIMIT = 20;
+    const STORAGE_KEY = "jozef_game_save_v3";
+    const STORY_TIMED_LIMIT = 15;
     const EXAM_TIME_LIMIT = 60;
 
     const modes = {
@@ -1070,18 +1169,26 @@ HTML_CONTENT = """
             tabChapters: "Prečítať skrátené kapitoly",
             tabExam: "Skúšobná písomka",
             btnListenChapter: "Vypočuť kapitolu",
+            btnStopChapter: "Zastaviť",
+            btnPlayAll: "Prehrať celý príbeh",
+            btnStopAll: "Zastaviť čítanie",
             btnStartFromChapters: "Prejsť na hru",
+            serverBoardTitle: "Posledné výsledky na serveri",
+            serverBoardEmpty: "Zatiaľ nie sú uložené žiadne výsledky na serveri.",
+            serverBoardItem: (item) => `${item.ending_title} (${item.mode}) — ${item.total_score} b.`,
             examInfoTitle: "Skúšobná písomka (60 s na otázku)",
-            examInfoDesc: "Každá otázka má časový limit 60 sekúnd, aby si mal priestor na premyslenie ako na bežnej písomke. Na konci uvidíš percentuálnu úspešnosť, hodnotenie, skóre a rozbor každej otázky.",
+            examInfoDesc: "Každá otázka má časový limit 60 sekúnd ako na bežnej písomke, poradie odpovedí sa mieša a okrem príbehových situácií obsahuje aj faktografické otázky na mená, miesta a sny. Na konci uvidíš úspešnosť, hodnotenie a slabšie miesta.",
             btnStartExam: "Spustiť skúšobnú písomku",
             examModeLabel: "Skúšobná písomka (60 s / otázka)",
             examEndTop: "Výsledok skúšobnej písomky",
             examAccuracyLabel: (pct, strongCount, totalCount) => `Úspešnosť: ${pct}% (${strongCount}/${totalCount} najlepších odpovedí)`,
+            weakHeading: "Slabšie miesta na zopakovanie",
+            recommendedChoicePrefix: "Odporúčaná možnosť",
             examGrades: [
-                { minPct: 85, grade: "Výborný (1)", title: "Istý prehľad v príbehu Jozefa", desc: "S prehľadom si zvládol kľúčové situácie od jamy v Kanaáne až po odpustenie v Egypte." },
-                { minPct: 65, grade: "Chválitebný (2)", title: "Dobrá znalosť dejových zvratov", desc: "Väčšinu situácií si vyhodnotil presne; ešte pár detailov ti pomôže k stopercentnému výsledku." },
-                { minPct: 45, grade: "Dobrý (3)", title: "Pevný základ, priestor na zlepšenie", desc: "Hlavnú líniu príbehu poznáš, oplatí sa ešte prejsť skrátené kapitoly a detaily motivácií." },
-                { minPct: 0, grade: "Potrebuje zopakovanie", title: "Oplatí sa zopakovať kapitoly", desc: "Prečítaj si skrátené kapitoly v lobby a vyskúšaj písomku znova – nabudúce bude skóre vyššie." }
+                { minPct: 85, grade: "Výborný (1)", title: "Istý prehľad v príbehu Jozefa", desc: "S prehľadom si zvládol kľúčové situácie aj fakty od jamy v Kanaáne až po odpustenie v Egypte." },
+                { minPct: 65, grade: "Chválitebný (2)", title: "Dobrá znalosť dejových zvratov", desc: "Väčšinu otázok si zvládol presne; pozri si zvýraznené miesta na zopakovanie." },
+                { minPct: 45, grade: "Dobrý (3)", title: "Pevný základ, priestor na zlepšenie", desc: "Hlavnú líniu príbehu poznáš, oplatí sa ešte prejsť skrátené kapitoly a detaily." },
+                { minPct: 0, grade: "Potrebuje zopakovanie", title: "Oplatí sa zopakovať kapitoly", desc: "Prečítaj si skrátené kapitoly v lobby a vyskúšaj písomku znova – nabudúce bude výsledok lepší." }
             ],
             guideWTitle: "Múdrosť",
             guideWDesc: "Rozvaha, výklad snov, obozretnosť a cit pre situáciu.",
@@ -1098,6 +1205,7 @@ HTML_CONTENT = """
             audioIdle: "Klikni na „Vypočuť text“ pri úvode alebo pri ktorejkoľvek kapitole.",
             audioSpeaking: "Čítam text...",
             audioChapterSpeaking: (title) => `Čítam: ${title}...`,
+            audioAllChaptersDone: "Celý príbeh kapitol bol prečítaný.",
             audioDone: "Čítanie dokončené.",
             audioStopped: "Čítanie zastavené.",
             audioUnsupported: "Tvoj prehliadač nepodporuje hlasové čítanie – prečítaj si text vyššie.",
@@ -1109,7 +1217,7 @@ HTML_CONTENT = """
             modeHardTitle: "Tvrdá skúška",
             modeHardDesc: "Náročnejší začiatok (Múdrosť 5, Viera 5, Správa 5).",
             modeTimedTitle: "Rýchly dvor faraóna",
-            modeTimedDesc: "20 sekúnd na každú otázku – rozhoduj sa pod tlakom času.",
+            modeTimedDesc: "15 sekúnd na každú otázku – rozhoduj sa pod tlakom času.",
             btnStart: "Vstúpiť do príbehu",
             stepFormat: (cur, total) => `Otázka ${cur} / ${total}`,
             lblWisdom: "Múdrosť",
@@ -1432,6 +1540,83 @@ HTML_CONTENT = """
                     ]
                 }
             ],
+            examExtraQuestions: [
+                {
+                    chapter: "Genezis 37 • Fakty",
+                    question: "Kde bratia chytili Jozefa a hodili ho do jamy skôr, než ho predali obchodníkom?",
+                    story: "Jozef išiel skontrolovať svojich bratov, ktorí pásli stáda mimo domova.",
+                    choices: [
+                        {
+                            text: "Pri Dótane, kam sa presunuli s ovcami.",
+                            wisdom: 10, faith: 6, rule: 6,
+                            ref: "Genezis 37, 17–28",
+                            note: "Správne – bratia odišli zo Sychemu až do Dótanu."
+                        },
+                        {
+                            text: "Priamo v egyptskom Memfise pri Níle.",
+                            wisdom: -5, faith: 0, rule: -4,
+                            ref: "Genezis 37, 17–28",
+                            note: "Vtedy bol Jozef ešte v Kanaáne, nie v Egypte."
+                        },
+                        {
+                            text: "V Betleheme počas návratu z Egypta.",
+                            wisdom: -5, faith: 0, rule: -4,
+                            ref: "Genezis 37, 17–28",
+                            note: "Nie – udalosť sa odohrala pri Dótane."
+                        }
+                    ]
+                },
+                {
+                    chapter: "Genezis 41 • Fakty",
+                    question: "Čo znamenali faraónove sny o siedmich tučných a siedmich vychudnutých kravách a klasoch?",
+                    story: "Faraón hľadal výklad dvoch snov s rovnakým posolstvom.",
+                    choices: [
+                        {
+                            text: "Sedem rokov veľkej hojnosti a po nich sedem rokov ťažkého hladomoru.",
+                            wisdom: 12, faith: 8, rule: 10,
+                            ref: "Genezis 41, 25–32",
+                            note: "Správne – oba sny upozorňovali na ten istý sled siedmich dobrých a siedmich zlých rokov."
+                        },
+                        {
+                            text: "Sedem rokov vojny s Kanaánom a sedem rokov mieru.",
+                            wisdom: -6, faith: 0, rule: -5,
+                            ref: "Genezis 41, 25–32",
+                            note: "Nie – sny sa týkali úrody a hladomoru."
+                        },
+                        {
+                            text: "Okamžitý koniec sucha už nasledujúci deň.",
+                            wisdom: -6, faith: 0, rule: -5,
+                            ref: "Genezis 41, 25–32",
+                            note: "Nie – išlo o sedemročné obdobia."
+                        }
+                    ]
+                },
+                {
+                    chapter: "Genezis 42–44 • Fakty",
+                    question: "Ktorého brata žiadal Jozef priviesť do Egypta a v čom skryl svoj strieborný pohár?",
+                    story: "Jozef chcel overiť bratov pri ich návrate po obilie.",
+                    choices: [
+                        {
+                            text: "Najmladšieho Benjamína; pohár dal ukryť do jeho vreca.",
+                            wisdom: 12, faith: 6, rule: 8,
+                            ref: "Genezis 42, 15–20; 44, 1–12",
+                            note: "Správne – Benjamín bol najmladším Jakubovým synom a strieborný pohár sa našiel v jeho vreci."
+                        },
+                        {
+                            text: "Najstaršieho Rúbena; pohár ukryl do paláca na dvore.",
+                            wisdom: -6, faith: 0, rule: -4,
+                            ref: "Genezis 44, 1–12",
+                            note: "Nie – skúška sa sústredila na najmladšieho Benjamína."
+                        },
+                        {
+                            text: "Otca Jakuba; pohár dal do sedla prvého oslíka.",
+                            wisdom: -6, faith: 0, rule: -4,
+                            ref: "Genezis 44, 1–12",
+                            note: "Nie – išlo o Benjamína a jeho vrece."
+                        }
+                    ]
+                }
+            ],
             endings: {
                 savior: {
                     code: "savior",
@@ -1483,16 +1668,24 @@ HTML_CONTENT = """
             tabChapters: "Read Shortened Chapters",
             tabExam: "Practice Test",
             btnListenChapter: "Listen to chapter",
+            btnStopChapter: "Stop",
+            btnPlayAll: "Play full story",
+            btnStopAll: "Stop reading",
             btnStartFromChapters: "Go to Game",
+            serverBoardTitle: "Recent Server Results",
+            serverBoardEmpty: "No server results recorded yet.",
+            serverBoardItem: (item) => `${item.ending_title} (${item.mode}) — ${item.total_score} pts`,
             examInfoTitle: "Practice Test (60s per question)",
-            examInfoDesc: "Each question gives you 60 seconds to think through your answer like a normal classroom test. At the end you get a percentage score, rating, stats, and question breakdown.",
+            examInfoDesc: "Each question gives you 60 seconds like a normal test, choices are shuffled, and factual questions on names, places, and dreams are included alongside story moments. At the end you see accuracy, grade, and weaker spots to review.",
             btnStartExam: "Start Practice Test",
             examModeLabel: "Practice Test (60s / question)",
             examEndTop: "Practice Test Result",
             examAccuracyLabel: (pct, strongCount, totalCount) => `Accuracy: ${pct}% (${strongCount}/${totalCount} top answers)`,
+            weakHeading: "Weaker Spots to Review",
+            recommendedChoicePrefix: "Recommended choice",
             examGrades: [
-                { minPct: 85, grade: "A (Excellent)", title: "Strong Command of Joseph's Story", desc: "You handled key moments smoothly from the pit in Canaan to forgiveness in Egypt." },
-                { minPct: 65, grade: "B (Good)", title: "Solid Grasp of Key Turns", desc: "Most choices hit the mark; a few details will bring you to top marks." },
+                { minPct: 85, grade: "A (Excellent)", title: "Strong Command of Joseph's Story", desc: "You handled key moments and facts smoothly from the pit in Canaan to forgiveness in Egypt." },
+                { minPct: 65, grade: "B (Good)", title: "Solid Grasp of Key Turns", desc: "Most questions hit the mark; check the highlighted review spots below." },
                 { minPct: 45, grade: "C (Fair)", title: "Working Foundation, Room to Grow", desc: "You know the main arc – reviewing the shortened chapters will sharpen your details." },
                 { minPct: 0, grade: "Review Needed", title: "Worth Another Read Through the Chapters", desc: "Read the shortened chapters in the lobby and try the test again for a higher score." }
             ],
@@ -1511,6 +1704,7 @@ HTML_CONTENT = """
             audioIdle: "Click “Listen to text” on the summary or on any chapter.",
             audioSpeaking: "Reading text...",
             audioChapterSpeaking: (title) => `Reading: ${title}...`,
+            audioAllChaptersDone: "All chapters have been read.",
             audioDone: "Reading finished.",
             audioStopped: "Reading stopped.",
             audioUnsupported: "Your browser does not support speech synthesis – read the text above.",
@@ -1522,7 +1716,7 @@ HTML_CONTENT = """
             modeHardTitle: "Harsh Trial",
             modeHardDesc: "Tougher start (Wisdom 5, Faith 5, Rule 5).",
             modeTimedTitle: "Pharaoh's Swift Court",
-            modeTimedDesc: "20 seconds per question – decide under time pressure.",
+            modeTimedDesc: "15 seconds per question – decide under time pressure.",
             btnStart: "Enter the Story",
             stepFormat: (cur, total) => `Question ${cur} / ${total}`,
             lblWisdom: "Wisdom",
@@ -1845,6 +2039,83 @@ HTML_CONTENT = """
                     ]
                 }
             ],
+            examExtraQuestions: [
+                {
+                    chapter: "Genesis 37 • Facts",
+                    question: "Where did the brothers seize Joseph and throw him into a pit before selling him to traders?",
+                    story: "Joseph went to check on his brothers herding flocks away from home.",
+                    choices: [
+                        {
+                            text: "At Dothan, where they had moved with the flocks.",
+                            wisdom: 10, faith: 6, rule: 6,
+                            ref: "Genesis 37:17–28",
+                            note: "Correct – the brothers had moved on from Shechem to Dothan."
+                        },
+                        {
+                            text: "In Egyptian Memphis along the Nile.",
+                            wisdom: -5, faith: 0, rule: -4,
+                            ref: "Genesis 37:17–28",
+                            note: "Joseph was still in Canaan at that point, not Egypt."
+                        },
+                        {
+                            text: "In Bethlehem on the return trip from Egypt.",
+                            wisdom: -5, faith: 0, rule: -4,
+                            ref: "Genesis 37:17–28",
+                            note: "Not quite – the event took place at Dothan."
+                        }
+                    ]
+                },
+                {
+                    chapter: "Genesis 41 • Facts",
+                    question: "What did Pharaoh's dreams of seven fat cows and seven thin cows, and grain heads, signify?",
+                    story: "Pharaoh sought the meaning of two dreams carrying one shared message.",
+                    choices: [
+                        {
+                            text: "Seven years of great plenty followed by seven years of severe famine.",
+                            wisdom: 12, faith: 8, rule: 10,
+                            ref: "Genesis 41:25–32",
+                            note: "Correct – both dreams pointed to seven abundant years followed by seven famine years."
+                        },
+                        {
+                            text: "Seven years of war with Canaan followed by seven years of peace.",
+                            wisdom: -6, faith: 0, rule: -5,
+                            ref: "Genesis 41:25–32",
+                            note: "No – the dreams concerned harvest plenty and famine."
+                        },
+                        {
+                            text: "An immediate end to drought the very next morning.",
+                            wisdom: -6, faith: 0, rule: -5,
+                            ref: "Genesis 41:25–32",
+                            note: "No – the dreams foretold seven-year periods."
+                        }
+                    ]
+                },
+                {
+                    chapter: "Genesis 42–44 • Facts",
+                    question: "Which brother did Joseph require them to bring to Egypt, and where was his silver cup hidden?",
+                    story: "Joseph tested his brothers when they returned for grain.",
+                    choices: [
+                        {
+                            text: "Youngest brother Benjamin; the cup was placed inside his sack.",
+                            wisdom: 12, faith: 6, rule: 8,
+                            ref: "Genesis 42:15–20; 44:1–12",
+                            note: "Correct – Benjamin was Jacob's youngest son and the silver cup was found in his sack."
+                        },
+                        {
+                            text: "Oldest brother Reuben; the cup was left in the palace courtyard.",
+                            wisdom: -6, faith: 0, rule: -4,
+                            ref: "Genesis 44:1–12",
+                            note: "No – the test centered on youngest brother Benjamin."
+                        },
+                        {
+                            text: "Father Jacob; the cup was tied to the lead donkey.",
+                            wisdom: -6, faith: 0, rule: -4,
+                            ref: "Genesis 44:1–12",
+                            note: "No – it involved Benjamin and his sack."
+                        }
+                    ]
+                }
+            ],
             endings: {
                 savior: {
                     code: "savior",
@@ -1894,6 +2165,7 @@ HTML_CONTENT = """
     let activeLobbyTab = "lobby";
     let selectedMode = "balanced";
     let sessionType = "story"; // "story" | "exam"
+    let activeQuestions = [];
     let stats = { wisdom: 10, faith: 10, rule: 10 };
     let currentIndex = 0;
     let history = [];
@@ -1903,6 +2175,10 @@ HTML_CONTENT = """
     let timerInterval = null;
     let timeLeft = STORY_TIMED_LIMIT;
     let lastResolvedEnding = null;
+    let readingChapterIndex = null;
+    let readingAllChapters = false;
+    let speechQueue = [];
+    let serverRecentRuns = [];
 
     let saveData = loadSaveData();
 
@@ -1961,24 +2237,60 @@ HTML_CONTENT = """
         });
     }
 
+    function renderServerRuns() {
+        const tr = t();
+        const list = document.getElementById("server-runs-list");
+        list.innerHTML = "";
+
+        if (!serverRecentRuns.length) {
+            const li = document.createElement("li");
+            li.innerText = tr.serverBoardEmpty;
+            list.appendChild(li);
+            return;
+        }
+
+        serverRecentRuns.slice().reverse().slice(0, 5).forEach(item => {
+            const li = document.createElement("li");
+            li.innerText = tr.serverBoardItem(item);
+            list.appendChild(li);
+        });
+    }
+
+    async function fetchServerRuns() {
+        try {
+            const res = await fetch("/api/scores");
+            if (res.ok) {
+                const data = await res.json();
+                if (Array.isArray(data.recent_runs)) {
+                    serverRecentRuns = data.recent_runs;
+                    renderServerRuns();
+                }
+            }
+        } catch (e) {}
+    }
+
     function renderShortChapters() {
         const tr = t();
         const list = document.getElementById("chapters-list");
         list.innerHTML = "";
 
         tr.shortChapters.forEach((ch, idx) => {
+            const isReadingThis = readingChapterIndex === idx;
             const card = document.createElement("div");
-            card.className = "chapter-card";
+            card.className = `chapter-card ${isReadingThis ? "reading" : ""}`;
 
             const parasHtml = ch.paragraphs
                 .map(p => `<p class="chapter-card-body">${p}</p>`)
                 .join("");
 
+            const btnLabel = isReadingThis ? tr.btnStopChapter : tr.btnListenChapter;
+            const btnHandler = isReadingThis ? "stopSpeech()" : `playChapterSpeech(${idx})`;
+
             card.innerHTML = `
                 <div class="chapter-card-header">
                     <h3 class="chapter-card-title">${ch.title}</h3>
                     <div class="chapter-card-actions">
-                        <button type="button" class="btn-audio" onclick="playChapterSpeech(${idx})">${tr.btnListenChapter}</button>
+                        <button type="button" class="btn-audio ${isReadingThis ? "playing" : ""}" onclick="${btnHandler}">${btnLabel}</button>
                         <span class="chapter-card-pill">${ch.pill}</span>
                     </div>
                 </div>
@@ -2000,6 +2312,10 @@ HTML_CONTENT = """
         document.getElementById("lobby-main-view").classList.toggle("hidden", tabName !== "lobby");
         document.getElementById("lobby-chapters-view").classList.toggle("hidden", tabName !== "chapters");
         document.getElementById("lobby-exam-view").classList.toggle("hidden", tabName !== "exam");
+
+        if (tabName === "lobby") {
+            fetchServerRuns();
+        }
     }
 
     function playTone(freq = 520, duration = 0.07) {
@@ -2062,7 +2378,7 @@ HTML_CONTENT = """
         timerInterval = setInterval(() => {
             timeLeft--;
             badge.innerText = `${Math.max(timeLeft, 0)}s`;
-            const urgentThreshold = sessionType === "exam" ? 10 : 5;
+            const urgentThreshold = sessionType === "exam" ? 12 : 5;
             if (timeLeft <= urgentThreshold) {
                 badge.classList.add("urgent");
                 playTone(380, 0.05);
@@ -2104,18 +2420,25 @@ HTML_CONTENT = """
         });
     }
 
-    function isStrongChoice(q, cIdx) {
-        if (cIdx === null || cIdx === undefined) return false;
-        const choice = q.choices[cIdx];
-        if (!choice) return false;
-        const net = choice.wisdom + choice.faith + choice.rule;
-        const bestNet = Math.max(...q.choices.map(c => c.wisdom + c.faith + c.rule));
-        return net === bestNet;
+    function getBestChoice(q) {
+        if (!q || !q.choices || !q.choices.length) return null;
+        return q.choices.reduce((best, cur) => {
+            const bestScore = best.wisdom + best.faith + best.rule;
+            const curScore = cur.wisdom + cur.faith + cur.rule;
+            return curScore > bestScore ? cur : best;
+        }, q.choices[0]);
+    }
+
+    function isStrongChoice(q, chosenObj) {
+        if (!chosenObj) return false;
+        const best = getBestChoice(q);
+        if (!best) return false;
+        return (chosenObj.wisdom + chosenObj.faith + chosenObj.rule) === (best.wisdom + best.faith + best.rule);
     }
 
     function handleTimeout() {
         const tr = t();
-        const q = tr.questions[currentIndex];
+        const q = activeQuestions[currentIndex];
         const penalty = { wisdom: -4, faith: -4, rule: -4 };
 
         stats.wisdom += penalty.wisdom;
@@ -2126,8 +2449,8 @@ HTML_CONTENT = """
 
         history.push({
             qIdx: currentIndex,
-            cIdx: null,
-            customText: tr.timeoutChoiceText,
+            chosenText: tr.timeoutChoiceText,
+            chosenObj: null,
             wisdom: penalty.wisdom,
             faith: penalty.faith,
             rule: penalty.rule
@@ -2141,7 +2464,7 @@ HTML_CONTENT = """
         renderDeltasBadges(penalty);
         document.getElementById("feedback-note").innerText = tr.timeoutNote;
 
-        const isLast = currentIndex + 1 >= tr.questions.length;
+        const isLast = currentIndex + 1 >= activeQuestions.length;
         document.getElementById("ui-btn-next").innerText = isLast ? tr.btnFinish : tr.btnNext;
         pendingNextIndex = currentIndex + 1;
     }
@@ -2196,10 +2519,14 @@ HTML_CONTENT = """
         document.getElementById("tab-lobby").innerText = tr.tabLobby;
         document.getElementById("tab-chapters").innerText = tr.tabChapters;
         document.getElementById("tab-exam").innerText = tr.tabExam;
+        document.getElementById("ui-btn-play-all").innerText = tr.btnPlayAll;
+        document.getElementById("ui-btn-stop-all").innerText = tr.btnStopAll;
         document.getElementById("ui-btn-start-from-chapters").innerText = tr.btnStartFromChapters;
+        document.getElementById("ui-server-board-title").innerText = tr.serverBoardTitle;
         document.getElementById("exam-info-title").innerText = tr.examInfoTitle;
         document.getElementById("exam-info-desc").innerText = tr.examInfoDesc;
         document.getElementById("ui-btn-start-exam").innerText = tr.btnStartExam;
+        document.getElementById("ui-weak-heading").innerText = tr.weakHeading;
 
         document.getElementById("guide-w-title").innerText = tr.guideWTitle;
         document.getElementById("guide-w-desc").innerText = tr.guideWDesc;
@@ -2211,6 +2538,7 @@ HTML_CONTENT = """
         document.getElementById("btn-reset-save").innerText = tr.btnResetSave;
         updateSaveBanner();
         renderEndingsGuide();
+        renderServerRuns();
         renderShortChapters();
 
         document.getElementById("ui-audio-title").innerText = tr.audioTitle;
@@ -2218,6 +2546,7 @@ HTML_CONTENT = """
         document.getElementById("ui-btn-stop").innerText = tr.btnStop;
         document.getElementById("summary-text").innerText = tr.summaryText;
         document.getElementById("audio-status").innerText = tr.audioIdle;
+        document.getElementById("chapters-read-status").innerText = tr.audioIdle;
 
         document.getElementById("mode-balanced-title").innerText = tr.modeBalancedTitle;
         document.getElementById("mode-balanced-desc").innerText = tr.modeBalancedDesc;
@@ -2244,36 +2573,70 @@ HTML_CONTENT = """
         document.getElementById("ui-btn-lobby-end").innerText = tr.btnLobbyEnd;
     }
 
-    function speakText(text, startLabel) {
-        const statusEl = document.getElementById("audio-status");
-        const tr = t();
+    function updateReadingStatus(msg) {
+        const s1 = document.getElementById("audio-status");
+        const s2 = document.getElementById("chapters-read-status");
+        if (s1) s1.innerText = msg;
+        if (s2) s2.innerText = msg;
+    }
 
+    function speakSingleUtterance(item, onCompleteItem) {
+        const tr = t();
         if (!("speechSynthesis" in window)) {
-            if (statusEl) statusEl.innerText = tr.audioUnsupported;
+            updateReadingStatus(tr.audioUnsupported);
+            readingChapterIndex = null;
+            readingAllChapters = false;
+            speechQueue = [];
+            renderShortChapters();
             return;
         }
 
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
+        const utterance = new SpeechSynthesisUtterance(item.text);
         utterance.lang = tr.speechLang;
         utterance.rate = 0.98;
 
         utterance.onstart = () => {
-            if (statusEl) statusEl.innerText = startLabel || tr.audioSpeaking;
+            updateReadingStatus(item.startLabel || tr.audioSpeaking);
         };
         utterance.onend = () => {
-            if (statusEl) statusEl.innerText = tr.audioDone;
+            if (onCompleteItem) onCompleteItem();
         };
         utterance.onerror = () => {
-            if (statusEl) statusEl.innerText = tr.audioError;
+            updateReadingStatus(tr.audioError);
+            readingChapterIndex = null;
+            readingAllChapters = false;
+            speechQueue = [];
+            renderShortChapters();
         };
 
         window.speechSynthesis.speak(utterance);
     }
 
+    function runSpeechQueue() {
+        const tr = t();
+        if (!speechQueue.length) {
+            const wasAll = readingAllChapters;
+            readingChapterIndex = null;
+            readingAllChapters = false;
+            renderShortChapters();
+            updateReadingStatus(wasAll ? tr.audioAllChaptersDone : tr.audioDone);
+            return;
+        }
+
+        const current = speechQueue.shift();
+        readingChapterIndex = typeof current.chapterIdx === "number" ? current.chapterIdx : null;
+        renderShortChapters();
+
+        speakSingleUtterance(current, () => {
+            runSpeechQueue();
+        });
+    }
+
     function playSummarySpeech() {
+        stopSpeech(false);
         const text = document.getElementById("summary-text").innerText;
-        speakText(text, t().audioSpeaking);
+        speechQueue = [{ text, startLabel: t().audioSpeaking, chapterIdx: null }];
+        runSpeechQueue();
     }
 
     function playChapterSpeech(chapterIdx) {
@@ -2281,18 +2644,39 @@ HTML_CONTENT = """
         const tr = t();
         const ch = tr.shortChapters[chapterIdx];
         if (!ch) return;
-        const fullText = `${ch.title}. ${ch.paragraphs.join(" ")}`;
-        switchLobbyTab("lobby");
-        speakText(fullText, tr.audioChapterSpeaking(ch.pill));
+        stopSpeech(false);
+        readingAllChapters = false;
+        speechQueue = [{
+            text: `${ch.title}. ${ch.paragraphs.join(" ")}`,
+            startLabel: tr.audioChapterSpeaking(ch.pill),
+            chapterIdx
+        }];
+        runSpeechQueue();
     }
 
-    function stopSpeech() {
+    function playAllChapters() {
+        playTone(600, 0.07);
+        const tr = t();
+        stopSpeech(false);
+        readingAllChapters = true;
+        speechQueue = tr.shortChapters.map((ch, idx) => ({
+            text: `${ch.title}. ${ch.paragraphs.join(" ")}`,
+            startLabel: tr.audioChapterSpeaking(ch.pill),
+            chapterIdx: idx
+        }));
+        runSpeechQueue();
+    }
+
+    function stopSpeech(showStoppedStatus = true) {
+        speechQueue = [];
+        readingChapterIndex = null;
+        readingAllChapters = false;
         if ("speechSynthesis" in window) {
             window.speechSynthesis.cancel();
         }
-        const statusEl = document.getElementById("audio-status");
-        if (statusEl) {
-            statusEl.innerText = t().audioStopped;
+        renderShortChapters();
+        if (showStoppedStatus) {
+            updateReadingStatus(t().audioStopped);
         }
     }
 
@@ -2303,12 +2687,42 @@ HTML_CONTENT = """
         element.classList.add("active");
     }
 
+    function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function buildSessionQuestions(tr, type) {
+        if (type === "exam") {
+            const pool = tr.questions.concat(tr.examExtraQuestions || []);
+            return shuffleArray(pool).map(q => ({
+                chapter: q.chapter,
+                question: q.question,
+                story: q.story,
+                choices: shuffleArray(q.choices)
+            }));
+        }
+        return tr.questions.map(q => ({
+            chapter: q.chapter,
+            question: q.question,
+            story: q.story,
+            choices: q.choices.slice()
+        }));
+    }
+
     function startGame(type = "story") {
-        stopSpeech();
+        stopSpeech(false);
         clearTimer();
         playTone(660, 0.09);
 
+        const tr = t();
         sessionType = type;
+        activeQuestions = buildSessionQuestions(tr, type);
+
         const m = type === "exam" ? modes.balanced : modes[selectedMode];
         stats = { wisdom: m.wisdom, faith: m.faith, rule: m.rule };
         currentIndex = 0;
@@ -2331,7 +2745,7 @@ HTML_CONTENT = """
     }
 
     function backToLobby() {
-        stopSpeech();
+        stopSpeech(false);
         clearTimer();
         playTone(420, 0.06);
         updateSaveBanner();
@@ -2349,16 +2763,15 @@ HTML_CONTENT = """
     }
 
     function renderQuestion() {
-        const qs = t().questions;
-        if (currentIndex >= qs.length) {
+        if (currentIndex >= activeQuestions.length) {
             showEnding();
             return;
         }
 
-        const q = qs[currentIndex];
+        const q = activeQuestions[currentIndex];
         document.getElementById("chapter-badge").innerText = q.chapter;
-        document.getElementById("step-text").innerText = t().stepFormat(currentIndex + 1, qs.length);
-        document.getElementById("progress-bar").style.width = `${((currentIndex + 1) / qs.length) * 100}%`;
+        document.getElementById("step-text").innerText = t().stepFormat(currentIndex + 1, activeQuestions.length);
+        document.getElementById("progress-bar").style.width = `${((currentIndex + 1) / activeQuestions.length) * 100}%`;
         document.getElementById("question-heading").innerText = q.question;
         document.getElementById("story-text").innerText = q.story;
 
@@ -2384,7 +2797,7 @@ HTML_CONTENT = """
         playTone(580, 0.07);
 
         const tr = t();
-        const q = tr.questions[qIdx];
+        const q = activeQuestions[qIdx];
         const choice = q.choices[cIdx];
 
         stats.wisdom += choice.wisdom;
@@ -2394,7 +2807,8 @@ HTML_CONTENT = """
 
         history.push({
             qIdx,
-            cIdx,
+            chosenText: choice.text,
+            chosenObj: choice,
             wisdom: choice.wisdom,
             faith: choice.faith,
             rule: choice.rule
@@ -2408,7 +2822,7 @@ HTML_CONTENT = """
         renderDeltasBadges(choice);
         document.getElementById("feedback-note").innerText = choice.note;
 
-        const isLast = qIdx + 1 >= tr.questions.length;
+        const isLast = qIdx + 1 >= activeQuestions.length;
         document.getElementById("ui-btn-next").innerText = isLast ? tr.btnFinish : tr.btnNext;
         pendingNextIndex = qIdx + 1;
     }
@@ -2423,7 +2837,7 @@ HTML_CONTENT = """
     function resolveEnding(tr) {
         const total = stats.wisdom + stats.faith + stats.rule;
         const lastEntry = history[history.length - 1];
-        const forgaveAtEnd = lastEntry && lastEntry.cIdx === 0;
+        const forgaveAtEnd = Boolean(lastEntry && lastEntry.chosenObj && lastEntry.chosenObj.faith >= 14);
 
         if (total >= 125 && stats.faith >= 50 && forgaveAtEnd) {
             return tr.endings.savior;
@@ -2441,14 +2855,25 @@ HTML_CONTENT = """
     }
 
     function resolveExamResult(tr) {
-        const totalQuestions = tr.questions.length;
+        const totalQuestions = activeQuestions.length;
         let strongCount = 0;
+        const weakItems = [];
+
         history.forEach(entry => {
-            const q = tr.questions[entry.qIdx];
-            if (q && isStrongChoice(q, entry.cIdx)) {
+            const q = activeQuestions[entry.qIdx];
+            if (!q) return;
+            if (isStrongChoice(q, entry.chosenObj)) {
                 strongCount++;
+            } else {
+                const best = getBestChoice(q);
+                weakItems.push({
+                    chapter: q.chapter,
+                    question: q.question,
+                    bestText: best ? best.text : ""
+                });
             }
         });
+
         const pct = Math.round((strongCount / Math.max(totalQuestions, 1)) * 100);
         const gradeObj = tr.examGrades.find(g => pct >= g.minPct) || tr.examGrades[tr.examGrades.length - 1];
 
@@ -2456,19 +2881,46 @@ HTML_CONTENT = """
             pct,
             strongCount,
             totalQuestions,
+            weakItems,
             badge: gradeObj.grade,
             title: gradeObj.title,
             desc: `${gradeObj.desc} (${tr.examAccuracyLabel(pct, strongCount, totalQuestions)})`
         };
     }
 
+    function renderWeakSpots(tr, weakItems) {
+        const box = document.getElementById("weak-spots-box");
+        const list = document.getElementById("weak-spots-list");
+        list.innerHTML = "";
+
+        if (sessionType !== "exam" || !weakItems || !weakItems.length) {
+            box.classList.add("hidden");
+            return;
+        }
+
+        box.classList.remove("hidden");
+        weakItems.forEach(item => {
+            const li = document.createElement("li");
+            li.className = "history-item";
+            li.innerHTML = `<strong>${item.chapter}:</strong> ${item.question} — <span style="color: var(--positive);">${tr.recommendedChoicePrefix}: ${item.bestText}</span>`;
+            list.appendChild(li);
+        });
+    }
+
     async function syncScoreToBackend(payload) {
         try {
-            await fetch("/api/scores", {
+            const res = await fetch("/api/scores", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(payload)
             });
+            if (res.ok) {
+                const data = await res.json();
+                if (Array.isArray(data.recent_runs)) {
+                    serverRecentRuns = data.recent_runs;
+                    renderServerRuns();
+                }
+            }
         } catch (e) {}
     }
 
@@ -2496,6 +2948,7 @@ HTML_CONTENT = """
             document.getElementById("ending-badge").innerText = examRes.badge;
             document.getElementById("ending-title").innerText = examRes.title;
             document.getElementById("ending-desc").innerText = examRes.desc;
+            renderWeakSpots(tr, examRes.weakItems);
         } else {
             const ending = resolveEnding(tr);
             lastResolvedEnding = ending;
@@ -2503,6 +2956,7 @@ HTML_CONTENT = """
             document.getElementById("ending-badge").innerText = ending.badge;
             document.getElementById("ending-title").innerText = ending.title;
             document.getElementById("ending-desc").innerText = ending.desc;
+            renderWeakSpots(tr, []);
 
             if (totalScore > saveData.bestScore) {
                 saveData.bestScore = totalScore;
@@ -2530,10 +2984,8 @@ HTML_CONTENT = """
         listEl.innerHTML = "";
 
         history.forEach((entry, idx) => {
-            const q = tr.questions[entry.qIdx];
-            const choiceText = entry.cIdx !== null && entry.cIdx !== undefined
-                ? q.choices[entry.cIdx].text
-                : entry.customText;
+            const q = activeQuestions[entry.qIdx];
+            const choiceText = entry.chosenText || "";
 
             const deltas = [
                 formatDelta(tr.lblWisdom, entry.wisdom),
@@ -2576,7 +3028,7 @@ HTML_CONTENT = """
 
         if (choicesVisible && ["1", "2", "3"].includes(e.key)) {
             const idx = parseInt(e.key, 10) - 1;
-            const q = t().questions[currentIndex];
+            const q = activeQuestions[currentIndex];
             if (q && q.choices[idx]) {
                 e.preventDefault();
                 handleChoice(currentIndex, idx);
@@ -2588,6 +3040,7 @@ HTML_CONTENT = """
     });
 
     applyStaticTranslations();
+    fetchServerRuns();
 </script>
 
 </body>
@@ -2602,16 +3055,33 @@ async def serve_game():
 
 @app.get("/api/game-data")
 async def get_game_data():
+    records = load_persisted_scores()
     return {
         "chapters": ["Genesis 37", "Genesis 39-40", "Genesis 41", "Genesis 42-44", "Genesis 45-50"],
-        "story_timed_limit_seconds": 20,
+        "story_timed_limit_seconds": 15,
         "exam_time_limit_seconds": 60,
-        "submitted_runs_count": len(SUBMITTED_RUNS),
+        "submitted_runs_count": len(records),
+    }
+
+
+@app.get("/api/scores")
+async def list_scores():
+    records = load_persisted_scores()
+    return {
+        "total_runs": len(records),
+        "recent_runs": records[-10:],
     }
 
 
 @app.post("/api/scores")
 async def submit_score(submission: ScoreSubmission):
     record = submission.model_dump()
-    SUBMITTED_RUNS.append(record)
-    return JSONResponse(status_code=201, content={"status": "saved", "total_runs": len(SUBMITTED_RUNS)})
+    records = save_persisted_score(record)
+    return JSONResponse(
+        status_code=201,
+        content={
+            "status": "saved",
+            "total_runs": len(records),
+            "recent_runs": records[-10:],
+        },
+    )
