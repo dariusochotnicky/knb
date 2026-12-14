@@ -1,4 +1,4 @@
-const STORAGE_KEY = "jozef_game_save_v9";
+const STORAGE_KEY = "jozef_game_save_v10";
 const STORY_TIMED_LIMIT = 15;
 const EXAM_TIME_LIMIT = 60;
 
@@ -25,24 +25,46 @@ const MAP_LOCATIONS = [
             jacob: { sk: "Jakub tu mal Jozefa najradšej a dlho smútil nad jeho stratou.", en: "Jacob cherished Joseph most here and grieved deeply over his loss." },
             brothers: { sk: "Bratia tu cítili rastúcu žiarlivosť a neskôr sa odtiaľ vydali po obilie.", en: "The brothers felt growing jealousy here and later set out from here for grain." }
         },
-        miniEvent: {
-            badge: { sk: "Minievent • Kanaán", en: "Mini-Event • Canaan" },
-            title: { sk: "Rozhovor o snoch pri rodinnom ohni", en: "Talking Over Dreams by the Campfire" },
-            story: {
-                sk: "Pred odchodom za bratmi sa ťa otec pýta, ako upokojiť napätie doma po tvojich snoch.",
-                en: "Before you head out to your brothers, your father asks how to ease tension at home after your dreams."
-            },
-            choices: [
-                {
-                    text: { sk: "Povedať, že sny necháš na Boží čas a neurýchľuješ spory.", en: "Say you leave dreams to God's timing and won't force arguments." },
-                    outcome: { sk: "Otec prikyvuje a napätie v tábore aspoň na chvíľu poľaví.", en: "Your father nods and tension in camp eases for the moment." }
+        miniEvents: [
+            {
+                id: "home_1",
+                badge: { sk: "Minievent • Kanaán", en: "Mini-Event • Canaan" },
+                title: { sk: "Rozhovor o snoch pri rodinnom ohni", en: "Talking Over Dreams by the Campfire" },
+                story: {
+                    sk: "Pred odchodom za bratmi sa ťa otec pýta, ako upokojiť napätie doma po tvojich snoch.",
+                    en: "Before you head out to your brothers, your father asks how to ease tension at home after your dreams."
                 },
-                {
-                    text: { sk: "Trvať na tom, že bratia musia uznať význam tvojich snov hneď.", en: "Insist your brothers must acknowledge your dreams right now." },
-                    outcome: { sk: "Starší bratia sa stiahnu ešte chladnejšie bokom.", en: "Your older brothers pull back even more coldly." }
-                }
-            ]
-        }
+                choices: [
+                    {
+                        text: { sk: "Povedať, že sny necháš na Boží čas a neurýchľuješ spory.", en: "Say you leave dreams to God's timing and won't force arguments." },
+                        outcome: { sk: "Otec prikyvuje a napätie v tábore aspoň na chvíľu poľaví.", en: "Your father nods and tension in camp eases for the moment." }
+                    },
+                    {
+                        text: { sk: "Trvať na tom, že bratia musia uznať význam tvojich snov hneď.", en: "Insist your brothers must acknowledge your dreams right now." },
+                        outcome: { sk: "Starší bratia sa stiahnu ešte chladnejšie bokom.", en: "Your older brothers pull back even more coldly." }
+                    }
+                ]
+            },
+            {
+                id: "home_2",
+                badge: { sk: "Minievent • Kanaán", en: "Mini-Event • Canaan" },
+                title: { sk: "Rozhodnutie o druhej ceste do Egypta", en: "Deciding on the Second Journey to Egypt" },
+                story: {
+                    sk: "Zásoby obilia doma klesajú, no egyptský správca žiada, aby s bratmi prišiel aj najmladší Benjamín.",
+                    en: "Grain stores at home are running low, yet Egypt's governor demands youngest brother Benjamin accompany them."
+                },
+                choices: [
+                    {
+                        text: { sk: "Júda sa zaručí vlastným životom za Benjamínov bezpečný návrat.", en: "Judah pledges his own life for Benjamin's safe return." },
+                        outcome: { sk: "Jakub napokon súhlasí a požehná synom na cestu s darmi.", en: "Jacob finally agrees and blesses his sons for the trip with gifts." }
+                    },
+                    {
+                        text: { sk: "Odkladať cestu, kým sa neminú posledné zrná v stanoch.", en: "Delay the trip until the very last grain in the tents runs out." },
+                        outcome: { sk: "Odklad len zväčšuje hlad a rodina aj tak musí vyraziť.", en: "Delay only deepens hunger, and the family must set out anyway." }
+                    }
+                ]
+            }
+        ]
     },
     {
         id: "dothan",
@@ -59,24 +81,46 @@ const MAP_LOCATIONS = [
             jacob: { sk: "Jakub sa o tom dozvedel len cez zakrvavený Jozefov plášť.", en: "Jacob learned of it only through Joseph's blood-stained coat." },
             brothers: { sk: "Bratia tu vykonali zradu, ktorú si neskôr vyčítali v Egypte.", en: "The brothers committed the betrayal here that weighed on them later in Egypt." }
         },
-        miniEvent: {
-            badge: { sk: "Minievent • Dótan", en: "Mini-Event • Dothan" },
-            title: { sk: "Karavána na ceste do Egypta", en: "Caravan on the Road to Egypt" },
-            story: {
-                sk: "Na obzore sa objavia obchodníci a ty stojíš pred rozhodnutím, ako prijať zmenu osudu.",
-                en: "Merchants appear on the horizon as you face a sudden shift in your path."
-            },
-            choices: [
-                {
-                    text: { sk: "Zachovať pokoj a dôveru, že ťa Boh neopustí ani v cudzine.", en: "Keep composure and trust that God will not leave you abroad." },
-                    outcome: { sk: "Aj na ťažkej ceste si udržíš jasnú myseľ.", en: "Even on a hard road you keep a clear mind." }
+        miniEvents: [
+            {
+                id: "dothan_1",
+                badge: { sk: "Minievent • Dótan", en: "Mini-Event • Dothan" },
+                title: { sk: "Karavána na ceste do Egypta", en: "Caravan on the Road to Egypt" },
+                story: {
+                    sk: "Na obzore sa objavia obchodníci a ty stojíš pred rozhodnutím, ako prijať zmenu osudu.",
+                    en: "Merchants appear on the horizon as you face a sudden shift in your path."
                 },
-                {
-                    text: { sk: "Zatvrdnúť voči každému, koho na ceste stretneš.", en: "Harden yourself against everyone you meet along the way." },
-                    outcome: { sk: "Zatrpknutosť ti sťažuje nadviazať spoľahlivé vzťahy.", en: "Bitterness makes it harder to build trust." }
-                }
-            ]
-        }
+                choices: [
+                    {
+                        text: { sk: "Zachovať pokoj a dôveru, že ťa Boh neopustí ani v cudzine.", en: "Keep composure and trust that God will not leave you abroad." },
+                        outcome: { sk: "Aj na ťažkej ceste si udržíš jasnú myseľ.", en: "Even on a hard road you keep a clear mind." }
+                    },
+                    {
+                        text: { sk: "Zatvrdnúť voči každému, koho na ceste stretneš.", en: "Harden yourself against everyone you meet along the way." },
+                        outcome: { sk: "Zatrpknutosť ti sťažuje nadviazať spoľahlivé vzťahy.", en: "Bitterness makes it harder to build trust." }
+                    }
+                ]
+            },
+            {
+                id: "dothan_2",
+                badge: { sk: "Minievent • Dótan", en: "Mini-Event • Dothan" },
+                title: { sk: "Rúbenov návrh pri prázdnej cisterne", en: "Reuben's Proposal at the Empty Cistern" },
+                story: {
+                    sk: "Niektorí bratia chcú Jozefa zabiť, no Rúben navrhne hodiť ho bez preliatia krvi do prázdnej jamy.",
+                    en: "Some brothers want to kill Joseph, while Reuben urges throwing him into an empty cistern without shedding blood."
+                },
+                choices: [
+                    {
+                        text: { sk: "Zastaviť krviprelievanie a hľadať cestu, ako ho neskôr vyslobodiť.", en: "Halt bloodshed and look for a way to rescue him later." },
+                        outcome: { sk: "Jozef ostáva nažive, hoci ho neskôr predajú karaváne.", en: "Joseph survives, though he is soon sold to the passing caravan." }
+                    },
+                    {
+                        text: { sk: "Nechávať rozhodnutie len na najprudkejších z bratov.", en: "Leave the decision solely to the fiercest among the brothers." },
+                        outcome: { sk: "Hnev by viedol k nenapraviteľnému činu.", en: "Anger would have led to an irreversible tragedy." }
+                    }
+                ]
+            }
+        ]
     },
     {
         id: "potiphar",
@@ -93,24 +137,46 @@ const MAP_LOCATIONS = [
             jacob: { sk: "Jakub vtedy veril, že Jozef je už dávno mŕtvy.", en: "Jacob believed at this time that Joseph was already dead." },
             brothers: { sk: "Bratia zatiaľ netušili, že Jozef žije v egyptskej domácnosti.", en: "The brothers had no idea Joseph was alive in an Egyptian household." }
         },
-        miniEvent: {
-            badge: { sk: "Minievent • Putifarov dom", en: "Mini-Event • Potiphar's House" },
-            title: { sk: "Skúška dôvery pri správe domu", en: "Test of Trust in Household Stewardship" },
-            story: {
-                sk: "Putifar ti zveril kľúče a zásoby domu. Ako nastavíš pravidlá pre služobníctvo?",
-                en: "Potiphar entrusts keys and household stores to you. How do you set rules for the staff?"
-            },
-            choices: [
-                {
-                    text: { sk: "Jasné záznamy, spravodlivosť a žiadne skratky na úkor domu.", en: "Clear records, fairness, and no shortcuts at the house's expense." },
-                    outcome: { sk: "Dom prosperuje a tvoja spoľahlivosť je neprehliadnuteľná.", en: "The household thrives and your reliability stands out." }
+        miniEvents: [
+            {
+                id: "potiphar_1",
+                badge: { sk: "Minievent • Putifarov dom", en: "Mini-Event • Potiphar's House" },
+                title: { sk: "Skúška dôvery pri správe domu", en: "Test of Trust in Household Stewardship" },
+                story: {
+                    sk: "Putifar ti zveril kľúče a zásoby domu. Ako nastavíš pravidlá pre služobníctvo?",
+                    en: "Potiphar entrusts keys and household stores to you. How do you set rules for the staff?"
                 },
-                {
-                    text: { sk: "Prílišná prísanosť bez vysvetlenia dôvodov.", en: "Strictness without explaining why rules matter." },
-                    outcome: { sk: "Poradie funguje, ale ľudia pracujú len zo strachu.", en: "Order holds, though people work only out of fear." }
-                }
-            ]
-        }
+                choices: [
+                    {
+                        text: { sk: "Jasné záznamy, spravodlivosť a žiadne skratky na úkor domu.", en: "Clear records, fairness, and no shortcuts at the house's expense." },
+                        outcome: { sk: "Dom prosperuje a tvoja spoľahlivosť je neprehliadnuteľná.", en: "The household thrives and your reliability stands out." }
+                    },
+                    {
+                        text: { sk: "Prílišná prísnosť bez vysvetlenia dôvodov.", en: "Strictness without explaining why rules matter." },
+                        outcome: { sk: "Poriadok funguje, ale ľudia pracujú len zo strachu.", en: "Order holds, though people work only out of fear." }
+                    }
+                ]
+            },
+            {
+                id: "potiphar_2",
+                badge: { sk: "Minievent • Putifarov dom", en: "Mini-Event • Potiphar's House" },
+                title: { sk: "Verné svedomie pred krivým obvinením", en: "Clear Conscience Before False Accusation" },
+                story: {
+                    sk: "Aj keď vieš, že odmietnutie prinesie pomstu a väzenie, ostávaš verný svojmu pánovi a Bohu.",
+                    en: "Even knowing refusal will bring retaliation and prison, you stay faithful to your master and God."
+                },
+                choices: [
+                    {
+                        text: { sk: "Zachovať čisté svedomie bez ohľadu na stratu postavenia.", en: "Keep a clean conscience regardless of losing your post." },
+                        outcome: { sk: "Končíš vo väzení, no aj tam si získaš rešpekt veliteľa.", en: "You end up in prison, yet even there you earn the warden's trust." }
+                    },
+                    {
+                        text: { sk: "Hľadať výhovorky, ktoré by zakryli pravdu.", en: "Look for excuses that blur the truth." },
+                        outcome: { sk: "Kompromis so svedomím by oslabil tvoju vnútornú silu.", en: "Compromising conscience would weaken your inner strength." }
+                    }
+                ]
+            }
+        ]
     },
     {
         id: "prison_court",
@@ -127,24 +193,46 @@ const MAP_LOCATIONS = [
             jacob: { sk: "Jakub neskôr prišiel do Egypta a opäť objal Jozefa.", en: "Jacob later traveled to Egypt and embraced Joseph once more." },
             brothers: { sk: "Bratia sa neskôr poklonili pred týmto mocným správcom Egypta.", en: "The brothers later bowed down before this powerful ruler of Egypt." }
         },
-        miniEvent: {
-            badge: { sk: "Minievent • Faraónov dvor", en: "Mini-Event • Pharaoh's Court" },
-            title: { sk: "Pred faraónom po dvoch rokoch čakania", en: "Before Pharaoh After Two Years of Waiting" },
-            story: {
-                sk: "Faraón sa pýta, či naozaj dokážeš vyložiť jeho sny o siedmich kravách a klasoch.",
-                en: "Pharaoh asks whether you can truly interpret his dreams of seven cows and grain heads."
-            },
-            choices: [
-                {
-                    text: { sk: "Priznáš, že pravý výklad dáva Boh, a ponúkneš jasný význam.", en: "Credit God with true interpretation and give a clear meaning." },
-                    outcome: { sk: "Faraón ocení tvoju úprimnosť aj rozvahu.", en: "Pharaoh values both your candor and composure." }
+        miniEvents: [
+            {
+                id: "prison_1",
+                badge: { sk: "Minievent • Faraónov dvor", en: "Mini-Event • Pharaoh's Court" },
+                title: { sk: "Pred faraónom po dvoch rokoch čakania", en: "Before Pharaoh After Two Years of Waiting" },
+                story: {
+                    sk: "Faraón sa pýta, či naozaj dokážeš vyložiť jeho sny o siedmich kravách a klasoch.",
+                    en: "Pharaoh asks whether you can truly interpret his dreams of seven cows and grain heads."
                 },
-                {
-                    text: { sk: "Pripíšeš úspech len vlastnému talentu a skúsenostiam.", en: "Credit only your own skill and experience." },
-                    outcome: { sk: "Výklad je presný, no chýba mu pokora pred panovníkom.", en: "The interpretation is sound, yet lacks humility before the king." }
-                }
-            ]
-        }
+                choices: [
+                    {
+                        text: { sk: "Priznáš, že pravý výklad dáva Boh, a ponúkneš jasný význam.", en: "Credit God with true interpretation and give a clear meaning." },
+                        outcome: { sk: "Faraón ocení tvoju úprimnosť aj rozvahu.", en: "Pharaoh values both your candor and composure." }
+                    },
+                    {
+                        text: { sk: "Pripíšeš úspech len vlastnému talentu a skúsenostiam.", en: "Credit only your own skill and experience." },
+                        outcome: { sk: "Výklad je presný, no chýba mu pokora pred panovníkom.", en: "The interpretation is sound, yet lacks humility before the king." }
+                    }
+                ]
+            },
+            {
+                id: "prison_2",
+                badge: { sk: "Minievent • Kráľovské väzenie", en: "Mini-Event • Royal Prison" },
+                title: { sk: "Všímavosť voči smutným spoluväzňom", en: "Noticing Troubled Fellow Prisoners" },
+                story: {
+                    sk: "Ráno si všimneš, že faraónov čašník a pekár sú skľúčení po nočných snoch.",
+                    en: "In the morning you notice Pharaoh's cupbearer and baker looking downcast after nightly dreams."
+                },
+                choices: [
+                    {
+                        text: { sk: "Prihovoriť sa im, vypočuť ich a poctivo vyložiť oba sny.", en: "Speak kindly to them, listen, and honestly interpret both dreams." },
+                        outcome: { sk: "Práve tento krok ti o dva roky otvorí dvere k faraónovi.", en: "This very step opens Pharaoh's doors to you two years later." }
+                    },
+                    {
+                        text: { sk: "Starať sa len o seba a nezaoberať sa cudzími starosťami.", en: "Focus only on yourself and ignore others' troubles." },
+                        outcome: { sk: "Nikto na dvore by sa o tvojom dare nedozvedel.", en: "No one at court would ever learn of your gift." }
+                    }
+                ]
+            }
+        ]
     },
     {
         id: "granaries",
@@ -161,24 +249,46 @@ const MAP_LOCATIONS = [
             jacob: { sk: "Jakub poslal synov po obilie a napokon sa presťahoval do Egypta.", en: "Jacob sent his sons for grain and eventually moved his household to Egypt." },
             brothers: { sk: "Bratia tu zažili stretnutie so správcom, Júda ponúkol seba a nastalo zmierenie.", en: "The brothers faced the governor here, Judah offered himself, and reconciliation followed." }
         },
-        miniEvent: {
-            badge: { sk: "Minievent • Sýpky", en: "Mini-Event • Granaries" },
-            title: { sk: "Rozdeľovanie zásob v čase hladomoru", en: "Distributing Grain During Famine" },
-            story: {
-                sk: "Pred sýpkami stoja ľudia z rôznych krajín, ktorí prosia o obilie pre svoje rodiny.",
-                en: "People from nearby lands stand before the granaries seeking grain for their families."
-            },
-            choices: [
-                {
-                    text: { sk: "Rozdeľovať obilie spravodlivo a s dohľadom nad dlhodobými zásobami.", en: "Distribute grain fairly while guarding long-term reserves." },
-                    outcome: { sk: "Zásoby vydržia dlhšie a pomoc sa dostane ku kľúčovým rodinám.", en: "Reserves last longer and relief reaches families in need." }
+        miniEvents: [
+            {
+                id: "granaries_1",
+                badge: { sk: "Minievent • Sýpky", en: "Mini-Event • Granaries" },
+                title: { sk: "Rozdeľovanie zásob v čase hladomoru", en: "Distributing Grain During Famine" },
+                story: {
+                    sk: "Pred sýpkami stoja ľudia z rôznych krajín, ktorí prosia o obilie pre svoje rodiny.",
+                    en: "People from nearby lands stand before the granaries seeking grain for their families."
                 },
-                {
-                    text: { sk: "Vydať obilie bez evidencie všetkým naraz.", en: "Hand out grain without tracking to everyone at once." },
-                    outcome: { sk: "Okamžitá úľava, ale zásoby by sa minuli príliš rýchlo.", en: "Immediate relief, yet reserves would run low too fast." }
-                }
-            ]
-        }
+                choices: [
+                    {
+                        text: { sk: "Rozdeľovať obilie spravodlivo a s dohľadom nad dlhodobými zásobami.", en: "Distribute grain fairly while guarding long-term reserves." },
+                        outcome: { sk: "Zásoby vydržia dlhšie a pomoc sa dostane ku kľúčovým rodinám.", en: "Reserves last longer and relief reaches families in need." }
+                    },
+                    {
+                        text: { sk: "Vydať obilie bez evidencie všetkým naraz.", en: "Hand out grain without tracking to everyone at once." },
+                        outcome: { sk: "Okamžitá úľava, ale zásoby by sa minuli príliš rýchlo.", en: "Immediate relief, yet reserves would run low too fast." }
+                    }
+                ]
+            },
+            {
+                id: "granaries_2",
+                badge: { sk: "Minievent • Sýpky", en: "Mini-Event • Granaries" },
+                title: { sk: "Skúška so strieborným pohárom a zmierenie", en: "The Silver Cup Test and Reconciliation" },
+                story: {
+                    sk: "Bratia sa vrátili so strieborným pohárom nájdeným u Benjamína a Júda prosí za starého otca.",
+                    en: "The brothers return after the silver cup is found with Benjamin, and Judah pleads for their aging father."
+                },
+                choices: [
+                    {
+                        text: { sk: "Ukončiť skúšku, dať sa bratom poznať a objať ich s odpustením.", en: "End the test, reveal yourself, and embrace them with forgiveness." },
+                        outcome: { sk: "Slzy zmierenia spoja rozdelenú rodinu do nového začiatku.", en: "Tears of reconciliation unite the divided family for a new start." }
+                    },
+                    {
+                        text: { sk: "Ponechať si masku prísneho cudzinca ešte dlhší čas.", en: "Keep the mask of a stern stranger even longer." },
+                        outcome: { sk: "Zbytočný strach by len predĺžil bolesť otca Jakuba.", en: "Needless fear would only prolong father Jacob's sorrow." }
+                    }
+                ]
+            }
+        ]
     }
 ];
 
@@ -247,8 +357,11 @@ const i18n = {
         playerPrefix: "Hráč",
         defaultPlayerName: "Anonym",
         fpCharPrefix: "Postava",
+        fpExploredFormat: (done, total) => `Preskúmané udalosti: ${done} / ${total}`,
+        fpEventCounterFormat: (cur, total) => `Udalosť ${cur} / ${total}`,
         fpMoveHint: "Pohyb: Šípky / WASD alebo klik na miesto na mape",
         btnExploreLoc: "Preskúmať miesto",
+        btnNextEvent: "Ďalší minievent",
         btnReadLoc: "Vypočuť miesto",
         btnListenChapter: "Vypočuť kapitolu",
         btnStopChapter: "Zastaviť",
@@ -256,12 +369,23 @@ const i18n = {
         btnStopAll: "Zastaviť čítanie",
         btnStartFromChapters: "Prejsť na hru",
         serverBoardTitle: "Posledné výsledky na serveri",
-        serverBoardEmpty: "Zatiaľ nie sú uložené žiadne výsledky na serveri.",
-        serverBoardItem: (item) => `${item.player_name || "Anonym"} — ${item.ending_title} (${item.mode}) — ${item.total_score} b.`,
-        examInfoTitle: "Skúšobná písomka z kapitol o Jozefovi (60 s na otázku)",
-        examInfoDesc: "Klasická testová písomka z kapitol Genezis 37 a 39–50. Na každú otázku máš 60 sekúnd, poradie odpovedí sa vždy náhodne premieša a na konci uvidíš úspešnosť, známku a prehľad otázok na zopakovanie.",
+        filterAll: "Všetko",
+        filterStory: "Príbeh",
+        filterExam: "Písomka",
+        badgeStory: "Príbeh",
+        badgeExam: "Písomka",
+        serverBoardEmpty: "Zatiaľ nie sú uložené žiadne výsledky pre tento filter.",
+        serverBoardItem: (item) => {
+            const isExam = item.ending_code === "exam_result" || String(item.mode || "").includes("exam");
+            const scoreLabel = isExam ? `${item.total_score}% (${item.wisdom}/${item.faith})` : `${item.total_score} b.`;
+            return `${item.player_name || "Anonym"} — ${item.ending_title} — ${scoreLabel}`;
+        },
+        examInfoTitle: "Skúšobná písomka z kapitol o Jozefovi (12 otázok • 60 s na otázku)",
+        examInfoDesc: "Rozšírená testová písomka z kapitol Genezis 37 a 39–50. Na každú otázku máš 60 sekúnd, poradie otázok aj odpovedí sa vždy premieša a na konci si môžeš jedným klikom zopakovať len nesprávne otázky.",
         btnStartExam: "Spustiť skúšobnú písomku",
+        btnRetryWrong: "Precvičiť len nesprávne otázky",
         examModeLabel: "Písomka Jozef (60 s / otázka)",
+        examRetryModeLabel: "Oprava nesprávnych otázok",
         examEndTop: "Výsledok skúšobnej písomky",
         examScoreSummary: (pct, correctCount, totalCount) => `Správne odpovede: ${correctCount}/${totalCount} (${pct}%)`,
         examAccuracyLabel: (pct, correctCount, totalCount) => `Úspešnosť: ${pct}% (${correctCount}/${totalCount} správne)`,
@@ -324,8 +448,8 @@ const i18n = {
         btnLobbyEnd: "Späť do lobby",
         soundOn: "Zvuk: ON",
         soundOff: "Zvuk: OFF",
-        saveFormat: (bestScore, unlockedCount, totalEndings) =>
-            `Najlepšie skóre: ${bestScore} • Odomknuté konce: ${unlockedCount} / ${totalEndings}`,
+        saveFormat: (bestScore, bestExamPct, unlockedCount, totalEndings) =>
+            `Najlepšie skóre príbehu: ${bestScore} b. • Najlepšia písomka: ${bestExamPct}% • Konce: ${unlockedCount} / ${totalEndings}`,
         btnResetSave: "Vymazať uložený postup",
         timeoutChoiceText: "Vypršal čas – nestihol si odpovedať v časovom limite.",
         timeoutRef: "Časový limit",
@@ -377,7 +501,7 @@ const i18n = {
             {
                 chapter: "Genezis 37 • Otázka 1",
                 question: "Po tom, čo si vyrozprával sny o snopoch a nebeských telesách, bratia ťa podozrievajú z túžby vládnuť. Ako na to zareaguješ?",
-                story: "V dome v Kanaáne cítíš, že bratia sa na teba pozerajú s čoraz väčšou nedôverou a otec si všíma ich napätie.",
+                story: "V dome v Kanaáne cítiš, že bratia sa na teba pozerajú s čoraz väčšou nedôverou a otec si všíma ich napätie.",
                 choices: [
                     { text: "Dodáš, že kým sa sny nenaplnia, nech ťa berú ako najmladšieho člena rodiny, nie ako panovníka.", wisdom: 9, faith: 6, rule: 0, ref: "Genezis 37, 5–11", note: "Uznanie súčasného postavenia v rodine zmierňuje okamžitý výbuch, hoci napätie pretrváva." },
                     { text: "Zopakuješ sny ešte dôraznejšie, aby si dokázal, že majú pravdu.", wisdom: -5, faith: 2, rule: 0, ref: "Genezis 37, 8–10", note: "Ďalšie zdôrazňovanie snov iba prehlbuje odpor starších bratov." },
@@ -497,6 +621,16 @@ const i18n = {
                 ]
             },
             {
+                chapter: "Genezis 37 • Predaj Jozefa",
+                question: "Za koľko strieborných predali bratia Jozefa prechádzajúcim Izmaelitom / Madiáncom?",
+                story: "Bratia vytiahli Jozefa z jamy, keď okolo prechádzala karavána smerujúca do Egypta.",
+                choices: [
+                    { text: "Za dvadsať strieborných.", correct: true, ref: "Genezis 37, 28", note: "Správne – Jozefa predali za dvadsať strieborných." },
+                    { text: "Za tridsať zlatých mincí.", correct: false, ref: "Genezis 37, 28", note: "Nie – išlo o dvadsať strieborných." },
+                    { text: "Za desať strieborných.", correct: false, ref: "Genezis 37, 28", note: "Nie – správna suma je dvadsať strieborných." }
+                ]
+            },
+            {
                 chapter: "Genezis 39 • Putifarov dom",
                 question: "Kto kúpil Jozefa v Egypte a zveril mu správu svojho domu?",
                 story: "Jozef sa po príchode do Egypta dostal do domácnosti vysokého úradníka.",
@@ -514,6 +648,16 @@ const i18n = {
                     { text: "Hlavný čašník a hlavný pekár.", correct: true, ref: "Genezis 40, 1–5; 12–19", note: "Správne – išlo o hlavného čašníka a hlavného pekára." },
                     { text: "Hlavný pisár a veliteľ vojska.", correct: false, ref: "Genezis 40, 1–5", note: "Nie – boli to hlavný čašník a hlavný pekár." },
                     { text: "Správca sýpok a kráľovský lekár.", correct: false, ref: "Genezis 40, 1–5", note: "Nie – správna odpoveď je hlavný čašník a hlavný pekár." }
+                ]
+            },
+            {
+                chapter: "Genezis 40–41 • Čakanie vo väzení",
+                question: "Koľko celých rokov uplynulo odvtedy, čo bol čašník prepustený, kým si spomenul na Jozefa pred faraónom?",
+                story: "Čašník sa vrátil do svojej služby na dvore, no na prosbu Jozefa zabudol.",
+                choices: [
+                    { text: "Dva roky.", correct: true, ref: "Genezis 41, 1", note: "Správne – po dvoch rokoch mal faraón svoje sny a čašník si spomenul na Jozefa." },
+                    { text: "Sedem rokov.", correct: false, ref: "Genezis 41, 1", note: "Nie – išlo o dva roky." },
+                    { text: "Šesť mesiacov.", correct: false, ref: "Genezis 41, 1", note: "Nie – trvalo to celé dva roky." }
                 ]
             },
             {
@@ -537,6 +681,16 @@ const i18n = {
                 ]
             },
             {
+                chapter: "Genezis 41 • Sýpky a zásoby",
+                question: "Akú časť úrody počas siedmich úrodných rokov poradil Jozef ukladať do sýpok?",
+                story: "Vďaka pravidelnému odkladaniu časti úrody mal Egypt zásoby na sedem rokov hladu.",
+                choices: [
+                    { text: "Pätinu úrody (jednu pätinu).", correct: true, ref: "Genezis 41, 34", note: "Správne – Jozef navrhol ukladať pätinu úrody." },
+                    { text: "Polovicu všetkej úrody.", correct: false, ref: "Genezis 41, 34", note: "Nie – išlo o pätinu úrody." },
+                    { text: "Jednu desatinu úrody.", correct: false, ref: "Genezis 41, 34", note: "Nie – správna odpoveď je pätina úrody." }
+                ]
+            },
+            {
                 chapter: "Genezis 42–44 • Benjamín a strieborný pohár",
                 question: "Ktorý predmet dal Jozef ukryť do vreca najmladšieho brata Benjamína pri skúške bratov?",
                 story: "Po nájdení tohto predmetu sa bratia vrátili pred správcu a Júda prosil za Benjamína.",
@@ -554,6 +708,16 @@ const i18n = {
                     { text: "Júda.", correct: true, ref: "Genezis 44, 18; 33–34", note: "Správne – pred Jozefom prehovoril a ponúkol sa Júda." },
                     { text: "Rúben.", correct: false, ref: "Genezis 44, 18", note: "Nie – vtedy sa ponúkol Júda." },
                     { text: "Lévi.", correct: false, ref: "Genezis 44, 18", note: "Nie – správna odpoveď je Júda." }
+                ]
+            },
+            {
+                chapter: "Genezis 45–47 • Krajina v Egypte",
+                question: "V ktorej úrodnej časti Egypta sa usadil Jakub so svojimi synmi a stádami?",
+                story: "Faraón aj Jozef vyhradili rodine najlepšiu pastvinovú oblasť v krajine.",
+                choices: [
+                    { text: "V krajine Gesen (Góšen).", correct: true, ref: "Genezis 45, 10; 47, 1–6", note: "Správne – rodina sa usadila v krajine Gesen (Góšen)." },
+                    { text: "Na Sinajskom polostrove.", correct: false, ref: "Genezis 45, 10", note: "Nie – usadili sa v krajine Gesen (Góšen)." },
+                    { text: "V horných Tébách.", correct: false, ref: "Genezis 45, 10", note: "Nie – správna odpoveď je krajina Gesen (Góšen)." }
                 ]
             }
         ],
@@ -578,8 +742,11 @@ const i18n = {
         playerPrefix: "Player",
         defaultPlayerName: "Anonymous",
         fpCharPrefix: "Character",
+        fpExploredFormat: (done, total) => `Explored events: ${done} / ${total}`,
+        fpEventCounterFormat: (cur, total) => `Event ${cur} / ${total}`,
         fpMoveHint: "Move: Arrow keys / WASD or click a spot on the map",
         btnExploreLoc: "Explore place",
+        btnNextEvent: "Next mini-event",
         btnReadLoc: "Listen to place",
         btnListenChapter: "Listen to chapter",
         btnStopChapter: "Stop",
@@ -587,12 +754,23 @@ const i18n = {
         btnStopAll: "Stop reading",
         btnStartFromChapters: "Go to Game",
         serverBoardTitle: "Recent Server Results",
-        serverBoardEmpty: "No server results recorded yet.",
-        serverBoardItem: (item) => `${item.player_name || "Anonymous"} — ${item.ending_title} (${item.mode}) — ${item.total_score} pts`,
-        examInfoTitle: "Joseph Chapters Practice Test (60s per question)",
-        examInfoDesc: "A regular test from Genesis 37 and 39–50. Each question gives you 60 seconds, choices are shuffled on every run, and at the end you get score percentage, grade, and review items.",
+        filterAll: "All",
+        filterStory: "Story",
+        filterExam: "Test",
+        badgeStory: "Story",
+        badgeExam: "Test",
+        serverBoardEmpty: "No server results recorded for this filter yet.",
+        serverBoardItem: (item) => {
+            const isExam = item.ending_code === "exam_result" || String(item.mode || "").includes("exam");
+            const scoreLabel = isExam ? `${item.total_score}% (${item.wisdom}/${item.faith})` : `${item.total_score} pts`;
+            return `${item.player_name || "Anonymous"} — ${item.ending_title} — ${scoreLabel}`;
+        },
+        examInfoTitle: "Joseph Chapters Practice Test (12 questions • 60s per question)",
+        examInfoDesc: "An expanded test from Genesis 37 and 39–50. Each question gives you 60 seconds, questions and choices are shuffled on every run, and at the end you can retry only missed questions in one click.",
         btnStartExam: "Start Practice Test",
+        btnRetryWrong: "Retry Missed Questions Only",
         examModeLabel: "Joseph Test (60s / question)",
+        examRetryModeLabel: "Missed Questions Review",
         examEndTop: "Practice Test Result",
         examScoreSummary: (pct, correctCount, totalCount) => `Correct answers: ${correctCount}/${totalCount} (${pct}%)`,
         examAccuracyLabel: (pct, correctCount, totalCount) => `Accuracy: ${pct}% (${correctCount}/${totalCount} correct)`,
@@ -655,8 +833,8 @@ const i18n = {
         btnLobbyEnd: "Back to lobby",
         soundOn: "Sound: ON",
         soundOff: "Sound: OFF",
-        saveFormat: (bestScore, unlockedCount, totalEndings) =>
-            `Best score: ${bestScore} • Endings unlocked: ${unlockedCount} / ${totalEndings}`,
+        saveFormat: (bestScore, bestExamPct, unlockedCount, totalEndings) =>
+            `Best story score: ${bestScore} pts • Best test: ${bestExamPct}% • Endings: ${unlockedCount} / ${totalEndings}`,
         btnResetSave: "Reset saved progress",
         timeoutChoiceText: "Time ran out – no answer selected before the timer expired.",
         timeoutRef: "Time Limit",
@@ -828,6 +1006,16 @@ const i18n = {
                 ]
             },
             {
+                chapter: "Genesis 37 • Selling Joseph",
+                question: "For how many pieces of silver did the brothers sell Joseph to the passing caravan?",
+                story: "The brothers pulled Joseph up from the pit when traders passed toward Egypt.",
+                choices: [
+                    { text: "Twenty shekels of silver.", correct: true, ref: "Genesis 37:28", note: "Correct – Joseph was sold for twenty pieces of silver." },
+                    { text: "Thirty gold coins.", correct: false, ref: "Genesis 37:28", note: "No – it was twenty pieces of silver." },
+                    { text: "Ten pieces of silver.", correct: false, ref: "Genesis 37:28", note: "No – the amount was twenty pieces of silver." }
+                ]
+            },
+            {
                 chapter: "Genesis 39 • Potiphar's House",
                 question: "Who bought Joseph in Egypt and placed him in charge of his household?",
                 story: "After arriving in Egypt, Joseph entered the home of a high official.",
@@ -845,6 +1033,16 @@ const i18n = {
                     { text: "The chief cupbearer and the chief baker.", correct: true, ref: "Genesis 40:1–5; 12–19", note: "Correct – the chief cupbearer and chief baker." },
                     { text: "The chief scribe and army commander.", correct: false, ref: "Genesis 40:1–5", note: "No – they were the chief cupbearer and chief baker." },
                     { text: "The granary overseer and royal physician.", correct: false, ref: "Genesis 40:1–5", note: "No – the answer is the chief cupbearer and chief baker." }
+                ]
+            },
+            {
+                chapter: "Genesis 40–41 • Waiting in Prison",
+                question: "How many full years passed after the cupbearer's release before he remembered Joseph before Pharaoh?",
+                story: "The cupbearer returned to his post at court yet forgot Joseph's plea.",
+                choices: [
+                    { text: "Two full years.", correct: true, ref: "Genesis 41:1", note: "Correct – after two years Pharaoh dreamed and the cupbearer remembered Joseph." },
+                    { text: "Seven years.", correct: false, ref: "Genesis 41:1", note: "No – it was two full years." },
+                    { text: "Six months.", correct: false, ref: "Genesis 41:1", note: "No – two full years passed." }
                 ]
             },
             {
@@ -868,6 +1066,16 @@ const i18n = {
                 ]
             },
             {
+                chapter: "Genesis 41 • Granary Reserves",
+                question: "What fraction of the harvest did Joseph advise storing during the seven abundant years?",
+                story: "Setting aside a steady share of each harvest built reserves for seven famine years.",
+                choices: [
+                    { text: "One-fifth of the harvest.", correct: true, ref: "Genesis 41:34", note: "Correct – Joseph proposed storing one-fifth of the produce." },
+                    { text: "Half of all produce.", correct: false, ref: "Genesis 41:34", note: "No – it was one-fifth." },
+                    { text: "One-tenth of the harvest.", correct: false, ref: "Genesis 41:34", note: "No – the answer is one-fifth." }
+                ]
+            },
+            {
                 chapter: "Genesis 42–44 • Benjamin and the Silver Cup",
                 question: "Which item did Joseph have placed inside youngest brother Benjamin's sack during the test?",
                 story: "After it was found, the brothers came back before the governor and Judah pleaded for Benjamin.",
@@ -886,6 +1094,16 @@ const i18n = {
                     { text: "Reuben.", correct: false, ref: "Genesis 44:18", note: "No – Judah made that plea." },
                     { text: "Levi.", correct: false, ref: "Genesis 44:18", note: "No – the answer is Judah." }
                 ]
+            },
+            {
+                chapter: "Genesis 45–47 • Land in Egypt",
+                question: "In which fertile region of Egypt did Jacob settle with his sons and flocks?",
+                story: "Pharaoh and Joseph assigned the family prime pastureland in Egypt.",
+                choices: [
+                    { text: "The land of Goshen.", correct: true, ref: "Genesis 45:10; 47:1–6", note: "Correct – the family settled in the land of Goshen." },
+                    { text: "The Sinai peninsula.", correct: false, ref: "Genesis 45:10", note: "No – they settled in Goshen." },
+                    { text: "Upper Thebes.", correct: false, ref: "Genesis 45:10", note: "No – the answer is the land of Goshen." }
+                ]
             }
         ],
         endings: {
@@ -902,7 +1120,9 @@ let lang = "sk";
 let activeLobbyTab = "lobby";
 let selectedMode = "balanced";
 let sessionType = "story";
+let isRetryWrongSession = false;
 let activeQuestions = [];
+let lastWrongExamQuestions = [];
 let stats = { wisdom: 10, faith: 10, rule: 10 };
 let examCorrectCount = 0;
 let currentIndex = 0;
@@ -917,6 +1137,7 @@ let readingChapterIndex = null;
 let readingAllChapters = false;
 let speechQueue = [];
 let serverRecentRuns = [];
+let serverBoardFilter = "all";
 
 let selectedCharacterId = "joseph";
 let playerPos = { x: CHARACTERS.joseph.startX, y: CHARACTERS.joseph.startY };
@@ -926,21 +1147,24 @@ let isMoving = false;
 let mapAnimFrameId = null;
 let lastMapTick = 0;
 let currentLocationId = "home";
+let locationEventIndexMap = {};
 
 let saveData = loadSaveData();
 
 function loadSaveData() {
     try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return { bestScore: 0, unlockedEndings: [], playerName: "" };
+        if (!raw) return { bestScore: 0, bestExamPct: 0, unlockedEndings: [], exploredEvents: [], playerName: "" };
         const parsed = JSON.parse(raw);
         return {
             bestScore: typeof parsed.bestScore === "number" ? parsed.bestScore : 0,
+            bestExamPct: typeof parsed.bestExamPct === "number" ? parsed.bestExamPct : 0,
             unlockedEndings: Array.isArray(parsed.unlockedEndings) ? parsed.unlockedEndings : [],
+            exploredEvents: Array.isArray(parsed.exploredEvents) ? parsed.exploredEvents : [],
             playerName: typeof parsed.playerName === "string" ? parsed.playerName : ""
         };
     } catch (e) {
-        return { bestScore: 0, unlockedEndings: [], playerName: "" };
+        return { bestScore: 0, bestExamPct: 0, unlockedEndings: [], exploredEvents: [], playerName: "" };
     }
 }
 
@@ -961,10 +1185,17 @@ function getEffectivePlayerName() {
 }
 
 function resetSavedProgress() {
-    saveData = { bestScore: 0, unlockedEndings: [], playerName: saveData.playerName || "" };
+    saveData = {
+        bestScore: 0,
+        bestExamPct: 0,
+        unlockedEndings: [],
+        exploredEvents: [],
+        playerName: saveData.playerName || ""
+    };
     persistSaveData();
     updateSaveBanner();
     renderEndingsGuide();
+    updateExploredBadge();
     playTone(300, 0.08);
 }
 
@@ -972,7 +1203,17 @@ function updateSaveBanner() {
     const tr = t();
     const totalEndings = Object.keys(tr.endings).length;
     document.getElementById("save-summary-text").innerText =
-        tr.saveFormat(saveData.bestScore, saveData.unlockedEndings.length, totalEndings);
+        tr.saveFormat(saveData.bestScore, saveData.bestExamPct, saveData.unlockedEndings.length, totalEndings);
+}
+
+function getTotalMiniEventsCount() {
+    return MAP_LOCATIONS.reduce((sum, loc) => sum + (loc.miniEvents ? loc.miniEvents.length : 0), 0);
+}
+
+function updateExploredBadge() {
+    const el = document.getElementById("fp-explored-badge");
+    if (!el) return;
+    el.innerText = t().fpExploredFormat(saveData.exploredEvents.length, getTotalMiniEventsCount());
 }
 
 function renderEndingsGuide() {
@@ -995,21 +1236,40 @@ function renderEndingsGuide() {
     });
 }
 
+function setServerFilter(filterKey) {
+    playTone(500, 0.05);
+    serverBoardFilter = filterKey;
+    document.getElementById("filter-all").classList.toggle("active", filterKey === "all");
+    document.getElementById("filter-story").classList.toggle("active", filterKey === "story");
+    document.getElementById("filter-exam").classList.toggle("active", filterKey === "exam");
+    renderServerRuns();
+}
+
 function renderServerRuns() {
     const tr = t();
     const list = document.getElementById("server-runs-list");
     list.innerHTML = "";
 
-    if (!serverRecentRuns.length) {
+    const filtered = serverRecentRuns.slice().reverse().filter(item => {
+        const isExam = item.ending_code === "exam_result" || String(item.mode || "").includes("exam");
+        if (serverBoardFilter === "exam") return isExam;
+        if (serverBoardFilter === "story") return !isExam;
+        return true;
+    });
+
+    if (!filtered.length) {
         const li = document.createElement("li");
         li.innerText = tr.serverBoardEmpty;
         list.appendChild(li);
         return;
     }
 
-    serverRecentRuns.slice().reverse().slice(0, 5).forEach(item => {
+    filtered.slice(0, 6).forEach(item => {
+        const isExam = item.ending_code === "exam_result" || String(item.mode || "").includes("exam");
         const li = document.createElement("li");
-        li.innerText = tr.serverBoardItem(item);
+        const badgeText = isExam ? tr.badgeExam : tr.badgeStory;
+        const badgeClass = isExam ? "server-run-badge exam" : "server-run-badge";
+        li.innerHTML = `<span class="${badgeClass}">${badgeText}</span>${tr.serverBoardItem(item)}`;
         list.appendChild(li);
     });
 }
@@ -1050,7 +1310,9 @@ function renderCharacterPicker() {
     document.getElementById("fp-active-char-badge").innerText = `${tr.fpCharPrefix}: ${activeChar.name[lang]}`;
     document.getElementById("fp-move-hint").innerText = tr.fpMoveHint;
     document.getElementById("ui-btn-explore-loc").innerText = tr.btnExploreLoc;
+    document.getElementById("ui-btn-next-event").innerText = tr.btnNextEvent;
     document.getElementById("ui-btn-read-loc").innerText = tr.btnReadLoc;
+    updateExploredBadge();
 }
 
 function selectCharacter(charId) {
@@ -1093,15 +1355,30 @@ function updateNearestLocation() {
     document.getElementById("fp-loc-char-note").innerText = nearest.charNotes[selectedCharacterId][lang];
 }
 
-function openLocationMiniEvent() {
+function openLocationMiniEvent(cycleNext = false) {
     const loc = MAP_LOCATIONS.find(l => l.id === currentLocationId) || MAP_LOCATIONS[0];
-    const ev = loc.miniEvent;
-    if (!ev) return;
+    const events = loc.miniEvents || [];
+    if (!events.length) return;
+
+    let idx = locationEventIndexMap[loc.id] || 0;
+    if (cycleNext) {
+        idx = (idx + 1) % events.length;
+    }
+    locationEventIndexMap[loc.id] = idx;
+
+    const ev = events[idx];
     playTone(620, 0.07);
+
+    if (ev.id && !saveData.exploredEvents.includes(ev.id)) {
+        saveData.exploredEvents.push(ev.id);
+        persistSaveData();
+        updateExploredBadge();
+    }
 
     const box = document.getElementById("location-event-box");
     box.classList.remove("hidden");
     document.getElementById("fp-event-badge").innerText = ev.badge[lang];
+    document.getElementById("fp-event-counter").innerText = t().fpEventCounterFormat(idx + 1, events.length);
     document.getElementById("fp-event-title").innerText = ev.title[lang];
     document.getElementById("fp-event-story").innerText = ev.story[lang];
 
@@ -1111,11 +1388,11 @@ function openLocationMiniEvent() {
 
     const choicesEl = document.getElementById("fp-event-choices");
     choicesEl.innerHTML = "";
-    ev.choices.forEach((c, idx) => {
+    ev.choices.forEach((c, cIdx) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "choice-btn";
-        btn.innerHTML = `<span class="choice-key">${idx + 1}</span><span>${c.text[lang]}</span>`;
+        btn.innerHTML = `<span class="choice-key">${cIdx + 1}</span><span>${c.text[lang]}</span>`;
         btn.onclick = () => {
             playTone(680, 0.07);
             resultEl.classList.remove("hidden");
@@ -1377,13 +1654,17 @@ function drawPixelMap() {
 
     MAP_LOCATIONS.forEach(loc => {
         const isSelected = loc.id === currentLocationId;
+        if (isSelected) {
+            ctx.fillStyle = "rgba(255, 243, 194, 0.35)";
+            ctx.fillRect(loc.x - 9, loc.y - 9, 18, 18);
+        }
         ctx.fillStyle = isSelected ? "#ffffff" : loc.color;
         ctx.fillRect(loc.x - 6, loc.y - 6, 12, 12);
         ctx.fillStyle = "#120e08";
         ctx.fillRect(loc.x - 3, loc.y - 3, 6, 6);
 
         ctx.font = "bold 7px monospace";
-        ctx.fillStyle = "#fff7e0";
+        ctx.fillStyle = isSelected ? "#ffd37a" : "#fff7e0";
         const shortLabel = loc.title[lang].split(" ")[0];
         ctx.fillText(shortLabel, Math.max(4, Math.min(w - 42, loc.x - 14)), loc.y + 14);
     });
@@ -1432,10 +1713,22 @@ function switchLobbyTab(tabName) {
     document.getElementById("tab-chapters").classList.toggle("active", tabName === "chapters");
     document.getElementById("tab-exam").classList.toggle("active", tabName === "exam");
 
-    document.getElementById("lobby-main-view").classList.toggle("hidden", tabName !== "lobby");
-    document.getElementById("lobby-freeplay-view").classList.toggle("hidden", tabName !== "freeplay");
-    document.getElementById("lobby-chapters-view").classList.toggle("hidden", tabName !== "chapters");
-    document.getElementById("lobby-exam-view").classList.toggle("hidden", tabName !== "exam");
+    const viewMap = {
+        lobby: document.getElementById("lobby-main-view"),
+        freeplay: document.getElementById("lobby-freeplay-view"),
+        chapters: document.getElementById("lobby-chapters-view"),
+        exam: document.getElementById("lobby-exam-view")
+    };
+
+    Object.entries(viewMap).forEach(([key, el]) => {
+        const active = key === tabName;
+        el.classList.toggle("hidden", !active);
+        if (active) {
+            el.classList.remove("view-animate");
+            void el.offsetWidth;
+            el.classList.add("view-animate");
+        }
+    });
 
     if (tabName === "lobby") {
         fetchServerRuns();
@@ -1621,7 +1914,9 @@ function t() {
 }
 
 function getSelectedModeTitle() {
-    if (sessionType === "exam") return t().examModeLabel;
+    if (sessionType === "exam") {
+        return isRetryWrongSession ? t().examRetryModeLabel : t().examModeLabel;
+    }
     const tr = t();
     const map = {
         balanced: tr.modeBalancedTitle,
@@ -1679,9 +1974,13 @@ function applyStaticTranslations() {
     document.getElementById("ui-btn-stop-all").innerText = tr.btnStopAll;
     document.getElementById("ui-btn-start-from-chapters").innerText = tr.btnStartFromChapters;
     document.getElementById("ui-server-board-title").innerText = tr.serverBoardTitle;
+    document.getElementById("filter-all").innerText = tr.filterAll;
+    document.getElementById("filter-story").innerText = tr.filterStory;
+    document.getElementById("filter-exam").innerText = tr.filterExam;
     document.getElementById("exam-info-title").innerText = tr.examInfoTitle;
     document.getElementById("exam-info-desc").innerText = tr.examInfoDesc;
     document.getElementById("ui-btn-start-exam").innerText = tr.btnStartExam;
+    document.getElementById("ui-btn-retry-wrong").innerText = tr.btnRetryWrong;
     document.getElementById("ui-weak-heading").innerText = tr.weakHeading;
 
     document.getElementById("guide-w-title").innerText = tr.guideWTitle;
@@ -1855,9 +2154,12 @@ function shuffleArray(arr) {
     return copy;
 }
 
-function buildSessionQuestions(tr, type) {
+function buildSessionQuestions(tr, type, customSubset = null) {
     if (type === "exam") {
-        return shuffleArray(tr.bibleExamQuestions).map(q => ({
+        const baseList = Array.isArray(customSubset) && customSubset.length
+            ? customSubset
+            : tr.bibleExamQuestions;
+        return shuffleArray(baseList).map(q => ({
             chapter: q.chapter,
             question: q.question,
             story: q.story,
@@ -1872,14 +2174,15 @@ function buildSessionQuestions(tr, type) {
     }));
 }
 
-function startGame(type = "story") {
+function startGame(type = "story", customSubset = null) {
     stopSpeech(false);
     clearTimer();
     playTone(660, 0.09);
 
     const tr = t();
     sessionType = type;
-    activeQuestions = buildSessionQuestions(tr, type);
+    isRetryWrongSession = Boolean(type === "exam" && Array.isArray(customSubset) && customSubset.length);
+    activeQuestions = buildSessionQuestions(tr, type, customSubset);
 
     const m = modes[selectedMode];
     stats = { wisdom: m.wisdom, faith: m.faith, rule: m.rule };
@@ -1900,6 +2203,11 @@ function startGame(type = "story") {
 
     updateStatsUI();
     renderQuestion();
+}
+
+function retryWrongExamQuestions() {
+    if (!lastWrongExamQuestions.length) return;
+    startGame("exam", lastWrongExamQuestions);
 }
 
 function restartCurrentSession() {
@@ -1929,6 +2237,11 @@ function renderQuestion() {
         showEnding();
         return;
     }
+
+    const stage = document.getElementById("question-stage");
+    stage.classList.remove("view-animate");
+    void stage.offsetWidth;
+    stage.classList.add("view-animate");
 
     const q = activeQuestions[currentIndex];
     document.getElementById("chapter-badge").innerText = q.chapter;
@@ -2043,6 +2356,7 @@ function resolveEnding(tr) {
 function resolveExamResult(tr) {
     const totalQuestions = activeQuestions.length;
     const weakItems = [];
+    const wrongSourceQuestions = [];
 
     history.forEach(entry => {
         const q = activeQuestions[entry.qIdx];
@@ -2054,8 +2368,16 @@ function resolveExamResult(tr) {
                 question: q.question,
                 correctText: correctChoice ? correctChoice.text : ""
             });
+            wrongSourceQuestions.push({
+                chapter: q.chapter,
+                question: q.question,
+                story: q.story,
+                choices: q.choices.slice()
+            });
         }
     });
+
+    lastWrongExamQuestions = wrongSourceQuestions;
 
     const pct = Math.round((examCorrectCount / Math.max(totalQuestions, 1)) * 100);
     const gradeObj = tr.examGrades.find(g => pct >= g.minPct) || tr.examGrades[tr.examGrades.length - 1];
@@ -2074,14 +2396,17 @@ function resolveExamResult(tr) {
 function renderWeakSpots(tr, weakItems) {
     const box = document.getElementById("weak-spots-box");
     const list = document.getElementById("weak-spots-list");
+    const retryBtn = document.getElementById("ui-btn-retry-wrong");
     list.innerHTML = "";
 
     if (sessionType !== "exam" || !weakItems || !weakItems.length) {
         box.classList.add("hidden");
+        retryBtn.classList.add("hidden");
         return;
     }
 
     box.classList.remove("hidden");
+    retryBtn.classList.remove("hidden");
     weakItems.forEach(item => {
         const li = document.createElement("li");
         li.className = "history-item";
@@ -2114,7 +2439,11 @@ function showEnding() {
     const tr = t();
     const playerName = getEffectivePlayerName();
     document.getElementById("game-screen").classList.add("hidden");
-    document.getElementById("end-screen").classList.remove("hidden");
+    const endScreen = document.getElementById("end-screen");
+    endScreen.classList.remove("hidden");
+    endScreen.classList.remove("view-animate");
+    void endScreen.offsetWidth;
+    endScreen.classList.add("view-animate");
     document.getElementById("copy-status").innerText = "";
 
     document.getElementById("end-player-label").innerText = `${tr.playerPrefix}: ${playerName}`;
@@ -2131,18 +2460,27 @@ function showEnding() {
         document.getElementById("ending-desc").innerText = examRes.desc;
         renderWeakSpots(tr, examRes.weakItems);
 
-        syncScoreToBackend({
-            player_name: playerName,
-            mode: "joseph_exam_60s",
-            ending_code: "exam_result",
-            ending_title: examRes.title,
-            wisdom: examRes.correctCount,
-            faith: examRes.totalQuestions,
-            rule: examRes.pct,
-            total_score: examRes.pct,
-            language: lang
-        });
+        if (!isRetryWrongSession && examRes.pct > saveData.bestExamPct) {
+            saveData.bestExamPct = examRes.pct;
+            persistSaveData();
+            updateSaveBanner();
+        }
+
+        if (!isRetryWrongSession) {
+            syncScoreToBackend({
+                player_name: playerName,
+                mode: "joseph_exam_60s",
+                ending_code: "exam_result",
+                ending_title: examRes.title,
+                wisdom: examRes.correctCount,
+                faith: examRes.totalQuestions,
+                rule: examRes.pct,
+                total_score: examRes.pct,
+                language: lang
+            });
+        }
     } else {
+        lastWrongExamQuestions = [];
         const totalScore = stats.wisdom + stats.faith + stats.rule;
         document.getElementById("end-total-score").innerText = `${tr.totalScorePrefix}: ${totalScore}`;
         document.getElementById("end-wisdom").innerText = stats.wisdom;
