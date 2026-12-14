@@ -1,7 +1,22 @@
 from fastapi import FastAPI
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, JSONResponse
+from pydantic import BaseModel
 
-app = FastAPI()
+app = FastAPI(title="Jozef: Cesta z jamy na trón")
+
+SUBMITTED_RUNS: list[dict] = []
+
+
+class ScoreSubmission(BaseModel):
+    mode: str
+    ending_code: str
+    ending_title: str
+    wisdom: int
+    faith: int
+    rule: int
+    total_score: int
+    language: str = "sk"
+
 
 HTML_CONTENT = """
 <!DOCTYPE html>
@@ -47,7 +62,7 @@ HTML_CONTENT = """
 
         .container {
             width: 100%;
-            max-width: 1040px;
+            max-width: 1060px;
             background: linear-gradient(180deg, rgba(28, 25, 19, 0.97), rgba(16, 14, 10, 0.99));
             border: 1px solid var(--border);
             border-radius: 22px;
@@ -144,8 +159,8 @@ HTML_CONTENT = """
             border: 1px solid var(--border);
             color: var(--text-muted);
             border-radius: 999px;
-            padding: 10px 24px;
-            font-size: 0.96rem;
+            padding: 10px 22px;
+            font-size: 0.95rem;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -182,7 +197,7 @@ HTML_CONTENT = """
             line-height: 1.65;
             font-size: 1.03rem;
             margin: 0 auto 24px;
-            max-width: 760px;
+            max-width: 780px;
         }
 
         .save-banner {
@@ -200,27 +215,60 @@ HTML_CONTENT = """
             color: var(--sand);
         }
 
-        .endings-shelf {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
+        .endings-guide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+            gap: 12px;
             margin-bottom: 24px;
         }
 
-        .ending-chip {
-            font-size: 0.85rem;
-            font-weight: 700;
-            padding: 7px 14px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
+        .ending-guide-card {
             background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 13px 14px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .ending-guide-card.unlocked {
+            border-color: var(--gold);
+            background: rgba(230, 184, 92, 0.13);
+        }
+
+        .ending-guide-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .ending-guide-name {
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: var(--gold-bright);
+        }
+
+        .ending-guide-status {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
             color: var(--text-muted);
         }
 
-        .ending-chip.unlocked {
-            background: rgba(230, 184, 92, 0.17);
-            border-color: var(--gold);
-            color: var(--gold-bright);
+        .ending-guide-card.unlocked .ending-guide-status {
+            background: rgba(116, 214, 128, 0.16);
+            color: var(--positive);
+        }
+
+        .ending-guide-path {
+            margin: 0;
+            font-size: 0.81rem;
+            line-height: 1.42;
+            color: var(--text-muted);
         }
 
         .audio-panel {
@@ -418,6 +466,28 @@ HTML_CONTENT = """
             color: var(--text);
         }
 
+        .exam-info-box {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 22px 24px;
+            margin-bottom: 24px;
+        }
+
+        .exam-info-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+            margin: 0 0 8px;
+        }
+
+        .exam-info-text {
+            margin: 0;
+            color: var(--sand);
+            line-height: 1.65;
+            font-size: 0.98rem;
+        }
+
         .btn-primary {
             width: 100%;
             padding: 16px 22px;
@@ -490,9 +560,9 @@ HTML_CONTENT = """
             background: rgba(230, 184, 92, 0.14);
             border: 1px solid var(--gold);
             color: var(--gold-bright);
-            padding: 4px 11px;
+            padding: 5px 12px;
             border-radius: 999px;
-            font-size: 0.86rem;
+            font-size: 0.88rem;
             font-weight: 800;
         }
 
@@ -803,12 +873,13 @@ HTML_CONTENT = """
     <div id="lobby-shell">
         <h1 id="ui-title">Jozef: Cesta z jamy na trón</h1>
         <p id="ui-lead" class="lead">
-            Vitaj v lobby. Prejdi 10 kľúčových situácií zo života Jozefa – od žiarlivosti bratov v Kanaáne, cez väzenie v Egypte a výklad snov až po odpustenie rodine.
+            Vitaj v lobby. Prejdi 10 kľúčových situácií zo života Jozefa, prečítaj si skrátené kapitoly alebo si otestuj znalosti v skúšobnej písomke s časom ako na bežnej písomke.
         </p>
 
         <div class="lobby-nav">
             <button type="button" id="tab-lobby" class="nav-tab-btn active" onclick="switchLobbyTab('lobby')">Lobby</button>
             <button type="button" id="tab-chapters" class="nav-tab-btn" onclick="switchLobbyTab('chapters')">Prečítať skrátené kapitoly</button>
+            <button type="button" id="tab-exam" class="nav-tab-btn" onclick="switchLobbyTab('exam')">Skúšobná písomka</button>
         </div>
 
         <!-- TAB 1: LOBBY -->
@@ -818,7 +889,7 @@ HTML_CONTENT = """
                 <button type="button" id="btn-reset-save" class="link-btn" onclick="resetSavedProgress()">Vymazať uložený postup</button>
             </div>
 
-            <div id="endings-shelf" class="endings-shelf"></div>
+            <div id="endings-guide-grid" class="endings-guide-grid"></div>
 
             <div class="audio-panel">
                 <div class="audio-header">
@@ -866,22 +937,33 @@ HTML_CONTENT = """
                 </div>
             </div>
 
-            <button type="button" id="ui-btn-start" class="btn-primary" onclick="startGame()">Vstúpiť do príbehu</button>
+            <button type="button" id="ui-btn-start" class="btn-primary" onclick="startGame('story')">Vstúpiť do príbehu</button>
         </div>
 
         <!-- TAB 2: SKRÁTENÉ KAPITOLY -->
         <div id="lobby-chapters-view" class="hidden">
             <div id="chapters-list" class="chapters-list"></div>
-            <button type="button" id="ui-btn-start-from-chapters" class="btn-primary" onclick="startGame()">Prejsť na hru</button>
+            <button type="button" id="ui-btn-start-from-chapters" class="btn-primary" onclick="startGame('story')">Prejsť na hru</button>
+        </div>
+
+        <!-- TAB 3: SKÚŠOBNÁ PÍSOMKA -->
+        <div id="lobby-exam-view" class="hidden">
+            <div class="exam-info-box">
+                <h3 id="exam-info-title" class="exam-info-title">Skúšobná písomka (60 s na otázku)</h3>
+                <p id="exam-info-desc" class="exam-info-text">
+                    Každá otázka má časový limit 60 sekúnd, aby si mal pokoj na premyslenie ako na bežnej písomke. Na konci dostaneš percentuálnu úspešnosť, hodnotenie, prehľad bodov a odpovedí.
+                </p>
+            </div>
+            <button type="button" id="ui-btn-start-exam" class="btn-primary" onclick="startGame('exam')">Spustiť skúšobnú písomku</button>
         </div>
     </div>
 
-    <!-- HRA -->
+    <!-- HRA / PÍSOMKA -->
     <div id="game-screen" class="hidden">
         <div class="hud-top">
             <span id="chapter-badge" class="chapter-tag">Kapitola</span>
             <div class="hud-right">
-                <span id="timer-badge" class="timer-badge hidden">20s</span>
+                <span id="timer-badge" class="timer-badge hidden">60s</span>
                 <span id="step-text" class="step-counter">Otázka 1 / 10</span>
             </div>
         </div>
@@ -960,7 +1042,7 @@ HTML_CONTENT = """
 
         <div id="copy-status" class="copy-status"></div>
         <button type="button" id="ui-btn-copy" class="btn-secondary" onclick="copyResultSummary()">Skopírovať výsledok</button>
-        <button type="button" id="ui-btn-restart" class="btn-primary" onclick="startGame()">Hrať znova</button>
+        <button type="button" id="ui-btn-restart" class="btn-primary" onclick="restartCurrentSession()">Hrať znova</button>
         <div class="secondary-row">
             <button type="button" id="ui-btn-lobby-end" class="link-btn" onclick="backToLobby()">Zmeniť režim v lobby</button>
         </div>
@@ -968,8 +1050,9 @@ HTML_CONTENT = """
 </div>
 
 <script>
-    const STORAGE_KEY = "jozef_game_save_v1";
-    const QUESTION_TIME_LIMIT = 20;
+    const STORAGE_KEY = "jozef_game_save_v2";
+    const STORY_TIMED_LIMIT = 20;
+    const EXAM_TIME_LIMIT = 60;
 
     const modes = {
         balanced: { wisdom: 10, faith: 10, rule: 10, timed: false },
@@ -982,18 +1065,32 @@ HTML_CONTENT = """
         sk: {
             topRef: "Genezis 37 • 39–50",
             title: "Jozef: Cesta z jamy na trón",
-            lead: "Vitaj v lobby. Prejdi 10 kľúčových situácií zo života Jozefa – od žiarlivosti bratov v Kanaáne, cez väzenie v Egypte a výklad snov až po odpustenie rodine.",
+            lead: "Vitaj v lobby. Prejdi 10 kľúčových situácií zo života Jozefa, prečítaj si skrátené kapitoly alebo si otestuj znalosti v skúšobnej písomke s časom ako na bežnej písomke.",
             tabLobby: "Lobby",
             tabChapters: "Prečítať skrátené kapitoly",
+            tabExam: "Skúšobná písomka",
             btnListenChapter: "Vypočuť kapitolu",
             btnStartFromChapters: "Prejsť na hru",
+            examInfoTitle: "Skúšobná písomka (60 s na otázku)",
+            examInfoDesc: "Každá otázka má časový limit 60 sekúnd, aby si mal priestor na premyslenie ako na bežnej písomke. Na konci uvidíš percentuálnu úspešnosť, hodnotenie, skóre a rozbor každej otázky.",
+            btnStartExam: "Spustiť skúšobnú písomku",
+            examModeLabel: "Skúšobná písomka (60 s / otázka)",
+            examEndTop: "Výsledok skúšobnej písomky",
+            examAccuracyLabel: (pct, strongCount, totalCount) => `Úspešnosť: ${pct}% (${strongCount}/${totalCount} najlepších odpovedí)`,
+            examGrades: [
+                { minPct: 85, grade: "Výborný (1)", title: "Istý prehľad v príbehu Jozefa", desc: "S prehľadom si zvládol kľúčové situácie od jamy v Kanaáne až po odpustenie v Egypte." },
+                { minPct: 65, grade: "Chválitebný (2)", title: "Dobrá znalosť dejových zvratov", desc: "Väčšinu situácií si vyhodnotil presne; ešte pár detailov ti pomôže k stopercentnému výsledku." },
+                { minPct: 45, grade: "Dobrý (3)", title: "Pevný základ, priestor na zlepšenie", desc: "Hlavnú líniu príbehu poznáš, oplatí sa ešte prejsť skrátené kapitoly a detaily motivácií." },
+                { minPct: 0, grade: "Potrebuje zopakovanie", title: "Oplatí sa zopakovať kapitoly", desc: "Prečítaj si skrátené kapitoly v lobby a vyskúšaj písomku znova – nabudúce bude skóre vyššie." }
+            ],
             guideWTitle: "Múdrosť",
             guideWDesc: "Rozvaha, výklad snov, obozretnosť a cit pre situáciu.",
             guideFTitle: "Viera",
             guideFDesc: "Dôvera, vernosť svedomiu a schopnosť odpustiť.",
             guideRTitle: "Správa Egypta",
             guideRDesc: "Poriadok v dome a štáte, zásoby na hladomor a autorita.",
-            lockedLabel: "Neodomknuté",
+            unlockedBadge: "Odomknuté",
+            lockedBadge: "Neodomknuté",
             audioTitle: "Pred hraním si vypočuj text",
             btnListen: "Vypočuť text",
             btnStop: "Zastaviť",
@@ -1020,7 +1117,7 @@ HTML_CONTENT = """
             lblRule: "Správa Egypta",
             noChangeLabel: "Bez zmeny",
             btnNext: "Pokračovať",
-            btnFinish: "Zobraziť koniec príbehu",
+            btnFinish: "Zobraziť výsledok",
             btnLobby: "Späť do lobby",
             shortcutHint: "Klávesy: 1–3 odpoveď • Enter pokračovať",
             endTop: "Záver príbehu",
@@ -1031,15 +1128,15 @@ HTML_CONTENT = """
             copiedMsg: "Výsledok bol skopírovaný do schránky.",
             copyFallbackMsg: "Nepodarilo sa automaticky skopírovať výsledok.",
             btnRestart: "Hrať znova",
-            btnLobbyEnd: "Zmeniť režim v lobby",
+            btnLobbyEnd: "Späť do lobby",
             soundOn: "Zvuk: ON",
             soundOff: "Zvuk: OFF",
             saveFormat: (bestScore, unlockedCount, totalEndings) =>
                 `Najlepšie skóre: ${bestScore} • Odomknuté konce: ${unlockedCount} / ${totalEndings}`,
             btnResetSave: "Vymazať uložený postup",
-            timeoutChoiceText: "Vypršal čas – váhanie v rozhodujúcej chvíli.",
+            timeoutChoiceText: "Vypršal čas – nestihol si odpovedať v časovom limite.",
             timeoutRef: "Časový limit",
-            timeoutNote: "Nestihol si odpovedať v stanovenom čase, takže príležitosť ti unikla pomedzi prsty.",
+            timeoutNote: "Čas na túto otázku vypršal predtým, než si zvolil odpoveď.",
             speechLang: "sk-SK",
             shortChapters: [
                 {
@@ -1339,6 +1436,7 @@ HTML_CONTENT = """
                 savior: {
                     code: "savior",
                     shortName: "Zjednotiteľ",
+                    pathHint: "Vysoké skóre, silná viera a úprimné odpustenie na záver.",
                     badge: "Koniec 1 / 5 • Zjednotiteľ",
                     title: "Múdry záchranca Egypta a zjednotiteľ rodiny",
                     desc: "Prešiel si jamou, otroctvom aj väzením bez toho, aby ťa zlomila zatrpknutosť. Zachránil si Egypt pred hladomorom a odpustil bratom tak, že z ťažkých čias vznikla nová nádej pre celý rod."
@@ -1346,6 +1444,7 @@ HTML_CONTENT = """
                 faithful: {
                     code: "faithful",
                     shortName: "Svedok viery",
+                    pathHint: "Dôraz na vieru, svedomie a dôveru v ťažkých skúškach.",
                     badge: "Koniec 2 / 5 • Svedok viery",
                     title: "Muž neochvejnej viery a vytrvalosti",
                     desc: "V skúškach si sa opieral predovšetkým o dôveru a vnútornú vernosť. Aj keď cesta nebola jednoduchá, tvoja viera ti pomohla ustáť krivdy a udržať nádej."
@@ -1353,6 +1452,7 @@ HTML_CONTENT = """
                 governor: {
                     code: "governor",
                     shortName: "Hospodár",
+                    pathHint: "Silná správa Egypta, sýpky a štátny poriadok.",
                     badge: "Koniec 3 / 5 • Hospodár",
                     title: "Mocný hospodár a organizátor Egypta",
                     desc: "Vynikol si v správe sýpok, plánovaní a štátnom poriadku. Egypt pod tebou prežil hladomor, no vzťahy v rodine zostali vecnejšie a menej vrelé."
@@ -1360,6 +1460,7 @@ HTML_CONTENT = """
                 strict: {
                     code: "strict",
                     shortName: "Prísny vládca",
+                    pathHint: "Slušné skóre, no bez plného odpustenia na konci.",
                     badge: "Koniec 4 / 5 • Prísny vládca",
                     title: "Prísny miestodržiteľ bez ľahkého odpustenia",
                     desc: "Ovládol si situáciu a udržal moc v rukách, no staré krivdy a prísne podmienky zanechali odstup medzi tebou a tvojimi blízkymi."
@@ -1367,6 +1468,7 @@ HTML_CONTENT = """
                 desert: {
                     code: "desert",
                     shortName: "Púštna cesta",
+                    pathHint: "Nižšie body alebo riskantné rozhodnutia počas cesty.",
                     badge: "Koniec 5 / 5 • Púštna cesta",
                     title: "Ťažká cesta cez púšť",
                     desc: "Skúšky, zlé odhady alebo tvrdosť zanechali na tvojej ceste výrazné stopy. Príbeh ukazuje, aké náročné je prejsť od jamy až k zmiereniu."
@@ -1376,18 +1478,32 @@ HTML_CONTENT = """
         en: {
             topRef: "Genesis 37 • 39–50",
             title: "Joseph: From the Pit to the Throne",
-            lead: "Welcome to the lobby. Walk through 10 key moments in Joseph's life – from his brothers' jealousy in Canaan and imprisonment in Egypt to interpreting dreams and forgiving his family.",
+            lead: "Welcome to the lobby. Walk through 10 key moments in Joseph's life, read shortened chapters, or test yourself in a practice exam with regular test timing.",
             tabLobby: "Lobby",
             tabChapters: "Read Shortened Chapters",
+            tabExam: "Practice Test",
             btnListenChapter: "Listen to chapter",
             btnStartFromChapters: "Go to Game",
+            examInfoTitle: "Practice Test (60s per question)",
+            examInfoDesc: "Each question gives you 60 seconds to think through your answer like a normal classroom test. At the end you get a percentage score, rating, stats, and question breakdown.",
+            btnStartExam: "Start Practice Test",
+            examModeLabel: "Practice Test (60s / question)",
+            examEndTop: "Practice Test Result",
+            examAccuracyLabel: (pct, strongCount, totalCount) => `Accuracy: ${pct}% (${strongCount}/${totalCount} top answers)`,
+            examGrades: [
+                { minPct: 85, grade: "A (Excellent)", title: "Strong Command of Joseph's Story", desc: "You handled key moments smoothly from the pit in Canaan to forgiveness in Egypt." },
+                { minPct: 65, grade: "B (Good)", title: "Solid Grasp of Key Turns", desc: "Most choices hit the mark; a few details will bring you to top marks." },
+                { minPct: 45, grade: "C (Fair)", title: "Working Foundation, Room to Grow", desc: "You know the main arc – reviewing the shortened chapters will sharpen your details." },
+                { minPct: 0, grade: "Review Needed", title: "Worth Another Read Through the Chapters", desc: "Read the shortened chapters in the lobby and try the test again for a higher score." }
+            ],
             guideWTitle: "Wisdom",
             guideWDesc: "Discernment, dream interpretation, caution, and reading the moment.",
             guideFTitle: "Faith",
             guideFDesc: "Trust, loyalty to conscience, and willingness to forgive.",
             guideRTitle: "Rule of Egypt",
             guideRDesc: "Order in household and state, famine reserves, and authority.",
-            lockedLabel: "Locked",
+            unlockedBadge: "Unlocked",
+            lockedBadge: "Locked",
             audioTitle: "Listen to the summary before playing",
             btnListen: "Listen to text",
             btnStop: "Stop",
@@ -1414,7 +1530,7 @@ HTML_CONTENT = """
             lblRule: "Rule of Egypt",
             noChangeLabel: "No change",
             btnNext: "Continue",
-            btnFinish: "Show Ending",
+            btnFinish: "Show Result",
             btnLobby: "Back to lobby",
             shortcutHint: "Keys: 1–3 answer • Enter continue",
             endTop: "End of the Story",
@@ -1425,15 +1541,15 @@ HTML_CONTENT = """
             copiedMsg: "Result copied to clipboard.",
             copyFallbackMsg: "Could not copy result automatically.",
             btnRestart: "Play Again",
-            btnLobbyEnd: "Change mode in lobby",
+            btnLobbyEnd: "Back to lobby",
             soundOn: "Sound: ON",
             soundOff: "Sound: OFF",
             saveFormat: (bestScore, unlockedCount, totalEndings) =>
                 `Best score: ${bestScore} • Endings unlocked: ${unlockedCount} / ${totalEndings}`,
             btnResetSave: "Reset saved progress",
-            timeoutChoiceText: "Time ran out – hesitation at a decisive moment.",
+            timeoutChoiceText: "Time ran out – no answer selected before the timer expired.",
             timeoutRef: "Time Limit",
-            timeoutNote: "You did not answer before the timer expired, letting the moment slip by.",
+            timeoutNote: "The timer ran out before a choice was recorded.",
             speechLang: "en-US",
             shortChapters: [
                 {
@@ -1733,6 +1849,7 @@ HTML_CONTENT = """
                 savior: {
                     code: "savior",
                     shortName: "Uniter",
+                    pathHint: "High score, strong faith, and wholehearted forgiveness at the end.",
                     badge: "Ending 1 / 5 • Uniter",
                     title: "Wise Savior of Egypt and Uniter of the Family",
                     desc: "You moved through pit, slavery, and prison without letting bitterness break you. You saved Egypt from famine and forgave your brothers so new hope could grow for the entire family."
@@ -1740,6 +1857,7 @@ HTML_CONTENT = """
                 faithful: {
                     code: "faithful",
                     shortName: "Witness of Faith",
+                    pathHint: "Focus on faith, conscience, and trust through hardship.",
                     badge: "Ending 2 / 5 • Witness of Faith",
                     title: "Man of Unshakable Faith and Endurance",
                     desc: "Through trials you leaned on trust and inner faithfulness. Even when the road was steep, your faith carried you through injustice and kept hope alive."
@@ -1747,6 +1865,7 @@ HTML_CONTENT = """
                 governor: {
                     code: "governor",
                     shortName: "Steward",
+                    pathHint: "Strong administration of Egypt, granaries, and state order.",
                     badge: "Ending 3 / 5 • Steward",
                     title: "Mighty Steward and Organizer of Egypt",
                     desc: "You excelled in granaries, planning, and state order. Egypt endured the famine under your hand, while family bonds stayed more formal and guarded."
@@ -1754,6 +1873,7 @@ HTML_CONTENT = """
                 strict: {
                     code: "strict",
                     shortName: "Stern Ruler",
+                    pathHint: "Solid score, yet without full forgiveness at the close.",
                     badge: "Ending 4 / 5 • Stern Ruler",
                     title: "Stern Governor Without Easy Forgiveness",
                     desc: "You kept control and authority firmly in hand, yet old grievances and strict terms left distance between you and your kin."
@@ -1761,6 +1881,7 @@ HTML_CONTENT = """
                 desert: {
                     code: "desert",
                     shortName: "Desert Road",
+                    pathHint: "Lower totals or risky choices along the journey.",
                     badge: "Ending 5 / 5 • Desert Road",
                     title: "A Hard Road Across the Desert",
                     desc: "Trials, missteps, or harshness left deep marks along the way. The story shows how demanding it is to journey from the pit to reconciliation."
@@ -1772,6 +1893,7 @@ HTML_CONTENT = """
     let lang = "sk";
     let activeLobbyTab = "lobby";
     let selectedMode = "balanced";
+    let sessionType = "story"; // "story" | "exam"
     let stats = { wisdom: 10, faith: 10, rule: 10 };
     let currentIndex = 0;
     let history = [];
@@ -1779,7 +1901,7 @@ HTML_CONTENT = """
     let soundEnabled = true;
     let audioCtx = null;
     let timerInterval = null;
-    let timeLeft = QUESTION_TIME_LIMIT;
+    let timeLeft = STORY_TIMED_LIMIT;
     let lastResolvedEnding = null;
 
     let saveData = loadSaveData();
@@ -1808,7 +1930,7 @@ HTML_CONTENT = """
         saveData = { bestScore: 0, unlockedEndings: [] };
         persistSaveData();
         updateSaveBanner();
-        renderEndingsShelf();
+        renderEndingsGuide();
         playTone(300, 0.08);
     }
 
@@ -1819,17 +1941,23 @@ HTML_CONTENT = """
             tr.saveFormat(saveData.bestScore, saveData.unlockedEndings.length, totalEndings);
     }
 
-    function renderEndingsShelf() {
+    function renderEndingsGuide() {
         const tr = t();
-        const shelf = document.getElementById("endings-shelf");
-        shelf.innerHTML = "";
+        const grid = document.getElementById("endings-guide-grid");
+        grid.innerHTML = "";
 
         Object.values(tr.endings).forEach(endObj => {
             const unlocked = saveData.unlockedEndings.includes(endObj.code);
-            const chip = document.createElement("span");
-            chip.className = `ending-chip ${unlocked ? "unlocked" : ""}`;
-            chip.innerText = unlocked ? `✓ ${endObj.shortName}` : `• ${tr.lockedLabel}`;
-            shelf.appendChild(chip);
+            const card = document.createElement("div");
+            card.className = `ending-guide-card ${unlocked ? "unlocked" : ""}`;
+            card.innerHTML = `
+                <div class="ending-guide-top">
+                    <span class="ending-guide-name">${endObj.shortName}</span>
+                    <span class="ending-guide-status">${unlocked ? tr.unlockedBadge : tr.lockedBadge}</span>
+                </div>
+                <p class="ending-guide-path">${endObj.pathHint}</p>
+            `;
+            grid.appendChild(card);
         });
     }
 
@@ -1867,9 +1995,11 @@ HTML_CONTENT = """
 
         document.getElementById("tab-lobby").classList.toggle("active", tabName === "lobby");
         document.getElementById("tab-chapters").classList.toggle("active", tabName === "chapters");
+        document.getElementById("tab-exam").classList.toggle("active", tabName === "exam");
 
         document.getElementById("lobby-main-view").classList.toggle("hidden", tabName !== "lobby");
         document.getElementById("lobby-chapters-view").classList.toggle("hidden", tabName !== "chapters");
+        document.getElementById("lobby-exam-view").classList.toggle("hidden", tabName !== "exam");
     }
 
     function playTone(freq = 520, duration = 0.07) {
@@ -1911,21 +2041,29 @@ HTML_CONTENT = """
         }
     }
 
+    function getActiveTimeLimit() {
+        if (sessionType === "exam") return EXAM_TIME_LIMIT;
+        if (modes[selectedMode].timed) return STORY_TIMED_LIMIT;
+        return null;
+    }
+
     function startQuestionTimer() {
         clearTimer();
         const badge = document.getElementById("timer-badge");
-        if (!modes[selectedMode].timed) {
+        const limit = getActiveTimeLimit();
+        if (!limit) {
             badge.classList.add("hidden");
             return;
         }
-        timeLeft = QUESTION_TIME_LIMIT;
+        timeLeft = limit;
         badge.classList.remove("hidden", "urgent");
         badge.innerText = `${timeLeft}s`;
 
         timerInterval = setInterval(() => {
             timeLeft--;
             badge.innerText = `${Math.max(timeLeft, 0)}s`;
-            if (timeLeft <= 5) {
+            const urgentThreshold = sessionType === "exam" ? 10 : 5;
+            if (timeLeft <= urgentThreshold) {
                 badge.classList.add("urgent");
                 playTone(380, 0.05);
             }
@@ -1966,6 +2104,15 @@ HTML_CONTENT = """
         });
     }
 
+    function isStrongChoice(q, cIdx) {
+        if (cIdx === null || cIdx === undefined) return false;
+        const choice = q.choices[cIdx];
+        if (!choice) return false;
+        const net = choice.wisdom + choice.faith + choice.rule;
+        const bestNet = Math.max(...q.choices.map(c => c.wisdom + c.faith + c.rule));
+        return net === bestNet;
+    }
+
     function handleTimeout() {
         const tr = t();
         const q = tr.questions[currentIndex];
@@ -2004,6 +2151,7 @@ HTML_CONTENT = """
     }
 
     function getSelectedModeTitle() {
+        if (sessionType === "exam") return t().examModeLabel;
         const tr = t();
         const map = {
             balanced: tr.modeBalancedTitle,
@@ -2047,7 +2195,11 @@ HTML_CONTENT = """
         document.getElementById("ui-lead").innerText = tr.lead;
         document.getElementById("tab-lobby").innerText = tr.tabLobby;
         document.getElementById("tab-chapters").innerText = tr.tabChapters;
+        document.getElementById("tab-exam").innerText = tr.tabExam;
         document.getElementById("ui-btn-start-from-chapters").innerText = tr.btnStartFromChapters;
+        document.getElementById("exam-info-title").innerText = tr.examInfoTitle;
+        document.getElementById("exam-info-desc").innerText = tr.examInfoDesc;
+        document.getElementById("ui-btn-start-exam").innerText = tr.btnStartExam;
 
         document.getElementById("guide-w-title").innerText = tr.guideWTitle;
         document.getElementById("guide-w-desc").innerText = tr.guideWDesc;
@@ -2058,7 +2210,7 @@ HTML_CONTENT = """
 
         document.getElementById("btn-reset-save").innerText = tr.btnResetSave;
         updateSaveBanner();
-        renderEndingsShelf();
+        renderEndingsGuide();
         renderShortChapters();
 
         document.getElementById("ui-audio-title").innerText = tr.audioTitle;
@@ -2083,7 +2235,6 @@ HTML_CONTENT = """
         document.getElementById("ui-btn-lobby").innerText = tr.btnLobby;
         document.getElementById("ui-shortcut-hint").innerText = tr.shortcutHint;
 
-        document.getElementById("ui-end-top").innerText = tr.endTop;
         document.getElementById("end-lbl-wisdom").innerText = tr.lblWisdom;
         document.getElementById("end-lbl-faith").innerText = tr.lblFaith;
         document.getElementById("end-lbl-rule").innerText = tr.lblRule;
@@ -2152,12 +2303,13 @@ HTML_CONTENT = """
         element.classList.add("active");
     }
 
-    function startGame() {
+    function startGame(type = "story") {
         stopSpeech();
         clearTimer();
         playTone(660, 0.09);
 
-        const m = modes[selectedMode];
+        sessionType = type;
+        const m = type === "exam" ? modes.balanced : modes[selectedMode];
         stats = { wisdom: m.wisdom, faith: m.faith, rule: m.rule };
         currentIndex = 0;
         history = [];
@@ -2174,12 +2326,16 @@ HTML_CONTENT = """
         renderQuestion();
     }
 
+    function restartCurrentSession() {
+        startGame(sessionType);
+    }
+
     function backToLobby() {
         stopSpeech();
         clearTimer();
         playTone(420, 0.06);
         updateSaveBanner();
-        renderEndingsShelf();
+        renderEndingsGuide();
         document.getElementById("game-screen").classList.add("hidden");
         document.getElementById("end-screen").classList.add("hidden");
         document.getElementById("lobby-shell").classList.remove("hidden");
@@ -2284,6 +2440,38 @@ HTML_CONTENT = """
         return tr.endings.desert;
     }
 
+    function resolveExamResult(tr) {
+        const totalQuestions = tr.questions.length;
+        let strongCount = 0;
+        history.forEach(entry => {
+            const q = tr.questions[entry.qIdx];
+            if (q && isStrongChoice(q, entry.cIdx)) {
+                strongCount++;
+            }
+        });
+        const pct = Math.round((strongCount / Math.max(totalQuestions, 1)) * 100);
+        const gradeObj = tr.examGrades.find(g => pct >= g.minPct) || tr.examGrades[tr.examGrades.length - 1];
+
+        return {
+            pct,
+            strongCount,
+            totalQuestions,
+            badge: gradeObj.grade,
+            title: gradeObj.title,
+            desc: `${gradeObj.desc} (${tr.examAccuracyLabel(pct, strongCount, totalQuestions)})`
+        };
+    }
+
+    async function syncScoreToBackend(payload) {
+        try {
+            await fetch("/api/scores", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+        } catch (e) {}
+    }
+
     function showEnding() {
         clearTimer();
         playTone(740, 0.14);
@@ -2301,21 +2489,42 @@ HTML_CONTENT = """
         document.getElementById("end-faith").innerText = stats.faith;
         document.getElementById("end-rule").innerText = stats.rule;
 
-        const ending = resolveEnding(tr);
-        lastResolvedEnding = ending;
-        document.getElementById("ending-badge").innerText = ending.badge;
-        document.getElementById("ending-title").innerText = ending.title;
-        document.getElementById("ending-desc").innerText = ending.desc;
+        if (sessionType === "exam") {
+            const examRes = resolveExamResult(tr);
+            lastResolvedEnding = examRes;
+            document.getElementById("ui-end-top").innerText = tr.examEndTop;
+            document.getElementById("ending-badge").innerText = examRes.badge;
+            document.getElementById("ending-title").innerText = examRes.title;
+            document.getElementById("ending-desc").innerText = examRes.desc;
+        } else {
+            const ending = resolveEnding(tr);
+            lastResolvedEnding = ending;
+            document.getElementById("ui-end-top").innerText = tr.endTop;
+            document.getElementById("ending-badge").innerText = ending.badge;
+            document.getElementById("ending-title").innerText = ending.title;
+            document.getElementById("ending-desc").innerText = ending.desc;
 
-        if (totalScore > saveData.bestScore) {
-            saveData.bestScore = totalScore;
+            if (totalScore > saveData.bestScore) {
+                saveData.bestScore = totalScore;
+            }
+            if (!saveData.unlockedEndings.includes(ending.code)) {
+                saveData.unlockedEndings.push(ending.code);
+            }
+            persistSaveData();
+            updateSaveBanner();
+            renderEndingsGuide();
         }
-        if (!saveData.unlockedEndings.includes(ending.code)) {
-            saveData.unlockedEndings.push(ending.code);
-        }
-        persistSaveData();
-        updateSaveBanner();
-        renderEndingsShelf();
+
+        syncScoreToBackend({
+            mode: sessionType === "exam" ? "exam_60s" : selectedMode,
+            ending_code: lastResolvedEnding.code || "exam_result",
+            ending_title: lastResolvedEnding.title,
+            wisdom: stats.wisdom,
+            faith: stats.faith,
+            rule: stats.rule,
+            total_score: totalScore,
+            language: lang
+        });
 
         const listEl = document.getElementById("history-list");
         listEl.innerHTML = "";
@@ -2385,6 +2594,24 @@ HTML_CONTENT = """
 </html>
 """
 
+
 @app.get("/", response_class=HTMLResponse)
 async def serve_game():
     return HTML_CONTENT
+
+
+@app.get("/api/game-data")
+async def get_game_data():
+    return {
+        "chapters": ["Genesis 37", "Genesis 39-40", "Genesis 41", "Genesis 42-44", "Genesis 45-50"],
+        "story_timed_limit_seconds": 20,
+        "exam_time_limit_seconds": 60,
+        "submitted_runs_count": len(SUBMITTED_RUNS),
+    }
+
+
+@app.post("/api/scores")
+async def submit_score(submission: ScoreSubmission):
+    record = submission.model_dump()
+    SUBMITTED_RUNS.append(record)
+    return JSONResponse(status_code=201, content={"status": "saved", "total_runs": len(SUBMITTED_RUNS)})
