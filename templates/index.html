@@ -290,5 +290,21 @@
 </div>
 
 <script src="/static/app.js"></script>
+    <section id="minigame-grain" class="panel">
+  <h3>Minihra: triedenie egyptských sýpok</h3>
+  <p>Rozdeľ roky hojnosti (1–7) do <strong>Sýpky hojnosti</strong> a roky núdze (8–14) do <strong>Rezervy na hladomor</strong>.</p>
+  <div class="minigame-hud">
+    <span>Skóre: <strong id="grain-score">0</strong></span>
+    <span>Čas: <strong id="grain-time">25</strong>s</span>
+    <span>Životy: <strong id="grain-lives">3</strong></span>
+  </div>
+  <div id="grain-card" class="grain-card">Rok 1 — Úroda obilia</div>
+  <div class="minigame-actions">
+    <button type="button" id="btn-sort-abundance">Sýpka hojnosti (roky 1–7)</button>
+    <button type="button" id="btn-sort-famine">Rezerva núdze (roky 8–14)</button>
+    <button type="button" id="btn-restart-grain">Reštartovať minihru</button>
+  </div>
+  <p id="grain-status"></p>
+</section>
 </body>
 </html>
