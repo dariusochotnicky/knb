@@ -1320,7 +1320,7 @@ HTML_CONTENT = """
 </div>
 
 <script>
-    const STORAGE_KEY = "jozef_game_save_v7";
+    const STORAGE_KEY = "jozef_game_save_v8";
     const STORY_TIMED_LIMIT = 15;
     const EXAM_TIME_LIMIT = 60;
 
@@ -1423,7 +1423,7 @@ HTML_CONTENT = """
             legColor: "#2d3a4b",
             hasCoat: true,
             startX: 56,
-            startY: 46,
+            startY: 44,
             name: { sk: "Jozef", en: "Joseph" },
             momentTitle: { sk: "Najvýznamnejší moment", en: "Defining Moment" },
             momentText: {
@@ -1439,7 +1439,7 @@ HTML_CONTENT = """
             legColor: "#3b3229",
             hasCoat: false,
             startX: 48,
-            startY: 50,
+            startY: 48,
             name: { sk: "Jakub", en: "Jacob" },
             momentTitle: { sk: "Najvýznamnejší moment", en: "Defining Moment" },
             momentText: {
@@ -1606,7 +1606,7 @@ HTML_CONTENT = """
                     question: "Po tom, čo si vyrozprával sny o snopoch a nebeských telesách, bratia ťa podozrievajú z túžby vládnuť. Ako na to zareaguješ?",
                     story: "V dome v Kanaáne cítíš, že bratia sa na teba pozerajú s čoraz väčšou nedôverou a otec si všíma ich napätie.",
                     choices: [
-                        { text: "Dodáš, že kým sa sny nenaplnia, nech ťa berú ako najmladšieho člena rodiny, nie ako panovníka.", wisdom: 9, faith: 6, rule: 0, ref: "Genezis 37, 5–11", note: "Uznanie súčasného postavenia v rodine zmierňuje okOkamžitý výbuch, hoci napätie pretrváva." },
+                        { text: "Dodáš, že kým sa sny nenaplnia, nech ťa berú ako najmladšieho člena rodiny, nie ako panovníka.", wisdom: 9, faith: 6, rule: 0, ref: "Genezis 37, 5–11", note: "Uznanie súčasného postavenia v rodine zmierňuje okamžitý výbuch, hoci napätie pretrváva." },
                         { text: "Zopakuješ sny ešte dôraznejšie, aby si dokázal, že majú pravdu.", wisdom: -5, faith: 2, rule: 0, ref: "Genezis 37, 8–10", note: "Ďalšie zdôrazňovanie snov iba prehlbuje odpor starších bratov." },
                         { text: "Odídeš bokom a necháš otca, nech to v dome posúdi sám.", wisdom: 6, faith: 7, rule: 0, ref: "Genezis 37, 10–11", note: "Snažíš sa nezasahovať do hádky a nechať veci dozrieť." }
                     ]
@@ -2142,6 +2142,11 @@ HTML_CONTENT = """
 
     let selectedCharacterId = "joseph";
     let playerPos = { x: CHARACTERS.joseph.startX, y: CHARACTERS.joseph.startY };
+    let targetPos = { x: CHARACTERS.joseph.startX, y: CHARACTERS.joseph.startY };
+    let walkAnimTime = 0;
+    let isMoving = false;
+    let mapAnimFrameId = null;
+    let lastMapTick = 0;
     let currentLocationId = "home";
 
     let saveData = loadSaveData();
@@ -2264,6 +2269,8 @@ HTML_CONTENT = """
         playTone(560, 0.07);
         selectedCharacterId = charId;
         playerPos = { x: ch.startX, y: ch.startY };
+        targetPos = { x: ch.startX, y: ch.startY };
+        isMoving = false;
         renderCharacterPicker();
         updateNearestLocation();
         drawPixelMap();
@@ -2274,8 +2281,8 @@ HTML_CONTENT = """
         let bestDist = Infinity;
 
         MAP_LOCATIONS.forEach(loc => {
-            const dx = loc.x - playerPos.x;
-            const dy = loc.y - playerPos.y;
+            const dx = loc.x - targetPos.x;
+            const dy = loc.y - targetPos.y;
             const dist = Math.hypot(dx, dy);
             if (dist < bestDist) {
                 bestDist = dist;
@@ -2294,15 +2301,21 @@ HTML_CONTENT = """
         document.getElementById("fp-loc-char-note").innerText = nearest.charNotes[selectedCharacterId][lang];
     }
 
-    function stepPlayer(dx, dy) {
+    function setMoveTarget(nx, ny) {
         const canvas = document.getElementById("pixel-map");
         if (!canvas) return;
-        const stepSize = 8;
-        const nextX = Math.max(14, Math.min(canvas.width - 14, playerPos.x + dx * stepSize));
-        const nextY = Math.max(16, Math.min(canvas.height - 14, playerPos.y + dy * stepSize));
-        playerPos = { x: nextX, y: nextY };
+        targetPos = {
+            x: Math.max(16, Math.min(canvas.width - 16, nx)),
+            y: Math.max(18, Math.min(canvas.height - 16, ny))
+        };
+        isMoving = true;
         updateNearestLocation();
-        drawPixelMap();
+        ensureMapLoop();
+    }
+
+    function stepPlayer(dx, dy) {
+        const stepSize = 12;
+        setMoveTarget(targetPos.x + dx * stepSize, targetPos.y + dy * stepSize);
     }
 
     function handleCanvasClick(event) {
@@ -2315,7 +2328,7 @@ HTML_CONTENT = """
         const clickY = (event.clientY - rect.top) * scaleY;
 
         let closestLoc = null;
-        let minDist = 28;
+        let minDist = 26;
         MAP_LOCATIONS.forEach(loc => {
             const d = Math.hypot(loc.x - clickX, loc.y - clickY);
             if (d < minDist) {
@@ -2325,15 +2338,52 @@ HTML_CONTENT = """
         });
 
         if (closestLoc) {
-            playerPos = { x: closestLoc.x, y: closestLoc.y };
+            setMoveTarget(closestLoc.x, closestLoc.y);
         } else {
-            playerPos = {
-                x: Math.max(14, Math.min(canvas.width - 14, Math.round(clickX / 4) * 4)),
-                y: Math.max(16, Math.min(canvas.height - 14, Math.round(clickY / 4) * 4))
-            };
+            setMoveTarget(Math.round(clickX / 4) * 4, Math.round(clickY / 4) * 4);
         }
-        updateNearestLocation();
-        drawPixelMap();
+    }
+
+    function updatePlayerMotion(dt) {
+        const dx = targetPos.x - playerPos.x;
+        const dy = targetPos.y - playerPos.y;
+        const dist = Math.hypot(dx, dy);
+        const speed = 78; // pixels per second
+
+        if (dist > 0.6) {
+            const step = Math.min(dist, speed * dt);
+            playerPos.x += (dx / dist) * step;
+            playerPos.y += (dy / dist) * step;
+            walkAnimTime += dt * 13;
+            isMoving = true;
+        } else {
+            playerPos.x = targetPos.x;
+            playerPos.y = targetPos.y;
+            isMoving = false;
+        }
+    }
+
+    function ensureMapLoop() {
+        if (mapAnimFrameId) return;
+        lastMapTick = performance.now();
+        const tick = (now) => {
+            const dt = Math.min(0.05, (now - lastMapTick) / 1000);
+            lastMapTick = now;
+            updatePlayerMotion(dt);
+            drawPixelMap();
+
+            const tabOpen =
+                !document.getElementById("lobby-shell").classList.contains("hidden") &&
+                activeLobbyTab === "freeplay";
+
+            if (tabOpen && (isMoving || Math.hypot(targetPos.x - playerPos.x, targetPos.y - playerPos.y) > 0.1)) {
+                mapAnimFrameId = requestAnimationFrame(tick);
+            } else {
+                mapAnimFrameId = null;
+                drawPixelMap();
+            }
+        };
+        mapAnimFrameId = requestAnimationFrame(tick);
     }
 
     function readCurrentLocation() {
@@ -2345,13 +2395,18 @@ HTML_CONTENT = """
         runSpeechQueue();
     }
 
-    function drawDetailedCharacterSprite(ctx, cx, cy, ch) {
+    function drawDetailedCharacterSprite(ctx, cx, cy, ch, walking) {
+        const bobOffset = walking ? Math.round(Math.abs(Math.sin(walkAnimTime)) * -2) : 0;
+        const legSwing = walking ? Math.round(Math.sin(walkAnimTime) * 2) : 0;
+
         const px = Math.round(cx - 7);
-        const py = Math.round(cy - 10);
+        const py = Math.round(cy - 10 + bobOffset);
 
+        // Ground shadow stays anchored on ground
         ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
-        ctx.fillRect(px + 2, py + 17, 10, 2);
+        ctx.fillRect(Math.round(cx - 5), Math.round(cy + 7), 10, 2);
 
+        // If Joseph, draw multi-colored coat
         if (ch.hasCoat) {
             ctx.fillStyle = "#b85d3b";
             ctx.fillRect(px + 1, py + 6, 12, 8);
@@ -2363,13 +2418,18 @@ HTML_CONTENT = """
             ctx.fillRect(px + 2, py + 11, 10, 2);
         }
 
+        // Animated legs & sandals
+        const leftLegY = py + 12 + (legSwing > 0 ? -1 : 0);
+        const rightLegY = py + 12 + (legSwing < 0 ? -1 : 0);
         ctx.fillStyle = ch.legColor;
-        ctx.fillRect(px + 4, py + 12, 2, 4);
-        ctx.fillRect(px + 8, py + 12, 2, 4);
-        ctx.fillStyle = "#5c3a21";
-        ctx.fillRect(px + 4, py + 16, 2, 1);
-        ctx.fillRect(px + 8, py + 16, 2, 1);
+        ctx.fillRect(px + 4, leftLegY, 2, 4);
+        ctx.fillRect(px + 8, rightLegY, 2, 4);
 
+        ctx.fillStyle = "#5c3a21";
+        ctx.fillRect(px + 4, leftLegY + 4, 2, 1);
+        ctx.fillRect(px + 8, rightLegY + 4, 2, 1);
+
+        // Torso / tunic
         ctx.fillStyle = ch.color;
         ctx.fillRect(px + 4, py + 7, 6, 5);
         if (ch.hasCoat) {
@@ -2379,6 +2439,7 @@ HTML_CONTENT = """
             ctx.fillRect(px + 4, py + 10, 6, 1);
         }
 
+        // Arms & hands
         ctx.fillStyle = ch.hasCoat ? "#e6b85c" : ch.color;
         ctx.fillRect(px + 2, py + 7, 2, 4);
         ctx.fillRect(px + 10, py + 7, 2, 4);
@@ -2386,6 +2447,7 @@ HTML_CONTENT = """
         ctx.fillRect(px + 2, py + 11, 2, 2);
         ctx.fillRect(px + 10, py + 11, 2, 2);
 
+        // Head & hair
         ctx.fillStyle = ch.skinColor;
         ctx.fillRect(px + 4, py + 2, 6, 5);
         ctx.fillStyle = ch.hairColor;
@@ -2393,9 +2455,29 @@ HTML_CONTENT = """
         ctx.fillRect(px + 3, py + 2, 1, 3);
         ctx.fillRect(px + 10, py + 2, 1, 2);
 
+        // Eyes
         ctx.fillStyle = "#120e08";
         ctx.fillRect(px + 5, py + 4, 1, 1);
         ctx.fillRect(px + 8, py + 4, 1, 1);
+    }
+
+    function drawPixelTree(ctx, tx, ty, isPalm = false) {
+        // Pixel trunk
+        ctx.fillStyle = "#5e3c20";
+        ctx.fillRect(tx, ty + 4, 4, 8);
+        if (isPalm) {
+            ctx.fillStyle = "#488f46";
+            ctx.fillRect(tx - 4, ty, 4, 4);
+            ctx.fillRect(tx + 4, ty, 4, 4);
+            ctx.fillRect(tx, ty - 2, 4, 4);
+            ctx.fillStyle = "#76bd5c";
+            ctx.fillRect(tx, ty + 1, 4, 2);
+        } else {
+            ctx.fillStyle = "#3f6e34";
+            ctx.fillRect(tx - 4, ty - 2, 12, 6);
+            ctx.fillStyle = "#629446";
+            ctx.fillRect(tx - 2, ty - 4, 8, 4);
+        }
     }
 
     function drawPixelMap() {
@@ -2406,36 +2488,75 @@ HTML_CONTENT = """
         const h = canvas.height;
         ctx.imageSmoothingEnabled = false;
 
+        // Chunky 8x8 pixel terrain tiles with dunes & hills
         const tile = 8;
         for (let py = 0; py < h; py += tile) {
             for (let px = 0; px < w; px += tile) {
                 const isEgypt = px >= 168;
-                const hash = ((px * 31 + py * 17) % 7);
+                const hash = ((px * 13 + py * 29) % 11);
+
                 if (isEgypt) {
-                    ctx.fillStyle = hash === 0 ? "#b98e46" : "#a77d38";
+                    const duneWave = Math.sin((px + py * 0.5) * 0.08);
+                    if (duneWave > 0.45) {
+                        ctx.fillStyle = "#cfa252";
+                    } else if (hash === 0 || hash === 1) {
+                        ctx.fillStyle = "#b98e46";
+                    } else if (hash === 2) {
+                        ctx.fillStyle = "#916b2d";
+                    } else {
+                        ctx.fillStyle = "#a77d38";
+                    }
                 } else {
-                    ctx.fillStyle = hash === 0 ? "#5a6938" : "#4b592e";
+                    const hillWave = Math.cos((px * 0.07) - (py * 0.06));
+                    if (hillWave > 0.45) {
+                        ctx.fillStyle = "#6d7d43";
+                    } else if (hash === 0 || hash === 1) {
+                        ctx.fillStyle = "#5a6938";
+                    } else if (hash === 2) {
+                        ctx.fillStyle = "#3b4723";
+                    } else {
+                        ctx.fillStyle = "#4b592e";
+                    }
                 }
                 ctx.fillRect(px, py, tile, tile);
             }
         }
 
+        // Pixel border separating Canaan & Egypt
+        for (let py = 0; py < h; py += 8) {
+            ctx.fillStyle = "#7a5b32";
+            ctx.fillRect(168, py, 4, 4);
+        }
+
+        // Chunky pixel river (Nile) with sandy banks & highlights
         for (let py = 0; py < h; py += 4) {
-            const riverX = 216 + Math.round(Math.sin(py * 0.05) * 6);
-            ctx.fillStyle = "#2b6ea8";
+            const riverX = 216 + Math.round(Math.sin(py * 0.06) * 8);
+            ctx.fillStyle = "#c4964b";
+            ctx.fillRect(riverX - 4, py, 4, 4);
+            ctx.fillRect(riverX + 12, py, 4, 4);
+
+            ctx.fillStyle = "#266399";
             ctx.fillRect(riverX, py, 12, 4);
-            ctx.fillStyle = "#5ba4db";
+            ctx.fillStyle = "#5aa6e0";
             ctx.fillRect(riverX + 4, py, 4, 4);
         }
 
-        ctx.fillStyle = "rgba(255, 211, 122, 0.45)";
+        // Pixel trees & palms scattered across the map
+        drawPixelTree(ctx, 24, 68, false);
+        drawPixelTree(ctx, 84, 20, false);
+        drawPixelTree(ctx, 144, 118, false);
+        drawPixelTree(ctx, 186, 36, true);
+        drawPixelTree(ctx, 286, 108, true);
+
+        // Pixelated trail connecting key locations
+        ctx.fillStyle = "#f2cf7e";
         const pathPoints = [
             [52, 40], [118, 36], [192, 84], [256, 54], [242, 132]
         ];
         for (let i = 0; i < pathPoints.length - 1; i++) {
             const [x1, y1] = pathPoints[i];
             const [x2, y2] = pathPoints[i + 1];
-            const steps = 16;
+            const steps = 18;
             for (let s = 0; s <= steps; s++) {
                 const px = Math.round((x1 + ((x2 - x1) * s) / steps) / 4) * 4;
                 const py = Math.round((y1 + ((y2 - y1) * s) / steps) / 4) * 4;
@@ -2443,6 +2564,7 @@ HTML_CONTENT = """
             }
         }
 
+        // Pixel location markers
         MAP_LOCATIONS.forEach(loc => {
             const isSelected = loc.id === currentLocationId;
             ctx.fillStyle = isSelected ? "#ffffff" : loc.color;
@@ -2456,7 +2578,7 @@ HTML_CONTENT = """
             ctx.fillText(shortLabel, Math.max(4, Math.min(w - 42, loc.x - 14)), loc.y + 14);
         });
 
-        drawDetailedCharacterSprite(ctx, playerPos.x, playerPos.y, CHARACTERS[selectedCharacterId]);
+        drawDetailedCharacterSprite(ctx, playerPos.x, playerPos.y, CHARACTERS[selectedCharacterId], isMoving);
     }
 
     function renderShortChapters() {
