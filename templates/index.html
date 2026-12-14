@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jozef: Cesta z jamy na trón</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="top-bar">
+        <div class="subtitle-top" id="ui-top-ref">Genezis 37 &bull; 39–50</div>
+        <div class="top-controls">
+            <button type="button" id="btn-sound" class="icon-btn active" onclick="toggleSound()">Zvuk: ON</button>
+            <div class="lang-switch">
+                <button type="button" id="lang-sk" class="lang-btn active" onclick="setLanguage('sk')">SK</button>
+                <button type="button" id="lang-en" class="lang-btn" onclick="setLanguage('en')">EN</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOBBY SHELL -->
+    <div id="lobby-shell">
+        <h1 id="ui-title">Jozef: Cesta z jamy na trón</h1>
+        <p id="ui-lead" class="lead">
+            Vitaj v lobby. Prejdi 10 obmenených situácií z kapitol o Jozefovi, preskúmaj pixelovanú mapu vo Free Play, prečítaj si skrátené kapitoly alebo si otestuj prehľad v skúšobnej písomke.
+        </p>
+
+        <div class="lobby-nav">
+            <button type="button" id="tab-lobby" class="nav-tab-btn active" onclick="switchLobbyTab('lobby')">Lobby</button>
+            <button type="button" id="tab-freeplay" class="nav-tab-btn" onclick="switchLobbyTab('freeplay')">Free Play (Mapa)</button>
+            <button type="button" id="tab-chapters" class="nav-tab-btn" onclick="switchLobbyTab('chapters')">Prečítať skrátené kapitoly</button>
+            <button type="button" id="tab-exam" class="nav-tab-btn" onclick="switchLobbyTab('exam')">Skúšobná písomka</button>
+        </div>
+
+        <!-- TAB 1: LOBBY -->
+        <div id="lobby-main-view">
+            <div class="save-banner">
+                <span id="save-summary-text">Najlepšie skóre: 0 • Odomknuté konce: 0 / 5</span>
+                <button type="button" id="btn-reset-save" class="link-btn" onclick="resetSavedProgress()">Vymazať uložený postup</button>
+            </div>
+
+            <div class="player-name-bar">
+                <label id="ui-player-name-label" for="player-name-input" class="player-name-label">Meno / prezývka:</label>
+                <input
+                    type="text"
+                    id="player-name-input"
+                    class="player-name-input"
+                    maxlength="32"
+                    placeholder="Napr. Jozef alebo nechaj prázdne"
+                    oninput="handlePlayerNameChange(this.value)"
+                >
+            </div>
+
+            <div id="endings-guide-grid" class="endings-guide-grid"></div>
+
+            <div class="audio-panel">
+                <div class="audio-header">
+                    <div id="ui-audio-title" class="audio-title">Pred hraním si vypočuj text</div>
+                    <div class="audio-controls">
+                        <button type="button" id="ui-btn-listen" class="btn-audio" onclick="playSummarySpeech()">Vypočuť text</button>
+                        <button type="button" id="ui-btn-stop" class="btn-audio" onclick="stopSpeech()">Zastaviť</button>
+                    </div>
+                </div>
+                <p id="summary-text" class="brief-text"></p>
+                <div id="audio-status" class="audio-status"></div>
+            </div>
+
+            <div class="stats-guide">
+                <div class="guide-pill">
+                    <strong id="guide-w-title">Múdrosť</strong>
+                    <span id="guide-w-desc">Rozvaha, výklad snov, obozretnosť a cit pre situáciu.</span>
+                </div>
+                <div class="guide-pill">
+                    <strong id="guide-f-title">Viera</strong>
+                    <span id="guide-f-desc">Dôvera, vernosť svedomiu a schopnosť odpustiť.</span>
+                </div>
+                <div class="guide-pill">
+                    <strong id="guide-r-title">Správa Egypta</strong>
+                    <span id="guide-r-desc">Poriadok v dome a štáte, zásoby na hladomor a autorita.</span>
+                </div>
+            </div>
+
+            <div class="mode-grid">
+                <div class="mode-card active" data-mode="balanced" onclick="selectMode('balanced', this)">
+                    <div id="mode-balanced-title" class="mode-title">Zlatý stred</div>
+                    <div id="mode-balanced-desc" class="mode-desc">Štandardný štart (Múdrosť 10, Viera 10, Správa 10).</div>
+                </div>
+                <div class="mode-card" data-mode="wise" onclick="selectMode('wise', this)">
+                    <div id="mode-wise-title" class="mode-title">Radca faraóna</div>
+                    <div id="mode-wise-desc" class="mode-desc">Vyššia múdrosť na štarte (Múdrosť 20, Viera 10, Správa 12).</div>
+                </div>
+                <div class="mode-card" data-mode="hard" onclick="selectMode('hard', this)">
+                    <div id="mode-hard-title" class="mode-title">Tvrdá skúška</div>
+                    <div id="mode-hard-desc" class="mode-desc">Náročnejší začiatok (Múdrosť 5, Viera 5, Správa 5).</div>
+                </div>
+                <div class="mode-card" data-mode="timed" onclick="selectMode('timed', this)">
+                    <div id="mode-timed-title" class="mode-title">Rýchly dvor faraóna</div>
+                    <div id="mode-timed-desc" class="mode-desc">15 sekúnd na každú otázku – rozhoduj sa pod tlakom času.</div>
+                </div>
+            </div>
+
+            <div class="server-board-box">
+                <div id="ui-server-board-title" class="server-board-title">Posledné výsledky na serveri</div>
+                <ul id="server-runs-list" class="server-runs-list"></ul>
+            </div>
+
+            <button type="button" id="ui-btn-start" class="btn-primary" onclick="startGame('story')">Vstúpiť do príbehu</button>
+        </div>
+
+        <!-- TAB 2: FREE PLAY PIXEL MAP -->
+        <div id="lobby-freeplay-view" class="hidden">
+            <div id="char-picker-grid" class="char-picker-grid"></div>
+
+            <div class="freeplay-stage">
+                <div class="freeplay-hud">
+                    <span id="fp-active-char-badge" class="chapter-tag">Postava: Jozef</span>
+                    <span id="fp-move-hint" class="shortcut-hint">Pohyb: Šípky / WASD alebo klik na miesto na mape</span>
+                </div>
+
+                <div class="pixel-canvas-wrap">
+                    <canvas id="pixel-map" width="320" height="176" onclick="handleCanvasClick(event)"></canvas>
+                </div>
+
+                <div class="dpad-controls">
+                    <div class="dpad-buttons">
+                        <button type="button" class="dpad-btn" onclick="stepPlayer(0, -1)">▲</button>
+                        <button type="button" class="dpad-btn" onclick="stepPlayer(-1, 0)">◀</button>
+                        <button type="button" class="dpad-btn" onclick="stepPlayer(0, 1)">▼</button>
+                        <button type="button" class="dpad-btn" onclick="stepPlayer(1, 0)">▶</button>
+                    </div>
+                    <div class="audio-controls">
+                        <button type="button" id="ui-btn-explore-loc" class="btn-audio" onclick="openLocationMiniEvent()">Preskúmať miesto</button>
+                        <button type="button" id="ui-btn-read-loc" class="btn-audio" onclick="readCurrentLocation()">Vypočuť miesto</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="location-info-card" class="location-info-card">
+                <h3 id="fp-loc-title" class="location-title"></h3>
+                <p id="fp-loc-desc" class="location-desc"></p>
+                <p id="fp-loc-char-note" class="location-char-note"></p>
+            </div>
+
+            <div id="location-event-box" class="location-event-box hidden">
+                <div id="fp-event-badge" class="chapter-tag" style="margin-bottom: 10px;">Minievent</div>
+                <h4 id="fp-event-title" class="location-title"></h4>
+                <p id="fp-event-story" class="location-desc"></p>
+                <div id="fp-event-choices" class="choices-list"></div>
+                <p id="fp-event-result" class="location-char-note hidden" style="font-style: normal; margin-top: 12px;"></p>
+            </div>
+        </div>
+
+        <!-- TAB 3: SKRÁTENÉ KAPITOLY -->
+        <div id="lobby-chapters-view" class="hidden">
+            <div class="chapters-toolbar">
+                <div class="audio-controls">
+                    <button type="button" id="ui-btn-play-all" class="btn-audio" onclick="playAllChapters()">Prehrať celý príbeh</button>
+                    <button type="button" id="ui-btn-stop-all" class="btn-audio" onclick="stopSpeech()">Zastaviť čítanie</button>
+                </div>
+                <span id="chapters-read-status" class="audio-status" style="margin-top: 0;"></span>
+            </div>
+            <div id="chapters-list" class="chapters-list"></div>
+            <button type="button" id="ui-btn-start-from-chapters" class="btn-primary" onclick="startGame('story')">Prejsť na hru</button>
+        </div>
+
+        <!-- TAB 4: SKÚŠOBNÁ PÍSOMKA -->
+        <div id="lobby-exam-view" class="hidden">
+            <div class="exam-info-box">
+                <h3 id="exam-info-title" class="exam-info-title">Skúšobná písomka z kapitol o Jozefovi (60 s na otázku)</h3>
+                <p id="exam-info-desc" class="exam-info-text">
+                    Klasická testová písomka z kapitol Genezis 37 a 39–50. Na každú otázku máš 60 sekúnd, poradie odpovedí sa vždy náhodne premieša a na konci uvidíš úspešnosť, známku a prehľad otázok na zopakovanie.
+                </p>
+            </div>
+            <button type="button" id="ui-btn-start-exam" class="btn-primary" onclick="startGame('exam')">Spustiť skúšobnú písomku</button>
+        </div>
+    </div>
+
+    <!-- HRA / PÍSOMKA -->
+    <div id="game-screen" class="hidden">
+        <div class="hud-top">
+            <span id="chapter-badge" class="chapter-tag">Kapitola</span>
+            <div class="hud-right">
+                <span id="timer-badge" class="timer-badge hidden">60s</span>
+                <span id="step-text" class="step-counter">Otázka 1 / 10</span>
+            </div>
+        </div>
+
+        <div class="progress-track">
+            <div id="progress-bar" class="progress-fill"></div>
+        </div>
+
+        <div id="stats-bar-game" class="stats-bar">
+            <div class="stat-box">
+                <div id="lbl-wisdom" class="stat-label">Múdrosť</div>
+                <div id="stat-wisdom" class="stat-number">10</div>
+            </div>
+            <div class="stat-box">
+                <div id="lbl-faith" class="stat-label">Viera</div>
+                <div id="stat-faith" class="stat-number">10</div>
+            </div>
+            <div class="stat-box">
+                <div id="lbl-rule" class="stat-label">Správa Egypta</div>
+                <div id="stat-rule" class="stat-number">10</div>
+            </div>
+        </div>
+
+        <div id="question-heading" class="question-title">Otázka</div>
+        <div id="story-text" class="story-box"></div>
+        <div id="choices-box" class="choices-list"></div>
+
+        <div id="feedback-panel" class="feedback-box hidden">
+            <div id="feedback-ref" class="feedback-ref"></div>
+            <div id="feedback-deltas" class="feedback-deltas"></div>
+            <p id="feedback-note" class="feedback-note"></p>
+            <div style="margin-top: 14px;">
+                <button type="button" id="ui-btn-next" class="btn-primary" onclick="advanceFromFeedback()">Pokračovať</button>
+            </div>
+        </div>
+
+        <div class="secondary-row">
+            <button type="button" id="ui-btn-lobby" class="link-btn" onclick="backToLobby()">Späť do lobby</button>
+            <span id="ui-shortcut-hint" class="shortcut-hint">Klávesy: 1–3 odpoveď • Enter pokračovať</span>
+        </div>
+    </div>
+
+    <!-- KONIEC -->
+    <div id="end-screen" class="hidden">
+        <div id="ui-end-top" class="subtitle-top">Záver príbehu</div>
+        <div class="ending-card">
+            <div id="ending-badge" class="ending-tag">Koniec 1 / 5</div>
+            <h2 id="ending-title" class="ending-title"></h2>
+            <p id="ending-desc" class="ending-text"></p>
+        </div>
+
+        <div class="run-meta-banner">
+            <span id="end-player-label">Hráč: Anonym</span>
+            <span id="end-mode-label">Režim: Zlatý stred</span>
+            <span id="end-total-score">Celkové skóre: 0</span>
+        </div>
+
+        <div id="stats-bar-end" class="stats-bar">
+            <div class="stat-box">
+                <div id="end-lbl-wisdom" class="stat-label">Múdrosť</div>
+                <div id="end-wisdom" class="stat-number">0</div>
+            </div>
+            <div class="stat-box">
+                <div id="end-lbl-faith" class="stat-label">Viera</div>
+                <div id="end-faith" class="stat-number">0</div>
+            </div>
+            <div class="stat-box">
+                <div id="end-lbl-rule" class="stat-label">Správa Egypta</div>
+                <div id="end-rule" class="stat-number">0</div>
+            </div>
+        </div>
+
+        <div id="weak-spots-box" class="summary-box weak-box hidden">
+            <div id="ui-weak-heading" class="summary-heading">Slabšie miesta na zopakovanie</div>
+            <ul id="weak-spots-list" class="history-list"></ul>
+        </div>
+
+        <div class="summary-box">
+            <div id="ui-summary-heading" class="summary-heading">Prehľad tvojich odpovedí</div>
+            <ul id="history-list" class="history-list"></ul>
+        </div>
+
+        <div id="copy-status" class="copy-status"></div>
+        <button type="button" id="ui-btn-copy" class="btn-secondary" onclick="copyResultSummary()">Skopírovať výsledok</button>
+        <button type="button" id="ui-btn-restart" class="btn-primary" onclick="restartCurrentSession()">Hrať znova</button>
+        <div class="secondary-row">
+            <button type="button" id="ui-btn-lobby-end" class="link-btn" onclick="backToLobby()">Späť do lobby</button>
+        </div>
+    </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
