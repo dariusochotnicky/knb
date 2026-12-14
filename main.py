@@ -331,28 +331,57 @@ HTML_CONTENT = """
         .chapters-list {
             display: flex;
             flex-direction: column;
-            gap: 14px;
-            margin-bottom: 24px;
+            gap: 16px;
+            margin-bottom: 26px;
         }
 
         .chapter-card {
-            background: var(--bg-elevated);
+            background: linear-gradient(135deg, rgba(33, 29, 22, 0.95), rgba(22, 20, 16, 0.95));
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 16px 18px;
+            border-left: 4px solid var(--gold);
+            border-radius: 14px;
+            padding: 20px 22px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .chapter-card:hover {
+            border-color: var(--gold-bright);
+            transform: translateY(-2px);
+        }
+
+        .chapter-card-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
         }
 
         .chapter-card-title {
-            font-size: 1rem;
+            font-size: 1.1rem;
             font-weight: 700;
             color: var(--gold-bright);
-            margin: 0 0 6px;
+            margin: 0;
+        }
+
+        .chapter-card-pill {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--sand);
+            background: rgba(230, 184, 92, 0.12);
+            border: 1px solid rgba(230, 184, 92, 0.25);
+            padding: 3px 10px;
+            border-radius: 999px;
         }
 
         .chapter-card-body {
             margin: 0;
-            font-size: 0.94rem;
-            line-height: 1.6;
+            font-size: 0.98rem;
+            line-height: 1.72;
             color: var(--text);
         }
 
@@ -736,7 +765,7 @@ HTML_CONTENT = """
                 </div>
                 <div class="guide-pill">
                     <strong id="guide-r-title">Správa Egypta</strong>
-                    <span id="guide-r-desc">Poradie v dome a štáte, zásoby na hladomor a autorita.</span>
+                    <span id="guide-r-desc">Poriadok v dome a štáte, zásoby na hladomor a autorita.</span>
                 </div>
             </div>
 
@@ -926,24 +955,29 @@ HTML_CONTENT = """
             speechLang: "sk-SK",
             shortChapters: [
                 {
-                    title: "Genezis 37: Zrada",
-                    text: "Jakub uprednostňuje syna Jozefa, čo v jeho bratoch vyvolá silnú žiarlivosť. Keď im Jozef vyrozpráva sny o tom, že sa mu raz poklonia, bratia ho hodia do jamy a predajú do otroctva v Egypte. Otcovi zaklamú, že ho roztrhala divá zver."
+                    pill: "Kapitola 37",
+                    title: "Genezis 37: Zrada v rodine a cesta do otroctva",
+                    text: "Jakub má Jozefa zo všetkých synov najradšej, keďže sa mu narodil v starobe, a daruje mu vzácny pestrý plášť. Starší bratia preto cítia rastúcu žiarlivosť a nevraživosť, ktorú ešte prehĺbia Jozefove sny o tom, že sa mu raz poklonia jeho snopy aj hviezdy. Keď Jozef príde za bratmi na pastviny pri Dótane, bratia sa proti nemu spoja, strhnú z neho plášť, hodia ho do prázdnej jamy a napokon ho predajú prechádzajúcim obchodníkom smerujúcim do Egypta. Otcovi Jakubovi potom namočia Jozefov plášť do kozlej krvi a dajú mu uveriť, že ho zožrala divá zver."
                 },
                 {
-                    title: "Genezis 39–40: Väzenie v Egypte",
-                    text: "V Egypte Jozef verne slúži hodnostárovi Putifarovi, no jeho žena ho falošne obviní a Jozef končí za mrežami. Nevzdáva sa, získa dôveru strážcu a vo väzení správne vyloží sny faraónovmu čašníkovi a pekárovi."
+                    pill: "Kapitoly 39–40",
+                    title: "Genezis 39–40: Skúšky v Egypte a snové veštenie vo väzení",
+                    text: "V Egypte Jozefa kúpil Putifar, vysoký faraónov hodnostár, a pretože Jozefovi sa darilo v každej úlohe, zveril mu správu celého domu. Keď ho však Putifarova manželka neúspešne zvádza a on odmietne, falošne ho obviní a Jozef končí v kráľovskom väzení. Ani za mrežami sa však nevzdáva, získa si dôveru veliteľa väznice a pomáha spoluväzňom – faraónovmu čašníkovi a pekárovi – keď im správne vyloží ich znepokojujúce sny. Čašník sa po prepustení vráti na dvor, no na Jozefa na celé dva roky zabudne."
                 },
                 {
-                    title: "Genezis 41: Vzostup k moci",
-                    text: "Po dvoch rokoch má faraón znepokojujúce sny. Čašník si spomenie na Jozefa, ktorý sny vyloží ako predpoveď siedmich rokov hojnosti a siedmich rokov hladomoru. Faraón ho ustanoví za správcu celého Egypta, aby hromadil zásoby obilia."
+                    pill: "Kapitola 41",
+                    title: "Genezis 41: Faraónove sny a vzostup na správcu Egypta",
+                    text: "Po dvoch rokoch má samotný faraón dva záhadné sny o siedmich tučných kravách, ktoré pohltí sedem vychudnutých kráv, a o siedmich plných klasoch, ktoré spáli suchý východný vietor. Keď si čašník konečne spomenie na Jozefa, predvedú ho pred faraóna a Jozef vysvetlí, že múdrosť pochádza od Boha: Egypt čaká sedem rokov mimoriadnej úrody, po ktorých príde sedem rokov ťažkého hladomoru. Zároveň faraónovi poradí, aby vymenoval múdreho správcu na ukladanie zásob obilia. Faraón ohromený jeho rozvahou ustanoví Jozefa za druhého najmocnejšieho muža v celom Egypte."
                 },
                 {
-                    title: "Genezis 42–44: Hladomor a skúška",
-                    text: "Hladomor zasiahne aj Jozefovu rodinu a bratia prídu do Egypta kúpiť jedlo. Nespoznajú ho a poklonia sa mu. Jozef ich podrobí skúške – preveruje ich pravdovravnosť a do vreca najmladšieho Benjamína tajne ukryje svoj strieborný pohár."
+                    pill: "Kapitoly 42–44",
+                    title: "Genezis 42–44: Hladomor, návrat bratov a náročná skúška",
+                    text: "Keď hladomor zasiahne Egypt aj okolité krajiny vrátane Kanaánu, otec Jakub pošle svojich synov nakúpiť obilie do Egypta. Bratia predstúpia pred mocného egyptského správcu, nespoznajú v ňom Jozefa a poklonia sa mu až po zem, čím sa naplnia jeho dávne sny. Jozef sa rozhodne preveriť, či sa bratia zmenili a či im naozaj záleží na rodine: správa sa prísne, žiada, aby priviedli najmladšieho brata Benjamína, a pri druhom príchode dá do Benjamínovho vreca ukryť svoj strieborný pohár, aby otestoval ich reakciu."
                 },
                 {
-                    title: "Genezis 45–50: Odpustenie",
-                    text: "Keď sa brat Júda obetavo ponúkne do otroctva namiesto Benjamína, Jozef vidí, že sa napravili, a odhalí im svoju totožnosť. Odpustí im, presťahuje celú rodinu do Egypta a zlo, ktoré mu urobili, sa premení na záchranu mnohých životov."
+                    pill: "Kapitoly 45–50",
+                    title: "Genezis 45–50: Obeta Júdu, odpustenie a záchrana celého rodu",
+                    text: "Keď sa strieborný pohár nájde pri Benjamínovi a hrozí mu otroctvo, Júda predstúpi a ponúkne sa ako otrok namiesto neho, aby smrť chlapca nezlomila srdce ich zostarnutému otcovi. Vtedy Jozef vidí úprimné pokánie a obetu svojich bratov, neudrží emócie a odhalí im svoju pravú totožnosť. Upokojuje ich, že ich niekdajšie zlé úmysly sa napokon obrátili na záchranu mnohých životov, pozve celú rodinu do bezpečia v Egypte a aj po Jakubovej smrti zostáva bratom oporou a odpúšťajúcim zmieriteľom."
                 }
             ],
             questions: [
@@ -1295,24 +1329,29 @@ HTML_CONTENT = """
             speechLang: "en-US",
             shortChapters: [
                 {
-                    title: "Genesis 37: Betrayal",
-                    text: "Jacob favors Joseph, sparking deep jealousy among his older brothers. After Joseph shares dreams of his family bowing to him, they throw him into a pit and sell him into slavery in Egypt, telling Jacob a wild beast killed him."
+                    pill: "Chapter 37",
+                    title: "Genesis 37: Family Betrayal and the Road to Slavery",
+                    text: "Jacob loves Joseph more than all his other sons because Joseph was born to him in his old age, and gives him a prized ornate coat. His older brothers grow fiercely resentful, a tension deepened when Joseph shares dreams of sheaves and stars bowing down to him. When Joseph goes out to check on his brothers near Dothan, they turn on him, strip off his coat, throw him into an empty pit, and sell him to passing traders bound for Egypt. Afterward, they dip Joseph's coat in goat's blood and convince Jacob that a wild beast killed him."
                 },
                 {
-                    title: "Genesis 39–40: Imprisonment in Egypt",
-                    text: "In Egypt Joseph serves Potiphar faithfully, yet Potiphar's wife falsely accuses him and he is thrown into prison. He stays resilient, earns the warden's trust, and accurately interprets the dreams of Pharaoh's cupbearer and baker."
+                    pill: "Chapters 39–40",
+                    title: "Genesis 39–40: Trials in Egypt and Dreams in Prison",
+                    text: "In Egypt Joseph is bought by Potiphar, a high official of Pharaoh, and because success follows his hands, he is placed in charge of the entire household. When Potiphar's wife tries to seduce him and Joseph refuses, she falsely accuses him and he is cast into the royal prison. Even behind bars he remains steadfast, earns the warden's trust, and accurately interprets the troubling dreams of Pharaoh's cupbearer and baker. Once restored to court, however, the cupbearer forgets Joseph for two full years."
                 },
                 {
-                    title: "Genesis 41: Rise to Power",
-                    text: "Two years later, Pharaoh is troubled by dreams. The cupbearer remembers Joseph, who interprets them as seven years of plenty followed by seven years of famine. Pharaoh appoints him ruler over Egypt to stockpile grain."
+                    pill: "Chapter 41",
+                    title: "Genesis 41: Pharaoh's Dreams and Rise to Ruler of Egypt",
+                    text: "Two years later, Pharaoh himself is troubled by vivid dreams of seven fat cows swallowed by seven gaunt cows, and seven healthy heads of grain scorched by a dry east wind. When the cupbearer finally remembers Joseph, Joseph is brought before Pharaoh and declares that God will reveal the meaning: Egypt will see seven years of great abundance followed by seven years of severe famine. He advises Pharaoh to appoint a wise overseer to store grain in the plenty years, and Pharaoh places Joseph in charge of all Egypt."
                 },
                 {
-                    title: "Genesis 42–44: Famine and Testing",
-                    text: "Famine reaches Joseph's family and his brothers come to Egypt for grain, bowing before him without recognizing him. Joseph tests their sincerity and hides his silver cup in youngest brother Benjamin's sack."
+                    pill: "Chapters 42–44",
+                    title: "Genesis 42–44: Famine, the Brothers' Return, and a Crucial Test",
+                    text: "When famine spreads across Egypt and surrounding lands including Canaan, Jacob sends his sons to Egypt to buy grain. The brothers bow low before Egypt's powerful governor without recognizing Joseph, fulfilling his youthful dreams. Determined to see whether his brothers have changed and care for their family, Joseph speaks sternly, demands they bring youngest brother Benjamin, and on their second visit hides his silver cup in Benjamin's sack to test their loyalty."
                 },
                 {
-                    title: "Genesis 45–50: Forgiveness",
-                    text: "When Judah offers himself as a slave in Benjamin's place, Joseph sees their genuine change and reveals who he is. He forgives them, brings the family to Egypt, and turns past harm into saving many lives."
+                    pill: "Chapters 45–50",
+                    title: "Genesis 45–50: Judah's Plea, Forgiveness, and Saving the Clan",
+                    text: "When the silver cup is discovered with Benjamin and slavery threatens him, Judah steps forward and offers himself as a slave in Benjamin's place so the boy's loss will not break their aging father's heart. Seeing genuine repentance and sacrifice in his brothers, Joseph reveals his true identity with deep emotion. He reassures them that what they intended for harm was turned toward preserving life, settles the whole family safely in Egypt, and remains a forgiving protector even after Jacob's death."
                 }
             ],
             questions: [
@@ -1680,7 +1719,10 @@ HTML_CONTENT = """
             const card = document.createElement("div");
             card.className = "chapter-card";
             card.innerHTML = `
-                <h3 class="chapter-card-title">${ch.title}</h3>
+                <div class="chapter-card-header">
+                    <h3 class="chapter-card-title">${ch.title}</h3>
+                    <span class="chapter-card-pill">${ch.pill}</span>
+                </div>
                 <p class="chapter-card-body">${ch.text}</p>
             `;
             list.appendChild(card);
