@@ -1320,7 +1320,7 @@ HTML_CONTENT = """
 </div>
 
 <script>
-    const STORAGE_KEY = "jozef_game_save_v5";
+    const STORAGE_KEY = "jozef_game_save_v6";
     const STORY_TIMED_LIMIT = 15;
     const EXAM_TIME_LIMIT = 60;
 
@@ -1417,7 +1417,11 @@ HTML_CONTENT = """
     const CHARACTERS = {
         joseph: {
             id: "joseph",
-            color: "#ffd37a",
+            color: "#f2ebd9",
+            hairColor: "#4a2c18",
+            skinColor: "#e6b38a",
+            legColor: "#2d3a4b",
+            hasCoat: true,
             startX: 56,
             startY: 46,
             name: { sk: "Jozef", en: "Joseph" },
@@ -1429,7 +1433,11 @@ HTML_CONTENT = """
         },
         jacob: {
             id: "jacob",
-            color: "#e6b85c",
+            color: "#9e7b56",
+            hairColor: "#cfc7ba",
+            skinColor: "#dfb088",
+            legColor: "#3b3229",
+            hasCoat: false,
             startX: 48,
             startY: 50,
             name: { sk: "Jakub", en: "Jacob" },
@@ -1441,7 +1449,11 @@ HTML_CONTENT = """
         },
         brothers: {
             id: "brothers",
-            color: "#d97b54",
+            color: "#b85d3b",
+            hairColor: "#3b2314",
+            skinColor: "#dda87e",
+            legColor: "#2c2824",
+            hasCoat: false,
             startX: 112,
             startY: 44,
             name: { sk: "Bratia", en: "The Brothers" },
@@ -1642,7 +1654,7 @@ HTML_CONTENT = """
                 {
                     chapter: "Genezis 41 • Otázka 6",
                     question: "Čašník na teba dva roky zabudol, no teraz ťa naraz volajú pred faraóna. Čo povieš?",
-                    story: "Faraón mal dva sny o siedmich tučných a siedmich chudých kravách a o siedmich klasoch. Očakáva od teba odpoveď.",
+                    story: "Faraón mal dva sny o siedmich tučných kravách a siedmich chudých kravách a o siedmich klasoch. Očakáva od teba odpoveď.",
                     choices: [
                         { text: "Predstavíš sa ako najlepší vykladač snov v celom Egypte.", wisdom: 2, faith: -6, rule: 6, ref: "Genezis 41, 16", note: "Pôsobíš sebavedomo, ale pripisuješ si zásluhu, ktorá ti nepatrí." },
                         { text: "Najprv pripomenieš faraónovi, že si vo väzení sedel neprávom.", wisdom: -4, faith: -2, rule: -4, ref: "Genezis 41, 14–16", note: "Namiesto riešenia faraónovho problému sa vraciaš k vlastnej krivde." },
@@ -2128,7 +2140,6 @@ HTML_CONTENT = """
     let speechQueue = [];
     let serverRecentRuns = [];
 
-    // Free Play state
     let selectedCharacterId = "joseph";
     let playerPos = { x: CHARACTERS.joseph.startX, y: CHARACTERS.joseph.startY };
     let currentLocationId = "home";
@@ -2222,7 +2233,6 @@ HTML_CONTENT = """
         } catch (e) {}
     }
 
-    // FREE PLAY RENDERING & MOVEMENT
     function renderCharacterPicker() {
         const tr = t();
         const grid = document.getElementById("char-picker-grid");
@@ -2288,8 +2298,8 @@ HTML_CONTENT = """
         const canvas = document.getElementById("pixel-map");
         if (!canvas) return;
         const stepSize = 8;
-        const nextX = Math.max(12, Math.min(canvas.width - 12, playerPos.x + dx * stepSize));
-        const nextY = Math.max(14, Math.min(canvas.height - 14, playerPos.y + dy * stepSize));
+        const nextX = Math.max(14, Math.min(canvas.width - 14, playerPos.x + dx * stepSize));
+        const nextY = Math.max(16, Math.min(canvas.height - 14, playerPos.y + dy * stepSize));
         playerPos = { x: nextX, y: nextY };
         updateNearestLocation();
         drawPixelMap();
@@ -2318,8 +2328,8 @@ HTML_CONTENT = """
             playerPos = { x: closestLoc.x, y: closestLoc.y };
         } else {
             playerPos = {
-                x: Math.max(12, Math.min(canvas.width - 12, Math.round(clickX / 4) * 4)),
-                y: Math.max(14, Math.min(canvas.height - 14, Math.round(clickY / 4) * 4))
+                x: Math.max(14, Math.min(canvas.width - 14, Math.round(clickX / 4) * 4)),
+                y: Math.max(16, Math.min(canvas.height - 14, Math.round(clickY / 4) * 4))
             };
         }
         updateNearestLocation();
@@ -2335,6 +2345,68 @@ HTML_CONTENT = """
         runSpeechQueue();
     }
 
+    function drawDetailedCharacterSprite(ctx, cx, cy, ch) {
+        // 1px = 1 canvas pixel, centered around (cx, cy), ~14x18px humanoid sprite
+        const px = Math.round(cx - 7);
+        const py = Math.round(cy - 10);
+
+        // Ground shadow
+        ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
+        ctx.fillRect(px + 2, py + 17, 10, 2);
+
+        // If Joseph, draw multi-colored coat flowing behind & over shoulders
+        if (ch.hasCoat) {
+            ctx.fillStyle = "#b85d3b";
+            ctx.fillRect(px + 1, py + 6, 12, 8);
+            ctx.fillStyle = "#e6b85c";
+            ctx.fillRect(px + 2, py + 7, 10, 2);
+            ctx.fillStyle = "#3b7ea1";
+            ctx.fillRect(px + 2, py + 9, 10, 2);
+            ctx.fillStyle = "#569c5e";
+            ctx.fillRect(px + 2, py + 11, 10, 2);
+        }
+
+        // Legs & sandals
+        ctx.fillStyle = ch.legColor;
+        ctx.fillRect(px + 4, py + 12, 2, 4);
+        ctx.fillRect(px + 8, py + 12, 2, 4);
+        ctx.fillStyle = "#5c3a21";
+        ctx.fillRect(px + 4, py + 16, 2, 1);
+        ctx.fillRect(px + 8, py + 16, 2, 1);
+
+        // Torso / tunic
+        ctx.fillStyle = ch.color;
+        ctx.fillRect(px + 4, py + 7, 6, 5);
+        if (ch.hasCoat) {
+            // Front stripes on Joseph's coat
+            ctx.fillStyle = "#ffd37a";
+            ctx.fillRect(px + 4, py + 8, 6, 1);
+            ctx.fillStyle = "#c94a38";
+            ctx.fillRect(px + 4, py + 10, 6, 1);
+        }
+
+        // Arms & hands
+        ctx.fillStyle = ch.hasCoat ? "#e6b85c" : ch.color;
+        ctx.fillRect(px + 2, py + 7, 2, 4);
+        ctx.fillRect(px + 10, py + 7, 2, 4);
+        ctx.fillStyle = ch.skinColor;
+        ctx.fillRect(px + 2, py + 11, 2, 2);
+        ctx.fillRect(px + 10, py + 11, 2, 2);
+
+        // Head & hair
+        ctx.fillStyle = ch.skinColor;
+        ctx.fillRect(px + 4, py + 2, 6, 5);
+        ctx.fillStyle = ch.hairColor;
+        ctx.fillRect(px + 4, py + 1, 6, 2);
+        ctx.fillRect(px + 3, py + 2, 1, 3);
+        ctx.fillRect(px + 10, py + 2, 1, 2);
+
+        // Eyes
+        ctx.fillStyle = "#120e08";
+        ctx.fillRect(px + 5, py + 4, 1, 1);
+        ctx.fillRect(px + 8, py + 4, 1, 1);
+    }
+
     function drawPixelMap() {
         const canvas = document.getElementById("pixel-map");
         if (!canvas) return;
@@ -2343,7 +2415,6 @@ HTML_CONTENT = """
         const h = canvas.height;
         ctx.imageSmoothingEnabled = false;
 
-        // Pixelated desert/steppe terrain blocks
         const tile = 8;
         for (let py = 0; py < h; py += tile) {
             for (let px = 0; px < w; px += tile) {
@@ -2358,7 +2429,6 @@ HTML_CONTENT = """
             }
         }
 
-        // Pixelated Nile river on right side
         for (let py = 0; py < h; py += 4) {
             const riverX = 216 + Math.round(Math.sin(py * 0.05) * 6);
             ctx.fillStyle = "#2b6ea8";
@@ -2367,7 +2437,6 @@ HTML_CONTENT = """
             ctx.fillRect(riverX + 4, py, 4, 4);
         }
 
-        // Pixel trail connecting key locations
         ctx.fillStyle = "rgba(255, 211, 122, 0.45)";
         const pathPoints = [
             [52, 40], [118, 36], [192, 84], [256, 54], [242, 132]
@@ -2383,7 +2452,6 @@ HTML_CONTENT = """
             }
         }
 
-        // Draw landmarks
         MAP_LOCATIONS.forEach(loc => {
             const isSelected = loc.id === currentLocationId;
             ctx.fillStyle = isSelected ? "#ffffff" : loc.color;
@@ -2397,15 +2465,7 @@ HTML_CONTENT = """
             ctx.fillText(shortLabel, Math.max(4, Math.min(w - 42, loc.x - 14)), loc.y + 14);
         });
 
-        // Draw active character sprite
-        const ch = CHARACTERS[selectedCharacterId];
-        ctx.fillStyle = "#120e08";
-        ctx.fillRect(playerPos.x - 5, playerPos.y - 7, 10, 12);
-        ctx.fillStyle = ch.color;
-        ctx.fillRect(playerPos.x - 4, playerPos.y - 6, 8, 10);
-        ctx.fillStyle = "#120e08";
-        ctx.fillRect(playerPos.x - 2, playerPos.y - 4, 1, 1);
-        ctx.fillRect(playerPos.x + 2, playerPos.y - 4, 1, 1);
+        drawDetailedCharacterSprite(ctx, playerPos.x, playerPos.y, CHARACTERS[selectedCharacterId]);
     }
 
     function renderShortChapters() {
