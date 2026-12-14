@@ -83,7 +83,8 @@ body {
     cursor: pointer;
 }
 
-.icon-btn:hover, .icon-btn.active {
+.icon-btn:hover,
+.icon-btn.active {
     border-color: var(--gold);
     color: var(--gold-bright);
 }
@@ -156,16 +157,30 @@ h1 {
     max-width: 800px;
 }
 
-.save-banner, .player-name-bar, .audio-panel, .mode-card, .server-board-box,
-.freeplay-stage, .location-info-card, .location-event-box, .chapter-card,
-.exam-info-box, .stat-box, .story-box, .feedback-box, .ending-card,
-.run-meta-banner, .summary-box, .minigame-panel {
+.save-banner,
+.player-name-bar,
+.audio-panel,
+.mode-card,
+.server-board-box,
+.freeplay-stage,
+.location-info-card,
+.location-event-box,
+.chapter-card,
+.exam-info-box,
+.stat-box,
+.story-box,
+.feedback-box,
+.ending-card,
+.run-meta-banner,
+.summary-box,
+.minigame-panel {
     background: var(--bg-elevated);
     border: 1px solid var(--border);
     border-radius: 14px;
 }
 
-.save-banner, .player-name-bar {
+.save-banner,
+.player-name-bar {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -191,14 +206,20 @@ h1 {
     color: var(--text);
 }
 
-.endings-guide-grid, .stats-guide, .mode-grid, .char-picker-grid {
+.endings-guide-grid,
+.stats-guide,
+.mode-grid,
+.char-picker-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
     gap: 14px;
     margin-bottom: 22px;
 }
 
-.ending-guide-card, .guide-pill, .mode-card, .char-card {
+.ending-guide-card,
+.guide-pill,
+.mode-card,
+.char-card {
     background: var(--bg-elevated);
     border: 1px solid var(--border);
     border-radius: 12px;
@@ -207,11 +228,14 @@ h1 {
     text-align: left;
 }
 
-.mode-card, .char-card {
+.mode-card,
+.char-card {
     cursor: pointer;
 }
 
-.mode-card.active, .char-card.active, .ending-guide-card.unlocked {
+.mode-card.active,
+.char-card.active,
+.ending-guide-card.unlocked {
     border-color: var(--gold-bright);
     background: rgba(230, 184, 92, 0.14);
 }
@@ -223,36 +247,68 @@ h1 {
     margin-bottom: 6px;
 }
 
-.ending-guide-name, .guide-pill strong, .mode-title, .char-name, .audio-title,
-.location-title, .chapter-card-title, .exam-info-title, .question-title,
-.ending-title, .summary-heading, .minigame-title {
+.ending-guide-name,
+.guide-pill strong,
+.mode-title,
+.char-name,
+.audio-title,
+.location-title,
+.chapter-card-title,
+.exam-info-title,
+.question-title,
+.ending-title,
+.summary-heading,
+.minigame-title {
     color: var(--gold-bright);
     font-weight: 700;
 }
 
-.ending-guide-status {
-    font-size: 0.74rem;
-    color: var(--text-muted);
+.ending-guide-status,
+.char-moment-label {
+    font-size: 0.78rem;
+    color: var(--sand);
+    margin-bottom: 4px;
 }
 
-.ending-guide-path, .guide-pill span, .mode-desc, .char-moment-text,
-.brief-text, .audio-status, .location-desc, .location-char-note,
-.chapter-card-body, .exam-info-text, .history-item {
+.ending-guide-path,
+.guide-pill span,
+.mode-desc,
+.char-moment-text,
+.brief-text,
+.audio-status,
+.location-desc,
+.location-char-note,
+.chapter-card-body,
+.exam-info-text,
+.history-item {
     color: var(--text-muted);
     line-height: 1.55;
     margin: 0;
 }
 
-.audio-panel, .server-board-box, .freeplay-stage, .location-info-card,
-.location-event-box, .chapter-card, .exam-info-box, .summary-box,
+.audio-panel,
+.server-board-box,
+.freeplay-stage,
+.location-info-card,
+.location-event-box,
+.chapter-card,
+.exam-info-box,
+.summary-box,
 .minigame-panel {
     padding: 20px;
     margin-bottom: 20px;
 }
 
-.audio-header, .freeplay-hud, .dpad-controls, .event-top-row,
-.chapters-toolbar, .chapter-card-header, .hud-top, .run-meta-banner,
-.secondary-row, .minigame-hud {
+.audio-header,
+.freeplay-hud,
+.dpad-controls,
+.event-top-row,
+.chapters-toolbar,
+.chapter-card-header,
+.hud-top,
+.run-meta-banner,
+.secondary-row,
+.minigame-hud {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -260,14 +316,20 @@ h1 {
     gap: 10px;
 }
 
-.audio-controls, .dpad-buttons, .board-filters, .hud-right, .minigame-actions {
+.audio-controls,
+.dpad-buttons,
+.board-filters,
+.hud-right,
+.minigame-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     align-items: center;
 }
 
-.btn-audio, .dpad-btn, .filter-chip {
+.btn-audio,
+.dpad-btn,
+.filter-chip {
     background: rgba(230, 184, 92, 0.15);
     color: var(--gold-bright);
     border: 1px solid var(--border);
@@ -277,13 +339,33 @@ h1 {
     cursor: pointer;
 }
 
-.btn-audio:hover, .dpad-btn:hover, .filter-chip:hover,
-.btn-audio.playing, .filter-chip.active {
+.btn-audio:hover,
+.dpad-btn:hover,
+.filter-chip:hover,
+.btn-audio.playing,
+.filter-chip.active {
     background: var(--gold);
     color: #120e08;
 }
 
-.server-runs-list, .history-list {
+.server-run-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    margin-right: 8px;
+    background: rgba(230, 184, 92, 0.18);
+    color: var(--gold-bright);
+}
+
+.server-run-badge.exam {
+    background: rgba(116, 214, 128, 0.18);
+    color: var(--positive);
+}
+
+.server-runs-list,
+.history-list {
     list-style: none;
     padding: 0;
     margin: 12px 0 0;
@@ -346,7 +428,8 @@ canvas#pixel-map {
     color: var(--gold-bright);
 }
 
-.chapter-tag, .timer-badge {
+.chapter-tag,
+.timer-badge {
     background: rgba(230, 184, 92, 0.15);
     border: 1px solid var(--border);
     color: var(--gold-bright);
@@ -434,19 +517,20 @@ canvas#pixel-map {
     font-weight: 800;
 }
 
-.feedback-box, .ending-card {
+.feedback-box,
+.ending-card {
     padding: 18px;
     margin-top: 14px;
 }
 
-.grain-card {
+.dream-card {
     margin: 14px 0;
-    padding: 16px;
+    padding: 18px;
     border-radius: 12px;
     background: #14110c;
-    border: 1px dashed var(--gold);
-    font-weight: 700;
-    font-size: 1.05rem;
+    border: 2px solid var(--gold);
+    font-weight: 800;
+    font-size: 1.1rem;
     color: var(--gold-bright);
     text-align: center;
 }
